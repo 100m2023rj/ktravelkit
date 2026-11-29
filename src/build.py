@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""K-Travel Kit static site generator.
+English lives at the site root; Chinese and Japanese will go in /zh-hant/, /zh-hans/, /ja/ later.
+Each language is one content module with the same page slugs. Adding a language = add a module + an entry in L."""
+import json, os, sys, datetime, importlib
+from urllib.parse import quote
+
+DOMAIN = "https://ktravelkit.com"   # change after buying the domain, then rebuild
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
+sys.path.insert(0, SRC)
+
+L = {
+  "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
+             nav=[("before-you-go", "Before you go"), ("winter", "Winter 26/27"), ("what-to-wear", "What to wear"),
+                  ("food", "Food"), ("shopping", "Shopping"), ("tours", "Tours"), ("emergency", "Emergency")],
+             foot=[("save-money", "Save money"), ("tips", "Local tips"), ("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclaimer & affiliate disclosure")],
+             fine="K-Travel Kit is an independent guide and is not affiliated with the Korean government. Rules and prices change, so always confirm on the official sites linked on each page. Some links are affiliate links; see our disclosure."),
+}
+LIVE = ["en"]   # languages to publish; add "ja", "zh-hant", "zh-hans" when ready
+
+def url(lang, slug):
+    return DOMAIN + "/" + L[lang]["dir"] + ("" if slug == "index" else slug)
+
+def head(p, lang):
+    c = L[lang]; a = c["asset"]
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, p["slug"])}">\n' for l in LIVE) if len(LIVE) > 1 else ""
+    ld = ""
+    if p.get("faq"):
+        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in p["faq"]]},
+             ensure_ascii=False) + "</script>\n"
+    nav = "".join(f'<a href="{s}.html"' + (' aria-current="page"' if s == p["slug"] else "") + (' class="sos"' if s == "emergency" else "") + f">{n}</a>" for s, n in c["nav"])
+    return f"""<!DOCTYPE html>
+<html lang="{c['html_lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p['title']}</title>
+<meta name="description" content="{p['desc']}">
+<link rel="canonical" href="{url(lang, p['slug'])}">
+{alts}<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-Travel Kit">
+<meta property="og:locale" content="{c['locale']}">
+<meta property="og:title" content="{p['title']}">
+<meta property="og:description" content="{p['desc']}">
+<meta property="og:url" content="{url(lang, p['slug'])}">
+<meta name="theme-color" content="#0f6e5d">
+<link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{a}style.css">
+<!-- AdSense: paste Google's <script async src="https://pagead2.googlesyndication.com/..."> here after approval -->
+<!-- Search Console / Naver verification meta tags go here -->
+{ld}</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
+<nav>{nav}</nav>
+</div></header>
+<main class="wrap">
+"""
+
+def foot(lang):
+    c = L[lang]
+    nav = "".join(f'<a href="{s}.html">{n}</a>' for s, n in c["foot"])
+    return f"""</main>
+<footer class="foot"><div class="wrap">
+<a class="logo" href="index.html">K-Travel <b>Kit</b></a>
+<nav>{nav}</nav>
+<p class="fine">{c['fine']}</p>
+</div></footer>
+"""
+
+def build():
+    sitemap = []
+    today = datetime.date.today().isoformat()
+    for lang in LIVE:
+        mod = importlib.import_module(L[lang]["module"])
+        outdir = os.path.join(OUT, L[lang]["dir"]); os.makedirs(outdir, exist_ok=True)
+        for p in mod.PAGES:
+            body = p["body"]
+            if p.get("faq"):
+                body += '<section class="body"><h2>FAQ</h2>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"]) + "</section>\n"
+            if p.get("faq") or p.get("sources"):
+                subj = quote("Update request: " + p["slug"])
+                body += ('<section class="body"><div class="note feedback"><b>Something out of date, or a question we didn\'t answer?</b> '
+                         f'<a href="mailto:info@ktravelkit.com?subject={subj}">Tell us</a> and we\'ll update this page. '
+                         '<a href="contact.html">More ways to reach us</a></div></section>\n')
+            if p.get("sources"):
+                body += '<section class="sources body"><b>Official sources</b><ul>' + "".join(f'<li><a href="{u}" rel="noopener">{t}</a></li>' for t, u in p["sources"]) + "</ul></section>\n"
+            html = head(p, lang) + body + foot(lang) + "</body>\n</html>\n"
+            with open(os.path.join(outdir, p["slug"] + ".html"), "w", encoding="utf-8") as f:
+                f.write(html)
+            if p["slug"] != "404":
+                sitemap.append(f"<url><loc>{url(lang, p['slug'])}</loc><lastmod>{today}</lastmod></url>")
+        print(lang, len(mod.PAGES), "pages")
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap) + "\n</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+
+if __name__ == "__main__":
+    build()

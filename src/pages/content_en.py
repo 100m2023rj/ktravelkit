@@ -1,0 +1,701 @@
+# K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
+CHECKED = "Last checked: November 29, 2026"
+
+# Partner buttons. Replace these URLs with your affiliate links after joining each program
+# (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
+PARTNERS = {
+    "Klook": "https://www.klook.com/",      # PARTNER
+    "KKday": "https://www.kkday.com/",      # PARTNER
+    "GetYourGuide": "https://www.getyourguide.com/",  # PARTNER
+}
+def partner(*names):
+    names = names or tuple(PARTNERS)
+    return '<div class="partner">' + "".join(
+        f'<a href="{PARTNERS[n]}" rel="sponsored noopener" data-partner="{n}">Compare on {n}</a>' for n in names) + "</div>"
+
+DISCLOSE = '<p class="disclose">Some buttons are affiliate links: if you book through them we may earn a commission at no extra cost to you. <a href="disclaimer.html">Disclosure</a></p>'
+
+def head(h1, lead):
+    return f'<section class="page-head"><h1>{h1}</h1><p>{lead}</p><span class="checked">{CHECKED}</span></section>\n'
+
+def facts(*items):
+    return '<div class="facts">' + "".join(f'<div class="fact"><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in items) + "</div>\n"
+
+SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6dd"/><stop offset="1" stop-color="#eef5f6"/></linearGradient></defs>
+<rect width="500" height="400" fill="url(#sky)"/>
+<circle cx="390" cy="78" r="30" fill="#fff" opacity=".85"/>
+<path d="M0 250 L70 170 L130 215 L210 140 L300 220 L360 175 L440 230 L500 200 V400 H0Z" fill="#8fb3bb"/>
+<path d="M210 140 L235 165 L222 168 L200 152Z M70 170 L88 190 L74 192Z M360 175 L380 192 L366 195Z" fill="#fff"/>
+<path d="M0 290 L90 240 L180 275 L280 235 L390 280 L500 255 V400 H0Z" fill="#5f8f8c"/>
+<rect x="0" y="330" width="500" height="70" fill="#f6fafb"/>
+<g transform="translate(120 205)">
+<rect x="18" y="98" width="224" height="22" fill="#d8d2c4"/>
+<rect x="40" y="52" width="180" height="50" fill="#a8413a"/>
+<g fill="#2b5d55"><rect x="48" y="52" width="10" height="50"/><rect x="202" y="52" width="10" height="50"/><rect x="125" y="52" width="10" height="50"/></g>
+<g fill="#f3e6c8" opacity=".9"><rect x="66" y="64" width="22" height="30"/><rect x="96" y="64" width="22" height="30"/><rect x="142" y="64" width="22" height="30"/><rect x="172" y="64" width="22" height="30"/></g>
+<path d="M-10 46 Q20 40 40 30 L220 30 Q240 40 270 46 Q240 52 220 50 L40 50 Q20 52 -10 46Z" fill="#2a2f33"/>
+<path d="M10 30 Q60 0 130 -6 Q200 0 250 30Z" fill="#363c41"/>
+<path d="M8 31 Q60 2 130 -4 Q200 2 252 31 Q200 18 130 14 Q60 18 8 31Z" fill="#ffffff"/>
+<path d="M-12 44 Q20 37 40 28 L220 28 Q240 37 272 44 Q240 40 220 36 L40 36 Q20 40 -12 44Z" fill="#ffffff"/>
+</g>
+<g fill="#fff"><circle class="flake" cx="40" cy="20" r="3"/><circle class="flake" cx="110" cy="0" r="2" style="animation-delay:-2s"/><circle class="flake" cx="180" cy="40" r="2.5" style="animation-delay:-5s"/><circle class="flake" cx="260" cy="10" r="3" style="animation-delay:-1s"/><circle class="flake" cx="330" cy="30" r="2" style="animation-delay:-6s"/><circle class="flake" cx="420" cy="0" r="3" style="animation-delay:-3s"/><circle class="flake" cx="470" cy="50" r="2" style="animation-delay:-7s"/><circle class="flake" cx="80" cy="60" r="2" style="animation-delay:-4s"/></g>
+</svg></div>"""
+
+HOME = f"""<section class="hero">
+<div>
+<h1>Your Korea travel kit — the stuff guidebooks forget.</h1>
+<p>Entry rules, what to wear, cheaper tickets and tours worth booking. Short, practical, and checked against official sources.</p>
+<div class="btn-row"><a class="btn" href="e-arrival-card.html">Step 1: e-Arrival Card</a><a class="btn ghost" href="before-you-go.html">Before you go</a><a class="btn ghost" href="winter.html">Winter 2026–27</a></div>
+</div>
+{SCENE}
+</section>
+<div class="banner"><b>Coming this winter?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA needed for 22 countries through Dec 31, 2027</a> · Korea Grand Sale Dec 23 – Feb 13 · Seollal holiday Feb 6–9</span><a href="winter.html">See the winter guide →</a></div>
+<div class="ad" data-slot="home-top"></div>
+<h2 class="section-title">The kit</h2>
+<div class="cards">
+<a class="card first" href="e-arrival-card.html"><em>Do this first</em><b>e-Arrival Card</b><span>When to submit it and how, step by step. Free, about five minutes.</span></a>
+<a class="card" href="before-you-go.html"><em>Start here</em><b>Before you go</b><span>K-ETA, the e-Arrival Card, money, SIM vs eSIM, transit cards and the apps to install.</span></a>
+<a class="card" href="winter.html"><em>Dec – Feb</em><b>Winter 2026–27</b><span>Key dates, ice festivals, skiing and what closes over the Lunar New Year.</span></a>
+<a class="card" href="what-to-wear.html"><em>Month by month</em><b>What to wear</b><span>How cold it really gets, how locals layer, and a winter packing list.</span></a>
+<a class="card" href="save-money.html"><em>Spend less</em><b>Save money</b><span>Unlimited transit passes, free palace entry, tax refunds and seasonal sales.</span></a>
+<a class="card" href="tours.html"><em>Day trips</em><b>Tours from Seoul</b><span>The best one-day trips in winter, and when a private tour is worth it.</span></a>
+<a class="card" href="food.html"><em>Eat well</em><b>Food</b><span>Dishes to try first, how to book popular restaurants, and table etiquette.</span></a>
+<a class="card" href="shopping.html"><em>Shop smart</em><b>Shopping</b><span>Where to shop by neighborhood, K-beauty and tax-free tips.</span></a>
+<a class="card" href="tips.html"><em>Like a local</em><b>Local tips</b><span>Taxis, maps, convenience stores and everyday etiquette.</span></a>
+<a class="card sos" href="emergency.html"><em>Save before you go</em><b>Emergency help</b><span>112, 119, 1330, English-speaking hospitals and lost passports.</span></a>
+</div>
+<section class="body">
+<h2>Why trust this kit?</h2>
+<p>Korea's travel rules change every year. Every guide page here shows the date we last checked it and links to the official sources, so you can confirm anything before you rely on it.</p>
+</section>
+"""
+
+BEFORE = head("Before you go to Korea", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(
+    ("K-ETA for 22 countries & regions", "Not needed", "through Dec 31, 2027"),
+    ("e-Arrival Card", "≤ 3 days", "before you land · free"),
+    ("Seoul transit pass", "₩5,000", "per day (1-day Climate Card)"),
+    ("Seoul taxi base fare", "₩4,800", "approx., standard taxi")) + """
+<section class="body">
+<div class="note"><b>First things first:</b> almost every visitor must submit the free <a href="e-arrival-card.html">e-Arrival Card</a> online, from 3 days before arrival until passport control. <a href="e-arrival-card.html">See how →</a></div>
+<h2>1. Entry: K-ETA and the e-Arrival Card</h2>
+<p><b>K-ETA</b> is Korea's online travel authorization for visa-free visitors. On November 23, 2026, Korea's Ministry of Justice extended the temporary exemption by another year, so travelers from the 22 covered countries and regions do <b>not</b> need a K-ETA for arrivals through <b>December 31, 2027</b>. The list includes the United States, Canada, the United Kingdom, Australia, New Zealand, Japan, Singapore, Hong Kong, Macao, Taiwan and much of Western Europe.</p>
+<p>Full details and the country list: <a href="k-eta-2027.html">K-ETA in 2027</a>.</p>
+<p>Not on the list? You may need a K-ETA (fee ₩10,000, non-refundable) or a visa. The official K-ETA site shows an "exempt" message when you enter an exempt nationality, so it is the quickest way to check.</p>
+<p><b>e-Arrival Card.</b> Since January 1, 2026, foreign visitors submit their arrival card online instead of on paper. It is free and can be submitted from three days before you arrive (Korea time) until you reach passport control. Travelers who hold a valid K-ETA can skip it. <a href="e-arrival-card.html">Step-by-step guide →</a></p>
+<div class="note warn">Only use the official sites linked at the bottom of this page. Lookalike sites charge "service fees" for forms that are free or cost ₩10,000 on the real site.</div>
+
+<h2>2. Money</h2>
+<ul>
+<li>Cards (Visa, Mastercard) work almost everywhere in cities, including taxis and convenience stores.</li>
+<li>Carry some cash for street food, traditional markets and topping up transit cards.</li>
+<li>Shopping? Many stores refund the 10% VAT on the spot for foreign visitors. See <a href="save-money.html">Save money</a> for the rules.</li>
+</ul>
+
+<h2>3. Staying connected: eSIM, SIM or pocket Wi-Fi</h2>
+<table><thead><tr><th>Option</th><th>Best for</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>eSIM</td><td>Newer phones; set up before you fly</td><td>Many are data-only (no Korean phone number)</td></tr>
+<tr><td>Physical SIM</td><td>Longer stays; some include a local number</td><td>Pick-up hours at the airport counter</td></tr>
+<tr><td>Pocket Wi-Fi</td><td>Groups sharing one connection</td><td>Battery life; one person carries it</td></tr>
+</tbody></table>
+<p>A Korean phone number makes some local apps easier, but the tourist-friendly apps below work without one.</p>
+""" + partner("Klook", "KKday") + DISCLOSE + """
+
+<h2>4. Getting around</h2>
+<p>Seoul's subway and buses are cheap, clean and signed in English. You pay with a transit card.</p>
+<div class="scroll"><table><thead><tr><th>Card</th><th>How it works</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Climate Card (short-term)</td><td>Unlimited Seoul subway and city buses for 1, 2, 3, 5 or 7 days. Starts as soon as you charge it.</td><td>Busy days in Seoul</td></tr>
+<tr><td>T-money</td><td>Pay per ride; top up with cash at stations and convenience stores.</td><td>Trips outside Seoul, airport trains, taxis</td></tr>
+</tbody></table></div>
+<p>Prices and the full comparison are on <a href="save-money.html">Save money</a>. Between cities, the KTX high-speed train is the fastest option.</p>
+
+<h2>5. Install these apps before you fly</h2>
+<ul>
+<li><b>Naver Map</b> or <b>Kakao Map</b> — Google Maps doesn't give full walking and driving directions in Korea.</li>
+<li><b>K.Ride</b> (by Kakao Mobility) or <b>Uber</b> — taxis with a foreign phone number and foreign card. Register your card at home; verification texts can be slow on airport Wi-Fi.</li>
+<li><b>Papago</b> — translation, including menus through the camera.</li>
+<li>A bookmark to the official <b>e-Arrival Card</b> site.</li>
+</ul>
+</section>
+"""
+BEFORE_FAQ = [
+  ("Do I need a K-ETA for a winter 2026–27 trip?", "Not if you are a national of one of the 22 exempt countries and regions: the exemption now runs through December 31, 2027. Everyone else should check the official K-ETA site."),
+  ("Is the e-Arrival Card free?", "Yes. Submit it on the official site up to three days before you arrive. Sites that charge for it are not the government site."),
+  ("Can I use Google Maps in Korea?", "For searching places, yes, but it does not give full walking or driving directions in Korea. Use Naver Map or Kakao Map for routes."),
+]
+BEFORE_SRC = [("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+
+WINTER = head("Korea in winter 2026–27", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
+    ("Korea Grand Sale", "Dec 23 – Feb 13", "discounts & gifts for foreign visitors"),
+    ("Seollal (Lunar New Year)", "Feb 6 – 9", "national holiday; main day Feb 7"),
+    ("Hwacheon Ice Festival", "Jan 9 – 31", "ice fishing on a frozen river"),
+    ("Seoul nights", "Below 0°C", "often; dress in layers")) + """
+<section class="body">
+<h2>Key dates at a glance</h2>
+<div class="scroll"><table><thead><tr><th>Dates</th><th>What</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td class="num">Dec 23 – Feb 13</td><td>Korea Grand Sale</td><td>Korea's winter shopping and culture festival for foreign visitors, with discounts, coupons and gifts at participating businesses.</td></tr>
+<tr><td class="num">Dec 25</td><td>Christmas (public holiday)</td><td>Busy shopping districts and festive lights; book restaurants ahead.</td></tr>
+<tr><td class="num">Jan 1</td><td>New Year's Day (public holiday)</td><td>Sunrise trips to the east coast are a Korean tradition.</td></tr>
+<tr><td class="num">Jan 9 – 31</td><td>Hwacheon Sancheoneo Ice Festival</td><td>Ice fishing and winter games in Gangwon. 2027 prices and programs are still being finalised.</td></tr>
+<tr><td class="num">Jan 16 – Feb 14</td><td>Cheorwon Hantan River Ice Trekking</td><td>Walk on the frozen river between basalt cliffs.</td></tr>
+<tr><td class="num">Feb 6 – 9</td><td>Seollal (Lunar New Year)</td><td>The biggest family holiday of the year. See below.</td></tr>
+</tbody></table></div>
+
+<h2>Seollal: what to expect (Feb 6–9, 2027)</h2>
+<p>Seollal falls on <b>Sunday, February 7, 2027</b>, and the holiday runs from Saturday the 6th to Tuesday the 9th (the 9th is a substitute holiday). Millions of people travel to their hometowns, so:</p>
+<ul>
+<li><b>Book trains and intercity buses early.</b> KTX seats on the days before and after the holiday sell out.</li>
+<li><b>Some places close.</b> Many family-run restaurants and traditional market stalls close for one or more days. Big chains, convenience stores and most attractions in central Seoul stay open, but check opening days before you go.</li>
+<li><b>Seoul feels quieter.</b> With so many people away, central Seoul can be calmer than usual, which suits sightseeing.</li>
+</ul>
+
+<h2>Best winter experiences</h2>
+<h3>Ice festivals</h3>
+<p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go.</p>
+<h3>Skiing and snowboarding</h3>
+<p>Resorts in Gangwon and Gyeonggi run from roughly December to early March, depending on snow. Day trips with shuttle, lift pass and rental bundled together are popular with first-timers. See <a href="tours.html">Tours</a>.</p>
+<h3>Warming up like a local</h3>
+<p>A <i>jjimjilbang</i> (Korean spa and sauna) is the classic winter refuge: hot pools, heated floors and snacks, often open late.</p>
+<p>Next: <a href="what-to-wear.html">what to wear for a Korean winter</a>.</p>
+</section>
+"""
+WINTER_FAQ = [
+  ("Is winter a good time to visit Korea?", "Yes, if you dress for the cold. It is quieter than spring and autumn, the Korea Grand Sale runs through most of the season, and you get snow activities you can't do at other times."),
+  ("What closes during Seollal?", "Many small family-run restaurants and market stalls close for part of the holiday. Convenience stores, big chains and most major attractions stay open, but always check the specific place."),
+]
+WINTER_SRC = [("Visit Korea — festivals", "https://english.visitkorea.or.kr/"), ("Hwacheon Sancheoneo Ice Festival", "https://www.narafestival.com/")]
+
+WEAR = head("What to wear in Korea, month by month", "Korea has four strong seasons. Winters are cold and dry, summers are hot and humid. Here's how to pack, and how locals actually dress.") + facts(
+    ("Dec – Feb", "Layers", "plus a windproof outer coat"),
+    ("Cold snaps", "−10°C", "or lower, with wind chill"),
+    ("Indoors & subway", "Warm", "easy-to-remove layers win")) + """
+<section class="body">
+<h2>Seoul, month by month</h2>
+<div class="scroll"><table><thead><tr><th>Month</th><th>What it feels like</th><th>Pack</th></tr></thead><tbody>
+<tr><td>Dec</td><td>Cold, dry, occasional snow</td><td>Padded coat, thermal layers, hat, gloves</td></tr>
+<tr><td>Jan</td><td>The coldest month; freezing nights</td><td>Long padded coat, thermals, warm boots</td></tr>
+<tr><td>Feb</td><td>Still cold, slowly easing</td><td>Same as January; scarf for wind</td></tr>
+<tr><td>Mar</td><td>Chilly mornings, mild afternoons</td><td>Light coat, sweater, layers</td></tr>
+<tr><td>Apr</td><td>Mild; cherry blossoms</td><td>Light jacket, long sleeves</td></tr>
+<tr><td>May</td><td>Warm and pleasant</td><td>T-shirts plus a light layer for evenings</td></tr>
+<tr><td>Jun</td><td>Warm, getting humid</td><td>Breathable clothes, light rain jacket</td></tr>
+<tr><td>Jul</td><td>Hot, humid, monsoon rain</td><td>Quick-dry clothes, umbrella, sandals</td></tr>
+<tr><td>Aug</td><td>Hottest month, humid</td><td>Light, breathable clothes; sun protection</td></tr>
+<tr><td>Sep</td><td>Warm days, cooler evenings</td><td>T-shirts plus a light jacket</td></tr>
+<tr><td>Oct</td><td>Crisp and clear; autumn leaves</td><td>Jacket, sweater, layers</td></tr>
+<tr><td>Nov</td><td>Cool to cold; first frosts</td><td>Warm coat, sweater, scarf</td></tr>
+</tbody></table></div>
+
+<h2>How locals dress for winter</h2>
+<p>Look around a Seoul subway in January and you'll see one thing everywhere: the <b>long padded coat</b>, often down-filled and reaching below the knee. It blocks wind on exposed walks, and it comes off easily once you're inside.</p>
+<p>That's the key to Korean winters: it's freezing outside but warm inside. Shops, cafés, the subway and heated floors in restaurants can feel hot. Wear thin warm layers you can open or take off, rather than one huge sweater.</p>
+
+<h2>Winter packing checklist</h2>
+<ul>
+<li>Thermal base layer (top and leggings)</li>
+<li>Long padded or down coat, ideally windproof</li>
+<li>Hat, scarf and touchscreen gloves</li>
+<li>Warm socks and waterproof shoes with good grip for icy pavements</li>
+<li>Hand warmers ("hot packs") — cheap at any convenience store</li>
+<li>Lip balm and moisturiser: winter air is very dry</li>
+</ul>
+<div class="note">Going skiing? You don't need to pack ski gear. Resorts and nearby rental shops rent jackets, pants and equipment, and many day tours include rental.</div>
+</section>
+"""
+WEAR_FAQ = [
+  ("Does it snow in Seoul?", "Sometimes, usually light snow a few times each winter. Gangwon Province in the east gets much more, which is why the ski resorts are there."),
+  ("Should I bring a big coat or buy one in Korea?", "Either works. Seoul has many affordable clothing stores selling padded coats, so if you arrive cold you can buy one on day one."),
+]
+
+SAVE = head("How to save money in Korea", "Small savings add up: unlimited transit passes, free palace entry, VAT refunds and the seasonal sale for foreign visitors.") + facts(
+    ("Climate Card, 7 days", "₩20,000", "unlimited Seoul subway & bus"),
+    ("Gyeongbokgung entry", "₩3,000", "free if you wear hanbok"),
+    ("Tax refund from", "₩15,000", "per purchase at tax-free stores"),
+    ("Korea Grand Sale", "Dec 23 – Feb 13", "winter 2026–27")) + """
+<section class="body">
+<h2>Transit: the Climate Card short-term pass</h2>
+<div class="scroll"><table><thead><tr><th>Pass</th><th>Price</th><th>Per day</th></tr></thead><tbody>
+<tr><td>1 day</td><td class="num">₩5,000</td><td class="num">₩5,000</td></tr>
+<tr><td>2 days</td><td class="num">₩8,000</td><td class="num">₩4,000</td></tr>
+<tr><td>3 days</td><td class="num">₩10,000</td><td class="num">₩3,333</td></tr>
+<tr><td>5 days</td><td class="num">₩15,000</td><td class="num">₩3,000</td></tr>
+<tr><td>7 days</td><td class="num">₩20,000</td><td class="num">₩2,857</td></tr>
+</tbody></table></div>
+<p>It covers Seoul's subway lines and Seoul city buses, and starts as soon as you charge it. If you'll take three or more rides a day, it usually beats paying per ride. For trips outside Seoul, keep a T-money card too.</p>
+
+<h2>Palaces: free entry in hanbok</h2>
+<ul>
+<li><b>Gyeongbokgung</b> costs ₩3,000 for adults (foreign visitors 19–64). Visitors wearing hanbok, seniors 65+ and young children get in free.</li>
+<li>An <b>integrated palace ticket</b> (₩6,000) covers Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo.</li>
+<li>Gyeongbokgung is <b>closed on Tuesdays</b>. In winter (Nov–Feb) it's open 9:00–17:00, last entry an hour before closing.</li>
+</ul>
+<div class="note">In October 2026 the palace authority said it would review the free-hanbok rule and a possible fee increase, with nothing decided yet. Check the official site before you go.</div>
+
+<h2 id="tax">Tax refunds on shopping</h2>
+<ul>
+<li>Buy at least <b>₩15,000</b> in one transaction at a "Tax Free" or "Tax Refund" store. Some smaller shops set a higher minimum.</li>
+<li>Many stores take the tax off at the till ("immediate refund") for purchases up to <b>₩1,000,000</b> per receipt, up to ₩5,000,000 per trip. Bring your passport.</li>
+<li>For bigger purchases, claim the refund at the airport before you check in.</li>
+<li>Since January 1, 2026, cosmetic and aesthetic procedures no longer qualify.</li>
+</ul>
+
+<h2>The Korea Grand Sale (Dec 23, 2026 – Feb 13, 2027)</h2>
+<p>A government-run festival for foreign visitors, held every winter since 2011. Participating airlines, hotels, shops, restaurants and attractions offer discounts, coupons and gifts. Look for the welcome centres in shopping districts like Myeong-dong.</p>
+
+<h2>Book tickets and tours for less</h2>
+<ul>
+<li><b>Compare platforms.</b> The same tour or attraction ticket can be priced differently on different booking sites.</li>
+<li><b>Bundle.</b> Combo tickets for attractions, or SIM + transit-card bundles at the airport, often beat buying separately.</li>
+<li><b>Book early for Seollal week</b> (Feb 6–9), when trains and popular tours sell out.</li>
+</ul>
+""" + partner() + DISCLOSE + """
+</section>
+"""
+SAVE_FAQ = [
+  ("Is the Climate Card worth it for tourists?", "If you'll ride the Seoul subway or buses three or more times a day, usually yes. For airport trains or trips outside Seoul, use T-money."),
+  ("How do I get free palace entry?", "Wear a hanbok that meets the palace's guidelines. Rental shops near Gyeongbokgung offer qualifying outfits. Check the official site, because the rule is under review."),
+]
+SAVE_SRC = [("Royal Palaces and Tombs Center", "https://royal.khs.go.kr/"), ("Visit Korea — Korea Grand Sale and tax refunds", "https://english.visitkorea.or.kr/")]
+
+def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide")):
+    return (f'<article class="tour"><h3>{title}</h3><div class="meta">' + "".join(f'<span class="tag">{t}</span>' for t in tags) +
+            f'</div><p>{text}</p>{partner(*names)}</article>')
+
+TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
+<section class="body">
+<h2>Winter day trips</h2>
+<div class="tours">
+""" + tour("DMZ (Demilitarized Zone)", ["Half or full day", "History", "Passport required"],
+    "The border between the two Koreas, with observatories and tunnels. You can only visit on a tour, and you need your passport on the day. Tours can be changed or cancelled at short notice for security reasons.") + \
+tour("Nami Island & the Garden of Morning Calm", ["Full day", "Scenery", "Great in snow"],
+    "Tree-lined Nami Island looks its best under snow, and the Garden of Morning Calm holds a winter lighting festival. Many tours combine both, sometimes with Petite France.") + \
+tour("Hwacheon Ice Festival (Jan 9–31)", ["Full day", "Families", "Seasonal"],
+    "Try ice fishing for mountain trout on a frozen river, then grill your catch on site. A tour handles the long drive to Gangwon. 2027 prices are still being finalised.") + \
+tour("Ski or snowboard day trip", ["Full day", "Beginners welcome", "Dec – early Mar"],
+    "Shuttle, lift pass, clothing and equipment rental bundled together, with optional lessons. Ideal if you've never skied and don't want to plan anything.") + \
+tour("Seoul night food tour", ["3–4 hours", "Foodies", "Evening"],
+    "A local guide takes a small group through a market or food alley, orders for you and explains what you're eating. A great first-night activity to learn what to order later on your own.") + \
+tour("Suwon Hwaseong Fortress", ["Half day", "UNESCO site", "Easy by subway"],
+    "An 18th-century fortress wall you can walk around. It's easy to visit on your own by subway, so a tour is mainly worth it for the guide's stories.") + """
+</div>
+
+<h2>Is a private tour worth it?</h2>
+<p>Private tours cost more per booking, but they can make sense when:</p>
+<ul>
+<li>You're a group of 3–4, so the cost per person approaches a group tour.</li>
+<li>You're travelling with young children, older parents, or anyone with limited mobility.</li>
+<li>You want photography stops, a flexible schedule, or a guide for a specific interest such as food or history.</li>
+</ul>
+<h3>Ask these questions before booking</h3>
+<ul>
+<li>Is the guide licensed, and do they speak your language well?</li>
+<li>What's included: entrance fees, tolls, parking, meals?</li>
+<li>How many hours, and what does overtime cost?</li>
+<li>What is the cancellation policy, especially for weather?</li>
+</ul>
+</section>
+"""
+TOURS_FAQ = [
+  ("Do I need to book the DMZ tour in advance?", "Yes. Visits are only possible on organised tours with limited seats, and you'll need your passport details."),
+  ("Can I do these trips without a tour?", "Suwon is easy on your own. Nami Island is possible by train and bus. The DMZ requires a tour, and ice festivals and ski resorts are far simpler with a bundled tour."),
+]
+
+TIPS = head("Local tips for Korea", "Small things that make a big difference: taxis, maps, food, convenience stores and who to call for help.") + facts(
+    ("Travel hotline", "1330", "24/7, multilingual"),
+    ("Police / Fire & ambulance", "112 / 119", "emergencies"),
+    ("Tipping", "Not expected", "anywhere")) + """
+<section class="body">
+<h2>Taxis</h2>
+<ul>
+<li><b>K.Ride</b> is Kakao Mobility's taxi app for visitors: sign up with email or a foreign number, pay with a foreign card, and chat with drivers through built-in translation.</li>
+<li><b>Uber</b> also works in Korea with your existing account.</li>
+<li><b>Kakao T</b> is what locals use. If your foreign card won't register, choose "pay to driver" and pay with a card or T-money in the taxi.</li>
+<li>Have your destination written in Korean, or show it on a map app.</li>
+</ul>
+
+<h2>Maps</h2>
+<p>Use <b>Naver Map</b> or <b>Kakao Map</b> for directions. Both have English interfaces and show subway exits, bus numbers and walking routes.</p>
+
+<h2>Eating out</h2>
+<ul>
+<li>Water and side dishes (banchan) are usually free and refillable. Water is often self-service.</li>
+<li>Many restaurants have a call button on the table. Press it when you're ready to order.</li>
+<li>Some barbecue and stew restaurants require a minimum of two portions, which can be tricky when dining alone.</li>
+<li>You usually pay at the counter on the way out.</li>
+</ul>
+
+<h2>Convenience stores are your friend</h2>
+<p>They're everywhere and often open 24 hours: snacks, hot meals, hand warmers, umbrellas, phone chargers and T-money top-ups.</p>
+
+<h2>Etiquette that matters</h2>
+<ul>
+<li>Leave the priority seats on the subway free for seniors, pregnant women and people with disabilities.</li>
+<li>Sort your trash: general waste, recyclables and food waste usually go in separate bins.</li>
+<li>Take your shoes off where you see a raised floor or a shoe rack, such as some restaurants, guesthouses and temples.</li>
+<li>In quiet residential areas such as hanok villages, keep your voice down. People live there.</li>
+</ul>
+
+<h2>When you need help</h2>
+<p>Call <b>1330</b>, the Korea Travel Hotline run by the Korea Tourism Organization, for tourist information and interpretation in several languages, 24 hours a day. In an emergency, call <b>112</b> (police) or <b>119</b> (fire and ambulance).</p>
+</section>
+"""
+TIPS_SRC = [("Visit Korea — 1330 Travel Hotline", "https://english.visitkorea.or.kr/")]
+
+ABOUT = """<section class="page-head"><h1>About K-Travel Kit</h1><p>K-Travel Kit is a practical travel kit for visitors to Korea: everything you need for the trip, in one place.</p></section>
+<section class="body">
+<p>We write short, practical guides to the things first-time visitors get stuck on: entry rules, transport, money, weather and booking tours. Every guide page shows when it was last checked and links to official sources.</p>
+<h2>How we make money</h2>
+<p>K-Travel Kit is free to read. We earn money through ads and affiliate links. If you book a tour or product through some of our links, the booking site may pay us a commission at no extra cost to you. It never changes what we write. See our <a href="disclaimer.html">disclosure</a>.</p>
+<h2>Contact</h2>
+<p>Questions, requests or corrections: see our <a href="contact.html">contact page</a> or email <a href="mailto:info@ktravelkit.com">info@ktravelkit.com</a>.</p>
+</section>
+"""
+
+PRIVACY = """<section class="page-head"><h1>Privacy Policy</h1><p>Effective December 1, 2026.</p></section>
+<section class="body">
+<h2>What we collect</h2>
+<p>K-Travel Kit has no accounts and does not ask for your name, email or other personal details. Like most websites, our hosting provider may record basic technical data such as pages visited and browser type, in a form that does not identify you.</p>
+<h2>Advertising and cookies</h2>
+<p>We may show ads from third parties such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in <a href="https://www.google.com/settings/ads">Google Ads Settings</a> and can block cookies in your browser.</p>
+<h2>Affiliate links</h2>
+<p>When you click an affiliate link, the partner site may set its own cookies to track bookings. Their privacy policies apply on their sites.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: <b>info@ktravelkit.com</b>.</p>
+</section>
+"""
+
+DISCLAIMER = """<section class="page-head"><h1>Disclaimer & affiliate disclosure</h1></section>
+<section class="body">
+<h2>Information may change</h2>
+<p>We check our guides against official sources and show the date we last did so, but entry rules, prices, opening hours and events change. K-Travel Kit is an independent site, not a government service. Always confirm important details, especially entry requirements, on the official sites we link to before you travel.</p>
+<h2>Affiliate disclosure</h2>
+<p>Some links on K-Travel Kit are affiliate links, marked with buttons such as "Compare on Klook". If you make a booking through them, we may earn a commission at no extra cost to you. We don't sell tours ourselves. Bookings, payments and refunds are handled by the booking platform, under its terms.</p>
+<h2>No liability</h2>
+<p>We aren't responsible for losses arising from the use of information on this site or from services booked through third-party platforms.</p>
+</section>
+"""
+
+CONTACT = """<section class="page-head"><h1>Contact us</h1><p>Questions about your trip, a topic you'd like us to cover, or something that's out of date? Send it our way. Reader messages decide what we update next.</p></section>
+<section class="body">
+<p><a class="btn" href="mailto:info@ktravelkit.com?subject=Question%20for%20K-Travel%20Kit">Email info@ktravelkit.com</a></p>
+<p>If the button doesn't open your email app, copy the address: <b>info@ktravelkit.com</b></p>
+<h2>What you can send us</h2>
+<ul>
+<li><b>Corrections.</b> A price, date or rule that has changed. Tell us which page, and a link to where you saw the new information if you have one.</li>
+<li><b>Requests.</b> A city, festival, tour or practical topic you'd like a guide for.</li>
+<li><b>Questions.</b> Stuck on something while planning? Ask. Common questions become new guides.</li>
+</ul>
+<h2>Before you write</h2>
+<ul>
+<li>We're a small independent team, not a travel agency, so we can't book, change or refund tours. For bookings, contact the platform you booked with.</li>
+<li>For emergencies in Korea call 112 (police) or 119 (fire and ambulance). For 24-hour tourist help in several languages, call 1330.</li>
+</ul>
+</section>
+"""
+
+NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doesn't exist. <a href="index.html">Back to the K-Travel Kit home page</a>.</p></section>"""
+
+PAGES = [
+  {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
+   "desc": "A practical Korea travel kit: K-ETA and e-Arrival Card rules, what to wear each month, ways to save money, the best day tours from Seoul, and local tips.", "body": HOME},
+  {"slug": "before-you-go", "title": "Korea Travel Checklist 2026–27: K-ETA, e-Arrival Card, Money, eSIM & Apps | K-Travel Kit",
+   "desc": "Before you fly to Korea: K-ETA exemption through 2027, the free e-Arrival Card, money, eSIM vs SIM, transit cards and the apps to install.",
+   "body": BEFORE, "faq": BEFORE_FAQ, "sources": BEFORE_SRC},
+  {"slug": "winter", "title": "Korea in Winter 2026–27: Key Dates, Ice Festivals, Seollal & Skiing | K-Travel Kit",
+   "desc": "Visiting Korea from December to February? Korea Grand Sale dates, ice festivals, skiing, and what closes over Seollal (Feb 6–9, 2027).",
+   "body": WINTER, "faq": WINTER_FAQ, "sources": WINTER_SRC},
+  {"slug": "what-to-wear", "title": "What to Wear in Korea Each Month (and How Locals Dress in Winter) | K-Travel Kit",
+   "desc": "Month-by-month guide to what to wear in Seoul and Korea, how locals layer for freezing winters, and a winter packing checklist.",
+   "body": WEAR, "faq": WEAR_FAQ},
+  {"slug": "save-money", "title": "How to Save Money in Korea: Climate Card, Free Palace Entry, Tax Refunds | K-Travel Kit",
+   "desc": "Climate Card prices, free palace entry in hanbok, how VAT refunds work for tourists, and the Korea Grand Sale (Dec 23, 2026 – Feb 13, 2027).",
+   "body": SAVE, "faq": SAVE_FAQ, "sources": SAVE_SRC},
+  {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
+   "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
+   "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "tips", "title": "Korea Local Tips: Taxis, Maps, Restaurants, Etiquette & Help Numbers | K-Travel Kit",
+   "desc": "How to get a taxi in Korea as a tourist, which map apps to use, restaurant etiquette, convenience stores and emergency numbers.",
+   "body": TIPS, "sources": TIPS_SRC},
+  {"slug": "about", "title": "About K-Travel Kit", "desc": "K-Travel Kit is a practical travel kit for visitors to Korea.", "body": ABOUT},
+  {"slug": "contact", "title": "Contact K-Travel Kit — Questions, Requests & Corrections", "desc": "Send K-Travel Kit your questions about traveling in Korea, topic requests, or corrections to our guides.", "body": CONTACT},
+  {"slug": "privacy", "title": "Privacy Policy | K-Travel Kit", "desc": "K-Travel Kit privacy policy.", "body": PRIVACY},
+  {"slug": "disclaimer", "title": "Disclaimer & Affiliate Disclosure | K-Travel Kit", "desc": "How K-Travel Kit makes money and the limits of the information on this site.", "body": DISCLAIMER},
+  {"slug": "404", "title": "Page not found | K-Travel Kit", "desc": "Page not found.", "body": NOTFOUND},
+]
+
+# ---------- New pages: food, shopping, emergency (checked 2026-11-29) ----------
+FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + facts(
+    ("Book popular restaurants", "CatchTable Global", "no Korean phone number needed"),
+    ("Tipping", "Not expected", "the price on the menu is what you pay"),
+    ("Water & side dishes", "Free", "refills usually included")) + """
+<section class="body">
+<h2>Ten dishes to try first</h2>
+<div class="scroll"><table><thead><tr><th>Dish</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Samgyeopsal</td><td>Thick pork belly you grill at the table, wrapped in lettuce with garlic and sauce</td></tr>
+<tr><td>Bibimbap</td><td>Rice topped with vegetables, egg and chili paste; mix it all together</td></tr>
+<tr><td>Kimchi-jjigae</td><td>Spicy kimchi stew with pork or tuna, served bubbling hot — perfect in winter</td></tr>
+<tr><td>Tteokbokki</td><td>Chewy rice cakes in a sweet-spicy sauce; street-food classic</td></tr>
+<tr><td>Korean fried chicken</td><td>Extra-crispy, often glazed, usually eaten with beer ("chimaek")</td></tr>
+<tr><td>Naengmyeon</td><td>Cold buckwheat noodles in icy broth — locals eat it year-round</td></tr>
+<tr><td>Samgyetang</td><td>A whole small chicken stuffed with rice and ginseng in broth</td></tr>
+<tr><td>Kimbap</td><td>Rice and fillings rolled in seaweed; cheap, fast and everywhere</td></tr>
+<tr><td>Hotteok</td><td>Pan-fried pancake filled with brown sugar and nuts; a winter street snack</td></tr>
+<tr><td>Bingsu</td><td>Shaved-ice dessert with toppings; cafés serve it all year</td></tr>
+</tbody></table></div>
+
+<h2>How to book the popular places</h2>
+<p>Many of Seoul's popular restaurants now work by reservation or waitlist, and some no longer take walk-ins. <b>CatchTable Global</b> is the version of Korea's biggest reservation app made for visitors: you can book or join a waitlist without a Korean phone number.</p>
+<ul>
+<li>Some restaurants ask for a deposit to prevent no-shows. CatchTable Global accepts cards issued outside Korea.</li>
+<li>Waitlists, on-site or remote, don't need a deposit.</li>
+<li>Cancel properly if your plans change. No-show rules can mean you lose the deposit.</li>
+</ul>
+
+<h2>How restaurants work</h2>
+<ul>
+<li><b>Ordering:</b> many places use a tablet on the table or a kiosk at the door, often with an English option. Otherwise press the call button on the table.</li>
+<li><b>Side dishes (banchan)</b> come free and are refilled, though at busy places you may refill them yourself.</li>
+<li><b>Two-portion minimums</b> are common at barbecue and stew restaurants, which matters if you eat alone.</li>
+<li><b>Paying:</b> usually at the counter on the way out. Cards are accepted almost everywhere.</li>
+<li><b>No tipping.</b> It isn't expected anywhere.</li>
+</ul>
+
+<h2>Dietary needs</h2>
+<p>Korean food is very meat- and seafood-friendly. Many soups and stews use meat or anchovy stock, and kimchi usually contains fish sauce, so "vegetable" dishes aren't always vegetarian. If you have an allergy or a strict diet, carry a card in Korean that explains it, and use a translation app to check menus. Temple-food restaurants are a good bet for vegetarians and vegans.</p>
+
+<h2>Cheap and easy eats</h2>
+<ul>
+<li><b>Traditional markets</b> such as Gwangjang Market in Seoul for bindaetteok (mung-bean pancakes), mayak kimbap and noodles.</li>
+<li><b>Street-food stalls</b> in Myeong-dong in the evening.</li>
+<li><b>Convenience stores</b> for triangle kimbap, lunch boxes, instant ramen you can cook in-store, and hot snacks in winter.</li>
+</ul>
+<p>Want someone to order for you? A <a href="tours.html">food tour</a> is a fun first-night option.</p>
+""" + partner() + DISCLOSE + "</section>\n"
+FOOD_FAQ = [
+  ("Do I need to reserve restaurants in Korea?", "For most everyday places, no. For popular or trending restaurants in Seoul, yes: use CatchTable Global to book or join the waitlist."),
+  ("Is Korean food very spicy?", "Some dishes are, but plenty aren't: bulgogi, samgyetang, kimbap and most barbecue are mild. Ask for 'an maepge' (not spicy) where you can customise."),
+  ("Can I eat alone in Korea?", "Yes, and it's common. The main catch is the two-portion minimum at some barbecue and stew restaurants; noodle shops, kimbap places and set-meal restaurants are solo-friendly."),
+]
+FOOD_SRC = [("Visit Korea — CatchTable Global guide", "https://english.visitkorea.or.kr/")]
+
+SHOP = head("Shopping in Seoul: where to go and how to pay less", "Seoul is easier to shop when you know what each neighborhood is good for. Here's where to go, what to buy, and how the tourist tax refund works.") + facts(
+    ("Tax refund from", "₩15,000", "per purchase; bring your passport"),
+    ("K-beauty capital", "Myeong-dong", "best in the late afternoon & evening"),
+    ("Trend district", "Seongsu", "pop-up stores & concept shops")) + """
+<section class="body">
+<h2>Where to shop, by neighborhood</h2>
+<div class="scroll"><table><thead><tr><th>Area</th><th>Best for</th></tr></thead><tbody>
+<tr><td>Myeong-dong</td><td>K-beauty, tourist-friendly fashion, tax-free shopping and evening street food</td></tr>
+<tr><td>Seongsu</td><td>Brand pop-up stores, cafés and independent labels; Seoul's trendiest district</td></tr>
+<tr><td>Hongdae</td><td>Young street fashion, vintage, K-pop goods and nightlife</td></tr>
+<tr><td>Gangnam &amp; COEX</td><td>Big malls, brand flagships and the Starfield Library</td></tr>
+<tr><td>Dongdaemun</td><td>Fashion malls and wholesale markets, some open late into the night</td></tr>
+<tr><td>Insadong</td><td>Traditional crafts, tea and souvenirs</td></tr>
+<tr><td>Namdaemun Market</td><td>Bargains on everyday goods, kitchenware and snacks</td></tr>
+</tbody></table></div>
+
+<h2>K-beauty: Olive Young</h2>
+<p>Olive Young is Korea's big health-and-beauty chain, and the stores in Myeong-dong and Seongsu are set up for visitors: signs in English, Chinese and Japanese, staff used to tourists, and on-the-spot tax refunds. Look out for "1+1" (buy one, get one) offers, which run all the time.</p>
+
+<h2>Tax refunds in 30 seconds</h2>
+<ul>
+<li>Spend at least <b>₩15,000</b> in one transaction at a "Tax Free" or "Tax Refund" store.</li>
+<li>Many stores deduct the tax at the till ("immediate refund"), up to ₩1,000,000 per receipt. You need your <b>physical passport</b>.</li>
+<li>Otherwise, keep the refund receipt and claim at the airport kiosks before check-in.</li>
+</ul>
+<p>Full rules: <a href="save-money.html#tax">Save money → tax refunds</a>.</p>
+
+<h2>Practical tips</h2>
+<ul>
+<li><b>Department stores</b> usually close one day a month, typically a Monday. Check before you go.</li>
+<li><b>Downtown duty-free shops</b> let you buy before your flight. You collect the goods at the airport on departure, so bring your passport and flight details.</li>
+<li><b>Shopping a lot?</b> Luggage-delivery services can carry your bags to your hotel or the airport, so you can keep shopping hands-free.</li>
+<li><b>Korea Grand Sale</b> (Dec 23, 2026 – Feb 13, 2027) adds coupons and gifts for foreign visitors at participating stores.</li>
+</ul>
+</section>
+"""
+SHOP_FAQ = [
+  ("Is shopping in Seoul cheaper than at home?", "K-beauty usually is, especially with 1+1 deals and the tax refund. International luxury brands are often similar or more expensive, though duty-free and Grand Sale coupons can help."),
+  ("Do I need my passport to shop tax-free?", "Yes, the physical passport for on-the-spot refunds. A photo on your phone is not accepted."),
+]
+SHOP_SRC = [("Visit Korea — shopping and tax refunds", "https://english.visitkorea.or.kr/")]
+
+HELP = head("Emergency help in Korea", "Save these numbers before you need them. Korea is very safe, but if something goes wrong, help is available in English and other languages.") + """
+<div class="facts">
+<div class="fact sos"><span>Police</span><b>112</b><small>crime, theft, accidents · interpretation available</small></div>
+<div class="fact sos"><span>Fire &amp; ambulance</span><b>119</b><small>injury, sudden illness, fire · interpretation available</small></div>
+<div class="fact"><span>Korea Travel Hotline</span><b>1330</b><small>multilingual help, can join a call to 112/119</small></div>
+<div class="fact"><span>Seoul city helpline</span><b>02-120</b><small>press 9 for foreign languages</small></div>
+</div>
+<section class="body">
+<div class="note warn"><b>In a medical emergency, call 119.</b> It connects you to paramedics and ambulances. You can call 112 and 119 from any phone, even without a SIM card.</div>
+
+<h2>Which number to call</h2>
+<div class="scroll"><table><thead><tr><th>Situation</th><th>Call</th></tr></thead><tbody>
+<tr><td>Serious injury, collapse, breathing problems, fire</td><td class="num"><b>119</b></td></tr>
+<tr><td>Theft, assault, fraud, traffic accident, you feel unsafe</td><td class="num"><b>112</b></td></tr>
+<tr><td>You don't speak Korean and need help explaining</td><td class="num"><b>1330</b> (can set up a three-way call)</td></tr>
+<tr><td>Not urgent: transport, city services, lost items in Seoul</td><td class="num"><b>02-120</b></td></tr>
+<tr><td>Not sure who to call</td><td class="num"><b>1330</b></td></tr>
+</tbody></table></div>
+<p>When you call, first say your language ("English, please"), then give your location: the name of a nearby building, subway exit number, or the address shown in your map app.</p>
+
+<h2>Seeing a doctor</h2>
+<p>For anything that isn't an emergency, Seoul's big university hospitals run <b>international healthcare centers</b> with English-speaking staff and coordinators. They mainly work on weekdays; at night or on weekends, go to the hospital's emergency room or call 119.</p>
+<div class="scroll"><table><thead><tr><th>Hospital</th><th>Area</th><th>International center</th></tr></thead><tbody>
+<tr><td>Severance Hospital (Yonsei)</td><td>Sinchon</td><td class="num">+82-2-2228-5800</td></tr>
+<tr><td>Samsung Medical Center</td><td>Gangnam</td><td class="num">+82-2-3410-0200</td></tr>
+<tr><td>Asan Medical Center</td><td>Songpa</td><td class="num">+82-2-3010-5001</td></tr>
+</tbody></table></div>
+<p>Bring your passport and travel-insurance details. You'll usually pay first and claim from your insurer later, so keep every receipt and medical report.</p>
+<p><b>Minor problems:</b> pharmacies (약국) are easy to find; many close in the evening. Convenience stores sell a small range of basic medicines such as painkillers and cold remedies.</p>
+
+<h2>Lost something?</h2>
+<ul>
+<li><b>Left it in a taxi?</b> Your card or taxi-app receipt can help identify the car. Call 1330 for help contacting the company.</li>
+<li><b>Lost on the subway or anywhere else?</b> Korea's police run a national lost-and-found site, <b>lost112.go.kr</b>. Seoul's 120 line can also help.</li>
+<li><b>Lost your passport?</b> Report it to the police (112) for a loss report, then contact your country's embassy for an emergency travel document.</li>
+</ul>
+
+<h2>Before you travel</h2>
+<ul>
+<li>Save 112, 119 and 1330 in your phone now.</li>
+<li>Get travel insurance that covers medical treatment.</li>
+<li>Keep a photo of your passport and insurance policy somewhere you can reach offline.</li>
+</ul>
+</section>
+"""
+HELP_FAQ = [
+  ("Do Korean emergency services speak English?", "Both 112 (police) and 119 (fire and ambulance) can connect an interpreter. You can also call 1330, the Korea Travel Hotline, which can join a three-way call with emergency services."),
+  ("Is 1339 the ambulance number?", "No. Call 119 for an ambulance."),
+  ("Is an ambulance free in Korea?", "Calling 119 for a genuine emergency is free. Hospital treatment is charged, so travel insurance is strongly recommended."),
+]
+HELP_SRC = [("UK Government — getting help in South Korea", "https://www.gov.uk/foreign-travel-advice/south-korea/getting-help"),
+            ("Korea Police lost and found (LOST112)", "https://www.lost112.go.kr/"),
+            ("Visit Korea — 1330 Travel Hotline", "https://english.visitkorea.or.kr/")]
+
+_new = [
+  {"slug": "food", "title": "Korean Food Guide: What to Eat, How to Book Restaurants & Etiquette | K-Travel Kit",
+   "desc": "Ten Korean dishes to try first, how to book popular Seoul restaurants with CatchTable Global, how ordering and paying work, and tips for dietary needs.",
+   "body": FOOD, "faq": FOOD_FAQ, "sources": FOOD_SRC},
+  {"slug": "shopping", "title": "Seoul Shopping Guide: Neighborhoods, Olive Young & Tax Refunds | K-Travel Kit",
+   "desc": "Where to shop in Seoul by neighborhood, K-beauty at Olive Young, how tourist tax refunds work, and practical shopping tips.",
+   "body": SHOP, "faq": SHOP_FAQ, "sources": SHOP_SRC},
+  {"slug": "emergency", "title": "Emergency Help in Korea: 112, 119, 1330 & English-Speaking Hospitals | K-Travel Kit",
+   "desc": "Which number to call in an emergency in Korea, how to get interpretation, English-speaking hospitals in Seoul, and what to do if you lose your passport.",
+   "body": HELP, "faq": HELP_FAQ, "sources": HELP_SRC},
+]
+_i = [p["slug"] for p in PAGES].index("tips") + 1
+PAGES[_i:_i] = _new
+
+# ---------- K-ETA 2027 page (checked 2026-11-29) ----------
+KETA = head("K-ETA in 2027: exemption extended to December 31, 2027", "Korea has extended the K-ETA exemption for 22 countries and regions for another year. Here's who needs what to enter Korea in 2027, and the one form almost everyone still has to fill in.") + facts(
+    ("K-ETA for 22 countries & regions", "Not needed", "through Dec 31, 2027 (KST)"),
+    ("Announced", "Nov 23, 2026", "by Korea's Ministry of Justice"),
+    ("e-Arrival Card", "Still required", "free · within 3 days before arrival"),
+    ("Optional K-ETA fee", "₩10,000", "non-refundable")) + """
+<section class="body">
+<div class="note"><b>Short answer:</b> if you hold a passport from one of the 22 exempt countries or regions, you can visit Korea visa-free in 2027 <b>without a K-ETA</b>. You still need to submit the free <b>e-Arrival Card</b> online before you land, unless you choose to hold a valid K-ETA.</div>
+
+<h2>What changed</h2>
+<p>The temporary K-ETA exemption was due to end on December 31, 2026. In a notice on the official K-ETA website on November 23, 2026, Korea's Ministry of Justice extended it for another year, from January 1 to December 31, 2027. If you read elsewhere that K-ETA becomes mandatory again in January 2027, that information was written before this announcement.</p>
+
+<h2>Who is exempt (22 countries and regions)</h2>
+<div class="scroll"><table><thead><tr><th>Region</th><th>Countries and regions</th></tr></thead><tbody>
+<tr><td>Americas</td><td>United States (including Guam), Canada</td></tr>
+<tr><td>Asia-Pacific</td><td>Japan, Taiwan, Hong Kong, Macao, Singapore, Australia, New Zealand</td></tr>
+<tr><td>Europe</td><td>United Kingdom, Germany, France, Italy, Spain, Netherlands, Belgium, Austria, Denmark, Finland, Norway, Sweden, Poland</td></tr>
+</tbody></table></div>
+<p>Not on the list? Enter your nationality on the official K-ETA site. If you're exempt, a pop-up says so. If not, apply for a K-ETA (or a visa, if your nationality needs one) well before your flight.</p>
+
+<h2>Your checklist for a 2027 trip</h2>
+<div class="scroll"><table><thead><tr><th>You are…</th><th>K-ETA</th><th>e-Arrival Card</th></tr></thead><tbody>
+<tr><td>From an exempt country, no K-ETA</td><td>Not needed</td><td><b>Required</b>, from 3 days before arrival until passport control (<a href="e-arrival-card.html">how</a>)</td></tr>
+<tr><td>From an exempt country, already hold a valid K-ETA</td><td>Use it until it expires</td><td>Not needed</td></tr>
+<tr><td>From another visa-free country</td><td>Usually required: check the K-ETA site</td><td>Not needed if you hold a K-ETA</td></tr>
+<tr><td>From a country that needs a visa</td><td>—</td><td>Follow your visa instructions</td></tr>
+</tbody></table></div>
+
+<h2>Should I apply for a K-ETA anyway?</h2>
+<p>You can, even if you're exempt. The main benefit is that K-ETA holders don't have to submit an arrival card. It costs ₩10,000, isn't refundable, and is generally valid for three years within your passport's validity. For a single trip, most travelers simply skip it and fill in the free e-Arrival Card.</p>
+
+<h2>Avoid fake sites</h2>
+<div class="note warn">Search results are full of lookalike K-ETA and arrival-card sites that charge "processing fees." The only official sites are <b>k-eta.go.kr</b> (K-ETA, ₩10,000) and <b>e-arrivalcard.go.kr</b> (free). If a site asks for more, close it.</div>
+<p>More pre-trip essentials: <a href="before-you-go.html">Before you go</a> · Planning a winter trip? <a href="winter.html">Winter 2026–27 guide</a></p>
+</section>
+"""
+KETA_FAQ = [
+  ("Do I need a K-ETA for Korea in 2027?", "Not if you're a national of one of the 22 exempt countries and regions, such as the US, UK, Canada, Australia, Japan, Germany or France. The exemption now runs through December 31, 2027. Other visa-free nationalities generally do."),
+  ("Do I still need the e-Arrival Card if I'm K-ETA exempt?", "Yes. Submit it free on e-arrivalcard.go.kr within three days before arrival, unless you hold a valid K-ETA."),
+  ("I read that K-ETA is required from January 2027. Is that wrong?", "That was true before November 23, 2026, when Korea extended the exemption by a year. Articles written before then haven't caught up."),
+  ("How much does a K-ETA cost?", "₩10,000 on the official site, non-refundable. Sites charging more are third-party agents."),
+]
+KETA_SRC = [("K-ETA official site (notices)", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/")]
+_k = [p["slug"] for p in PAGES].index("before-you-go") + 1
+PAGES.insert(_k, {"slug": "k-eta-2027", "title": "K-ETA 2027: Exemption Extended to Dec 31, 2027 — Who Needs It? | K-Travel Kit",
+   "desc": "Korea extended the K-ETA exemption for 22 countries to December 31, 2027. Who is exempt, why you still need the free e-Arrival Card, and how to avoid fake sites.",
+   "body": KETA, "faq": KETA_FAQ, "sources": KETA_SRC})
+
+# ---------- e-Arrival Card page (checked 2026-11-29 against Ministry of Justice guidance) ----------
+EARRIVAL = head("Korea e-Arrival Card: when to submit and how, step by step", "Almost every visitor to Korea now submits the arrival card online. It's free, takes about five minutes, and you can do it any time from three days before you land until you reach passport control.") + """
+<div class="timeline" aria-label="When you can submit">
+<div class="tl-step"><b>3 days before</b><span>Submission opens (Korea time)</span></div>
+<div class="tl-step"><b>2 days before</b><span>Best time: do it at home</span></div>
+<div class="tl-step"><b>1 day before</b><span>Still fine</span></div>
+<div class="tl-step last"><b>Arrival day</b><span>Allowed until you reach passport control</span></div>
+</div>
+""" + facts(
+    ("Cost", "Free", "on the official site only"),
+    ("Time needed", "≈ 5 minutes", "per person"),
+    ("Valid for", "72 hours", "after you submit")) + """
+<section class="body">
+<div class="note"><b>Example:</b> landing on March 31? You can submit on March 29, March 30, or March 31 (before immigration). If you don't enter Korea within 72 hours of submitting, the card expires and you need to submit again.</div>
+
+<h2>Do I need one?</h2>
+<p><b>Yes</b>, if you're a foreign visitor coming for a short stay (tourism, business, visiting friends), including travelers from <a href="k-eta-2027.html">K-ETA-exempt countries</a>.</p>
+<p><b>No</b>, if you hold a valid K-ETA, are a registered foreign resident of Korea, hold a group e-visa, or are airline crew. Korean citizens don't need one.</p>
+
+<h2>What to have ready</h2>
+<ul>
+<li>Your <b>passport</b></li>
+<li>Your <b>flight number</b> into Korea</li>
+<li>The <b>address</b> of where you're staying in Korea (hotel or accommodation address)</li>
+<li>An <b>email address</b> for the confirmation</li>
+</ul>
+
+<h2>How to submit, step by step</h2>
+<ol class="steps">
+<li><b>Open the official site:</b> go to <b>e-arrivalcard.go.kr</b> on your phone or computer (you can also scan the QR code shown at airports). Switch the language to English at the top.</li>
+<li><b>Choose your form:</b> pick the individual e-Arrival Card. Traveling as a big group? There is a separate group option.</li>
+<li><b>Agree to the terms</b> and enter your email address.</li>
+<li><b>Enter your passport details</b> exactly as they appear in your passport.</li>
+<li><b>Enter your trip details:</b> flight number, arrival date, purpose of visit, planned departure, your address and contact in Korea, and your occupation.</li>
+<li><b>Add family members:</b> children under 14 can't submit for themselves, so a parent or family member submits on their behalf.</li>
+<li><b>Submit.</b> You'll get an email with your issue number and expiry time.</li>
+<li><b>Save it (optional):</b> download the PDF or take a screenshot. Immigration officers can see your submission when they scan your passport, so you don't need to print or show it.</li>
+</ol>
+
+<h2>Made a mistake or changed plans?</h2>
+<p>Before you go through immigration, you can look up your card on the official site with your issue number or email address and edit your flight, address, contact or job details.</p>
+
+<h2>Forgot to do it?</h2>
+<p>Don't panic. You can still submit after landing, as long as it's before passport control. Connect to the free airport Wi-Fi and fill it in while you walk to immigration.</p>
+
+<div class="note warn"><b>Watch out for fake sites.</b> Search ads often lead to lookalike sites that charge a "service fee." The official e-Arrival Card is free, and the only official address is <b>e-arrivalcard.go.kr</b>.</div>
+<p>Next: <a href="before-you-go.html">the rest of your pre-trip checklist</a>.</p>
+</section>
+"""
+EARRIVAL_FAQ = [
+  ("When should I submit the Korea e-Arrival Card?", "Any time from 3 days before your arrival date (Korea time) until you reach passport control. Submitting 1–2 days before you fly is easiest."),
+  ("Can I submit it after landing in Korea?", "Yes, as long as you haven't gone through immigration yet. Use the airport Wi-Fi."),
+  ("Do I need to print or show the confirmation?", "No. Immigration officers can check your submission when they scan your passport. Keep a screenshot as a backup if you like."),
+  ("How long is it valid?", "72 hours after you submit. If you arrive later than that, submit a new one."),
+  ("Do children need one?", "Yes. Children under 14 must have a parent or family member submit for them."),
+  ("I have a K-ETA. Do I still need it?", "No. Travelers with a valid K-ETA don't need to submit an arrival card."),
+]
+EARRIVAL_SRC = [("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"),
+                ("Korea Immigration Service (Ministry of Justice)", "https://www.immigration.go.kr/")]
+_e = [p["slug"] for p in PAGES].index("before-you-go") + 1
+PAGES.insert(_e, {"slug": "e-arrival-card", "title": "Korea e-Arrival Card 2026–27: When to Submit & How (Step by Step) | K-Travel Kit",
+   "desc": "When to submit Korea's free e-Arrival Card (from 3 days before arrival until passport control), what you need, step-by-step instructions, and how to edit it.",
+   "body": EARRIVAL, "faq": EARRIVAL_FAQ, "sources": EARRIVAL_SRC})

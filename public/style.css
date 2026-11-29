@@ -1,0 +1,118 @@
+/* VOICE: a friendly, trustworthy travel kit — like a well-made pocket guide, not a brochure.
+   IDEA: a boarding-pass / travel-kit card: every page opens with "what you need to know" up top, dated.
+   PICTURE: a hanok roofline in snow on the home page; fact cards with big key numbers on guide pages.
+   COLOUR and TYPE: white ground, ink, deep jade (palace dancheong green) and a sharp vermilion accent. Sora headings + Inter body (Noto CJK fallbacks for zh/ja later).
+   LAYOUT: top bar, hero, card grid; guide pages = title, key-facts strip, readable column, sources. Stacks under 700px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1517);--ink:light-dark(#16202a,#e8eeee);--mute:light-dark(#5a6672,#9aabae);
+--rule:light-dark(#e1e6e8,#25343a);--panel:light-dark(#f2f7f5,#14211f);--jade:light-dark(#0f6e5d,#4fc2a8);
+--red:light-dark(#d0362c,#ff7a6e);--snow:light-dark(#eaf2f4,#16252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--jade)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3,.logo{font-family:Sora,Inter,"Noto Sans SC","Noto Sans JP",sans-serif}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+
+/* top bar */
+.top{border-bottom:1px solid var(--rule);position:relative;z-index:2;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.5px}
+.logo b{color:var(--red)}
+.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+.top nav a{color:var(--ink);text-decoration:none;padding:10px 11px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:var(--panel)}
+.top nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,32px)}
+.hero h1{font-size:clamp(34px,5.2vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-1px;text-wrap:balance}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:0 0 20px;max-width:38ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--jade);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.scene{border-radius:24px;overflow:hidden;background:var(--snow);aspect-ratio:5/4}
+.scene svg{width:100%;height:100%;display:block}
+
+/* season banner */
+.banner{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 20px;margin:8px 0 28px}
+.banner b{font-family:Sora,Inter,sans-serif;font-size:18px}
+.banner a{color:var(--bg);font-weight:600}
+
+/* cards */
+.section-title{font-size:24px;margin:28px 0 12px;letter-spacing:-.3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:28px}
+.card{display:grid;gap:6px;align-content:start;padding:20px;border:1px solid var(--rule);border-radius:18px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--jade)}
+.card em{font-style:normal;font-size:13px;font-weight:600;color:var(--red)}
+.card b{font-family:Sora,Inter,sans-serif;font-size:19px}
+.card span{color:var(--mute);font-size:15px}
+
+/* guide pages */
+.page-head{padding:clamp(28px,4vw,48px) 0 8px;max-width:780px}
+.page-head h1{font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.6px;text-wrap:balance}
+.page-head p{color:var(--mute);margin:0;font-size:18px}
+.checked{display:inline-block;margin-top:12px;font-size:13px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0 8px}
+.fact{background:var(--panel);border-radius:16px;padding:16px 18px;display:grid;gap:2px}
+.fact span{font-size:13px;color:var(--mute)}
+.fact b{font-family:Sora,Inter,sans-serif;font-size:22px;line-height:1.2}
+.fact small{font-size:14px;color:var(--mute)}
+.body{max-width:760px;padding-bottom:12px}
+.body h2{font-size:25px;margin:38px 0 10px;letter-spacing:-.3px;text-wrap:balance}
+.body h3{font-size:19px;margin:24px 0 6px}
+.body li{margin:4px 0}
+.note{background:var(--panel);border-left:4px solid var(--jade);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.note.warn{border-left-color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+
+/* tour cards with partner buttons */
+.tours{display:grid;gap:14px;margin:16px 0}
+.tour{border:1px solid var(--rule);border-radius:18px;padding:18px 20px;display:grid;gap:8px}
+.tour h3{margin:0;font-size:20px}
+.tour .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--panel);border-radius:999px;padding:3px 10px}
+.tour p{margin:0}
+.partner{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.partner a{font-size:14px;font-weight:600;border:1px solid var(--jade);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.partner a:hover{background:var(--jade);color:#fff}
+.disclose{font-size:13px;color:var(--mute)}
+
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+.sources{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:36px;padding-top:12px}
+.sources ul{padding-left:18px}
+
+/* ad slots: hidden until filled */
+.ad{margin:24px 0;text-align:center}
+.ad:empty{display:none}
+
+/* footer */
+.foot{border-top:1px solid var(--rule);margin-top:44px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1}
+.foot nav a{color:var(--mute);font-size:14px;padding:6px 0}
+.foot .fine{width:100%;font-size:13px;color:var(--mute);margin:0}
+
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:16/10}.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none}}
+@media(prefers-reduced-motion:no-preference){.flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(420px)}}}
+/* emergency accents */
+.top nav a.sos{color:var(--red);font-weight:600}
+.top nav a.sos[aria-current=page]{background:var(--red);color:#fff}
+.fact.sos{background:var(--red);color:#fff}.fact.sos span,.fact.sos small{color:#fff;opacity:.9}
+.fact.sos b{font-size:34px}
+.card.sos{border-color:var(--red)}
+/* e-Arrival timeline + steps */
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:22px 0 6px;max-width:900px}
+.tl-step{position:relative;padding:28px 10px 0 0;border-top:6px solid var(--jade);display:grid;gap:2px}
+.tl-step::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--jade)}
+.tl-step.last{border-top-color:var(--red)}.tl-step.last::before{border-color:var(--red)}
+.tl-step b{font-family:Sora,Inter,sans-serif;font-size:17px}.tl-step span{font-size:14px;color:var(--mute)}
+ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
+.card.first{border:2px solid var(--jade);background:var(--panel)}
+@media(max-width:600px){.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px}}
