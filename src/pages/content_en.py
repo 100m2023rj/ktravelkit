@@ -60,8 +60,8 @@ HOME = f"""<section class="hero">
 <a class="card" href="what-to-wear.html"><em>Month by month</em><b>What to wear</b><span>How cold it really gets, how locals layer, and a winter packing list.</span></a>
 <a class="card" href="save-money.html"><em>Spend less</em><b>Save money</b><span>Unlimited transit passes, free palace entry, tax refunds and seasonal sales.</span></a>
 <a class="card" href="tours.html"><em>Day trips</em><b>Tours from Seoul</b><span>The best one-day trips in winter, and when a private tour is worth it.</span></a>
-<a class="card" href="food.html"><em>Eat well</em><b>Food</b><span>Dishes to try first, how to book popular restaurants, and table etiquette.</span></a>
-<a class="card" href="shopping.html"><em>Shop smart</em><b>Shopping</b><span>Where to shop by neighborhood, K-beauty and tax-free tips.</span></a>
+<a class="card" href="kfood.html"><em>Eat well</em><b>Food</b><span>Dishes to try first, how to book popular restaurants, and table etiquette.</span></a>
+<a class="card" href="kbeauty.html"><em>Shop smart</em><b>Shopping</b><span>Where to shop by neighborhood, K-beauty and tax-free tips.</span></a>
 <a class="card" href="tips.html"><em>Like a local</em><b>Local tips</b><span>Taxis, maps, convenience stores and everyday etiquette.</span></a>
 <a class="card sos" href="emergency.html"><em>Save before you go</em><b>Emergency help</b><span>112, 119, 1330, English-speaking hospitals and lost passports.</span></a>
 </div>
@@ -575,10 +575,10 @@ HELP_SRC = [("UK Government — getting help in South Korea", "https://www.gov.u
             ("Visit Korea — 1330 Travel Hotline", "https://english.visitkorea.or.kr/")]
 
 _new = [
-  {"slug": "food", "title": "Korean Food Guide: What to Eat, How to Book Restaurants & Etiquette | K-Travel Kit",
+  {"slug": "kfood", "title": "Korean Food Guide: What to Eat, How to Book Restaurants & Etiquette | K-Travel Kit",
    "desc": "Ten Korean dishes to try first, how to book popular Seoul restaurants with CatchTable Global, how ordering and paying work, and tips for dietary needs.",
    "body": FOOD, "faq": FOOD_FAQ, "sources": FOOD_SRC},
-  {"slug": "shopping", "title": "Seoul Shopping Guide: Neighborhoods, Olive Young & Tax Refunds | K-Travel Kit",
+  {"slug": "kbeauty", "title": "Seoul Shopping Guide: Neighborhoods, Olive Young & Tax Refunds | K-Travel Kit",
    "desc": "Where to shop in Seoul by neighborhood, K-beauty at Olive Young, how tourist tax refunds work, and practical shopping tips.",
    "body": SHOP, "faq": SHOP_FAQ, "sources": SHOP_SRC},
   {"slug": "emergency", "title": "Emergency Help in Korea: 112, 119, 1330 & English-Speaking Hospitals | K-Travel Kit",
