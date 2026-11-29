@@ -133,8 +133,12 @@ WINTER = head("Korea in winter 2026–27", "December to February is cold, bright
 <section class="body">
 <h2>Key dates at a glance</h2>
 <div class="scroll"><table><thead><tr><th>Dates</th><th>What</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td class="num">Dec 11 – Jan 31</td><td>Seoul Winter Festival</td><td>Seoul's big citywide winter festival: light shows, Christmas markets and media art around Gwanghwamun Square, Cheonggyecheon Stream, Seoul Plaza, DDP, Bosingak and the Han River. Each program has its own dates, so check before you go.</td></tr>
+<tr><td class="num">Dec 18 – Feb 9</td><td>Seoul Plaza ice rink</td><td>Outdoor skating in front of City Hall for about ₩1,000 per hour, skates and helmet included. Half the tickets are sold online, half on site.</td></tr>
 <tr><td class="num">Dec 23 – Feb 13</td><td>Korea Grand Sale</td><td>Korea's winter shopping and culture festival for foreign visitors, with discounts, coupons and gifts at participating businesses.</td></tr>
+<tr><td class="num">Dec 24 – 27</td><td>Han River Christmas market</td><td>A Christmas market at Ttukseom Hangang Park. A Finnish-style outdoor "night sauna" with river views is planned at the same park from Dec 24 to 31; sign-ups had not opened yet when we checked.</td></tr>
 <tr><td class="num">Dec 25</td><td>Christmas (public holiday)</td><td>Busy shopping districts and festive lights; book restaurants ahead.</td></tr>
+<tr><td class="num">Dec 31</td><td>Bosingak bell-ringing</td><td>Seoul's New Year countdown: the old bell is rung at midnight. Expect huge crowds and road closures around Jonggak; arrive early or watch the broadcast.</td></tr>
 <tr><td class="num">Jan 1</td><td>New Year's Day (public holiday)</td><td>Sunrise trips to the east coast are a Korean tradition.</td></tr>
 <tr><td class="num">Jan 9 – 31</td><td>Hwacheon Sancheoneo Ice Festival</td><td>Ice fishing and winter games in Gangwon. 2027 prices and programs are still being finalised.</td></tr>
 <tr><td class="num">Jan 16 – Feb 14</td><td>Cheorwon Hantan River Ice Trekking</td><td>Walk on the frozen river between basalt cliffs.</td></tr>
@@ -156,14 +160,19 @@ WINTER = head("Korea in winter 2026–27", "December to February is cold, bright
 <p>Resorts in Gangwon and Gyeonggi run from roughly December to early March, depending on snow. Day trips with shuttle, lift pass and rental bundled together are popular with first-timers. See <a href="tours.html">Tours</a>.</p>
 <h3>Warming up like a local</h3>
 <p>A <i>jjimjilbang</i> (Korean spa and sauna) is the classic winter refuge: hot pools, heated floors and snacks, often open late.</p>
+<h3>Winter street snacks</h3>
+<p>Look for <i>bungeoppang</i> (fish-shaped pastry filled with sweet red bean), <i>hotteok</i> (syrup-filled pancakes) and roasted sweet potatoes and chestnuts. Stalls usually take cash or bank transfer only, so carry a few ₩1,000 notes. Strawberry season also starts in winter, and cafés roll out strawberry desserts. More in <a href="kfood.html">K-Food</a>.</p>
+<h3>Late nights in Seoul</h3>
+<p>Seoul is pushing its night-time offer. A new late-night "Firefly Bus" (<i>Bandeutburi</i> bus) links nightlife areas rather than residential areas. Route 01 runs between Gangnam and Hongik Univ. stations via Seoul Station, Myeongdong, DDP and Gwanghwamun, roughly 11:20 pm to 2:10 am, for about ₩3,000. It is new, so check the stop and times on a map app before you rely on it.</p>
 <p>Next: <a href="what-to-wear.html">what to wear for a Korean winter</a>.</p>
 </section>
 """
 WINTER_FAQ = [
   ("Is winter a good time to visit Korea?", "Yes, if you dress for the cold. It is quieter than spring and autumn, the Korea Grand Sale runs through most of the season, and you get snow activities you can't do at other times."),
+  ("What's on in Seoul in December 2026?", "The Seoul Winter Festival runs from December 11, 2026 to January 31, 2027 around Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Bosingak and the Han River. The Seoul Plaza ice rink opens on December 18, and a Christmas market runs at Ttukseom Hangang Park from December 24 to 27."),
   ("What closes during Seollal?", "Many small family-run restaurants and market stalls close for part of the holiday. Convenience stores, big chains and most major attractions stay open, but always check the specific place."),
 ]
-WINTER_SRC = [("Visit Korea — festivals", "https://english.visitkorea.or.kr/"), ("Hwacheon Sancheoneo Ice Festival", "https://www.narafestival.com/")]
+WINTER_SRC = [("Visit Korea — festivals", "https://english.visitkorea.or.kr/"), ("Seoul Metropolitan Government — news", "https://mediahub.seoul.go.kr/"), ("Seoul Winter Festival — programs", "https://winta.co.kr/"),("Hwacheon Sancheoneo Ice Festival", "https://www.narafestival.com/")]
 
 WEAR = head("What to wear in Korea, month by month", "Korea has four strong seasons. Winters are cold and dry, summers are hot and humid. Here's how to pack, and how locals actually dress.") + facts(
     ("Dec – Feb", "Layers", "plus a windproof outer coat"),
