@@ -8,3 +8,6 @@ Practical Korea travel guide for foreign visitors.
 - `wrangler.jsonc` — Cloudflare Workers config. `name` must match the Worker in the dashboard.
 
 Deploys automatically when changes are pushed to `main` (Cloudflare Workers Builds).
+
+## Deploy
+Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
