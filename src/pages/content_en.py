@@ -51,6 +51,7 @@ HOME = f"""<section class="hero">
 {SCENE}
 </section>
 <div class="banner"><b>Coming this winter?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA needed for 22 countries through Dec 31, 2027</a> · Korea Grand Sale Dec 23 – Feb 13 · Seollal holiday Feb 6–9</span><a href="winter.html">See the winter guide →</a></div>
+<div class="banner teaser"><b>New Dec 1: exclusive tours</b><span>Unusual one-day and half-day tours at surprising prices, not sold on the big booking sites.</span><a href="tours.html#exclusive">Get a sneak peek →</a></div>
 <div class="ad" data-slot="home-top"></div>
 <h2 class="section-title">The kit</h2>
 <div class="cards">
@@ -270,7 +271,14 @@ def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide")):
     return (f'<article class="tour"><h3>{title}</h3><div class="meta">' + "".join(f'<span class="tag">{t}</span>' for t in tags) +
             f'</div><p>{text}</p>{partner(*names)}</article>')
 
-TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
+TEASER = """
+<div class="banner teaser" id="exclusive"><b>Coming December 1: our own exclusive tours</b>
+<span>Unusual one-day and half-day tours at prices that will surprise you. You won't find them on Klook, KKday, GetYourGuide or Viator. Check back on this page on <b>December 1 (Korea time)</b>.</span>
+<span class="countdown" data-until="2026-12-01T00:00:00+09:00"></span></div>
+<script>(function(){var el=document.querySelector('#exclusive .countdown');if(!el)return;var t=Date.parse(el.dataset.until);function u(){var d=t-Date.now();if(d<=0){el.textContent='Now live. Reload the page to see them.';return}var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4);el.textContent='Opens in '+Math.floor(h/24)+'d '+(h%24)+'h '+m+'m';}u();setInterval(u,30000);})();</script>
+"""
+
+TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + TEASER + DISCLOSE + """
 <section class="body">
 <h2>Winter day trips</h2>
 <div class="tours">
