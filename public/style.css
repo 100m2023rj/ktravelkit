@@ -116,5 +116,3 @@ summary{font-weight:600;cursor:pointer;min-height:32px}
 ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
 .card.first{border:2px solid var(--jade);background:var(--panel)}
 @media(max-width:600px){.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px}}
-.banner.teaser{background:var(--red,#d0362c)}
-.banner .countdown{font-family:Sora,Inter,sans-serif;font-weight:700}

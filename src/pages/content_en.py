@@ -51,7 +51,6 @@ HOME = f"""<section class="hero">
 {SCENE}
 </section>
 <div class="banner"><b>Coming this winter?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA needed for 22 countries through Dec 31, 2027</a> · Korea Grand Sale Dec 23 – Feb 13 · Seollal holiday Feb 6–9</span><a href="winter.html">See the winter guide →</a></div>
-<div class="banner teaser"><b>New Dec 1: exclusive tours</b><span>Unusual one-day and half-day tours at surprising prices, not sold on the big booking sites.</span><a href="tours.html#exclusive">Get a sneak peek →</a></div>
 <div class="ad" data-slot="home-top"></div>
 <h2 class="section-title">The kit</h2>
 <div class="cards">
@@ -271,15 +270,9 @@ def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide")):
     return (f'<article class="tour"><h3>{title}</h3><div class="meta">' + "".join(f'<span class="tag">{t}</span>' for t in tags) +
             f'</div><p>{text}</p>{partner(*names)}</article>')
 
-TEASER = """
-<div class="banner teaser" id="exclusive"><b>Coming December 1: our own exclusive tours</b>
-<span>Unusual one-day and half-day tours at prices that will surprise you. You won't find them on Klook, KKday, GetYourGuide or Viator. Check back on this page on <b>December 1 (Korea time)</b>.</span>
-<span class="countdown" data-until="2026-12-01T00:00:00+09:00"></span></div>
-<script>(function(){var el=document.querySelector('#exclusive .countdown');if(!el)return;var t=Date.parse(el.dataset.until);function u(){var d=t-Date.now();if(d<=0){el.textContent='Now live. Reload the page to see them.';return}var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4);el.textContent='Opens in '+Math.floor(h/24)+'d '+(h%24)+'h '+m+'m';}u();setInterval(u,30000);})();</script>
-"""
-
-TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + TEASER + DISCLOSE + """
+TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
 <section class="body">
+<p class="lead-link">Leaving today or tomorrow? See <a href="last-minute-tours.html">last-minute tours</a>.</p>
 <h2>Winter day trips</h2>
 <div class="tours">
 """ + tour("DMZ (Demilitarized Zone)", ["Half or full day", "History", "Passport required"],
@@ -412,6 +405,50 @@ CONTACT = """<section class="page-head"><h1>Contact us</h1><p>Questions about yo
 
 NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doesn't exist. <a href="index.html">Back to the K-Travel Kit home page</a>.</p></section>"""
 
+LASTMIN = head("Last-minute tours from Seoul", "Plans fell through, or the weather turned? Here's what you can still book for today or tomorrow, and how to avoid the classic last-minute mistakes.") + facts(
+    ("Look for", "Instant confirmation", "you get the voucher right away"),
+    ("Book by", "The evening before", "many tours close bookings 12–24h ahead"),
+    ("Hardest to get late", "DMZ", "passport details needed in advance")) + DISCLOSE + """
+<section class="body">
+<h2>How to find a tour for today or tomorrow</h2>
+<ol class="steps">
+<li><b>Filter by date and "instant confirmation".</b> On Klook, KKday and GetYourGuide, set the date to today or tomorrow and choose instant confirmation. Tours that say "confirmed within 24–48 hours" are risky when you are leaving soon.</li>
+<li><b>Check the booking cut-off.</b> It's in the tour details. Many day trips stop taking bookings the evening before, around 6 pm, or 24 hours ahead.</li>
+<li><b>Check the meeting point and time.</b> Most day trips leave central Seoul between 7 and 9 am, usually from near Hongik Univ., Myeongdong or Dongdaemun stations. Make sure you can get there in time from your hotel.</li>
+<li><b>Read the cancellation rule.</b> Last-minute bookings are often non-refundable. Check the weather before you pay.</li>
+</ol>
+
+<h2>Usually easy to book at short notice</h2>
+<div class="tours">
+""" + tour("Nami Island, Petite France & Garden of Morning Calm", ["Full day", "Runs daily", "Shuttle or guided"],
+    "The classic Gangwon day trip, with lots of departures, so seats are often left for the next day. In winter, the Garden of Morning Calm's evening light festival is the highlight.") + \
+tour("Seoul night tours", ["Evening", "Same-day friendly"],
+    "Han River cruises, Namsan Seoul Tower and night food tours often have same-day spots. A good fallback when the morning is gone.") + \
+tour("Theme park tickets (Everland, Lotte World)", ["Full or half day", "Ticket only"],
+    "Mobile tickets are usually usable the same day. Check whether the ticket includes a shuttle bus or if you need to get there on your own.") + \
+tour("Ski or snow day trip", ["Full day", "Dec – Mar", "Bundles shuttle, lift & rental"],
+    "Packages with a shuttle, lift pass and rental gear sell out on weekends, but weekday seats are often free the day before. Bring gloves, as they're rarely included.") + \
+"""
+</div>
+
+<h2>Harder to get at the last minute</h2>
+<ul>
+<li><b>DMZ tours.</b> Operators must register your passport details in advance. Most close bookings 1–3 days before, and tours can be cancelled at short notice for security reasons.</li>
+<li><b>Weekend and holiday trips.</b> Christmas, New Year and the Seollal holiday (Feb 6–9, 2027) fill up early.</li>
+<li><b>Small-group and private tours.</b> Guides need time to confirm. Message the operator before you pay.</li>
+</ul>
+
+<h2>No booking needed</h2>
+<p>If everything is sold out, you can still go on your own. The palaces, Bukchon, Insadong, the Cheonggyecheon Stream and Seoul's winter festival lights are all easy to reach by subway. See <a href="winter.html">Winter 2026–27</a> and <a href="tips.html">Local tips</a>.</p>
+<p>Planning further ahead? See <a href="tours.html">all day tours from Seoul</a>.</p>
+</section>
+"""
+LASTMIN_FAQ = [
+  ("Can I book a day tour from Seoul for tomorrow?", "Often, yes. Choose a tour with instant confirmation and book before its cut-off, which is usually the evening before. Nami Island trips, night tours and theme park tickets are the easiest to get at short notice."),
+  ("Can I book a DMZ tour last minute?", "It is difficult. DMZ tours need your passport details registered in advance, so most stop taking bookings 1 to 3 days before departure."),
+  ("Are last-minute tours cheaper?", "Not usually in Korea. Prices on the big booking sites rarely drop on the day. The main last-minute risk is that bookings can't be refunded, so check the weather first."),
+]
+
 PAGES = [
   {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
    "desc": "A practical Korea travel kit: K-ETA and e-Arrival Card rules, what to wear each month, ways to save money, the best day tours from Seoul, and local tips.", "body": HOME},
@@ -430,6 +467,9 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "last-minute-tours", "title": "Last-Minute Tours from Seoul: What You Can Still Book Today or Tomorrow | K-Travel Kit",
+   "desc": "How to book a day tour from Seoul for today or tomorrow: instant confirmation, booking cut-offs, which tours are easy to get late and which (like the DMZ) are not.",
+   "body": LASTMIN, "faq": LASTMIN_FAQ},
   {"slug": "tips", "title": "Korea Local Tips: Taxis, Maps, Restaurants, Etiquette & Help Numbers | K-Travel Kit",
    "desc": "How to get a taxi in Korea as a tourist, which map apps to use, restaurant etiquette, convenience stores and emergency numbers.",
    "body": TIPS, "sources": TIPS_SRC},
