@@ -272,7 +272,7 @@ def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide")):
 
 TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
 <section class="body">
-<p class="lead-link">Leaving today or tomorrow? See <a href="last-minute-tours.html">last-minute tours</a>.</p>
+<p class="lead-link">Spontaneous? See today's <a href="last-minute-deals.html">last-minute deals</a>: discounted tours, salons, hanbok rental and activities.</p>
 <h2>Winter day trips</h2>
 <div class="tours">
 """ + tour("DMZ (Demilitarized Zone)", ["Half or full day", "History", "Passport required"],
@@ -405,48 +405,62 @@ CONTACT = """<section class="page-head"><h1>Contact us</h1><p>Questions about yo
 
 NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doesn't exist. <a href="index.html">Back to the K-Travel Kit home page</a>.</p></section>"""
 
-LASTMIN = head("Last-minute tours from Seoul", "Plans fell through, or the weather turned? Here's what you can still book for today or tomorrow, and how to avoid the classic last-minute mistakes.") + facts(
-    ("Look for", "Instant confirmation", "you get the voucher right away"),
-    ("Book by", "The evening before", "many tours close bookings 12–24h ahead"),
-    ("Hardest to get late", "DMZ", "passport details needed in advance")) + DISCLOSE + """
+# ── Last-minute deals ─────────────────────────────────────────────
+# Add a deal: copy one dict into DEALS. Times are Korea time (+09:00).
+# Expired deals (book_by in the past) hide themselves automatically.
+# cat: "tour" | "beauty" | "hanbok" | "activity"
+DEALS = [
+  # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
+  #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
+  #  "book_by": "2026-12-03T09:00:00+09:00", "url": "https://..."},
+]
+CAT_NAME = {"tour": "Tours", "beauty": "Hair & beauty", "hanbok": "Hanbok rental", "activity": "Activities"}
+
+def _deal(d):
+    off = round(100 * (1 - d["now"] / d["was"])) if d.get("was") else 0
+    return (f'<article class="tour deal" data-cat="{d["cat"]}" data-until="{d["book_by"]}">'
+            f'<div class="meta"><span class="tag">{CAT_NAME[d["cat"]]}</span>' + (f'<span class="tag off">−{off}%</span>' if off else "") +
+            f'<span class="tag left">{d["left"]} spots left</span></div><h3>{d["title"]}</h3>'
+            f'<p>{d["where"]} · {d["when"]}</p><p class="price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "") +
+            f'<b>₩{d["now"]:,}</b></p><p class="cd"></p>'
+            f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
+
+LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
+    ("What", "Unsold spots", "tours, beauty, hanbok, activities"),
+    ("Discounts", "Big savings", "the closer to start, the cheaper"),
+    ("Updated", "Daily", "expired deals disappear")) + """
 <section class="body">
-<h2>How to find a tour for today or tomorrow</h2>
+<div class="chips" role="group" aria-label="Filter deals">
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="tour">Tours</button><button class="chip" data-f="beauty">Hair &amp; beauty</button><button class="chip" data-f="hanbok">Hanbok rental</button><button class="chip" data-f="activity">Activities</button>
+</div>
+<div class="tours deals">
+""" + "".join(_deal(d) for d in DEALS) + """
+</div>
+<p class="empty" hidden>No deals right now. New ones are added daily, often for the same or next day, so check back soon.</p>
+
+<h2>How it works</h2>
 <ol class="steps">
-<li><b>Filter by date and "instant confirmation".</b> On Klook, KKday and GetYourGuide, set the date to today or tomorrow and choose instant confirmation. Tours that say "confirmed within 24–48 hours" are risky when you are leaving soon.</li>
-<li><b>Check the booking cut-off.</b> It's in the tour details. Many day trips stop taking bookings the evening before, around 6 pm, or 24 hours ahead.</li>
-<li><b>Check the meeting point and time.</b> Most day trips leave central Seoul between 7 and 9 am, usually from near Hongik Univ., Myeongdong or Dongdaemun stations. Make sure you can get there in time from your hotel.</li>
-<li><b>Read the cancellation rule.</b> Last-minute bookings are often non-refundable. Check the weather before you pay.</li>
+<li><b>Pick a deal before its timer runs out.</b> Each deal shows its start time, how many spots are left and the booking deadline (Korea time).</li>
+<li><b>Book through the deal's button.</b> Check what's included, the meeting point and the cancellation rules before you pay. Last-minute deals are often non-refundable.</li>
+<li><b>Show up on time.</b> Salons and rental shops may give your slot away if you're more than 10–15 minutes late.</li>
 </ol>
 
-<h2>Usually easy to book at short notice</h2>
-<div class="tours">
-""" + tour("Nami Island, Petite France & Garden of Morning Calm", ["Full day", "Runs daily", "Shuttle or guided"],
-    "The classic Gangwon day trip, with lots of departures, so seats are often left for the next day. In winter, the Garden of Morning Calm's evening light festival is the highlight.") + \
-tour("Seoul night tours", ["Evening", "Same-day friendly"],
-    "Han River cruises, Namsan Seoul Tower and night food tours often have same-day spots. A good fallback when the morning is gone.") + \
-tour("Theme park tickets (Everland, Lotte World)", ["Full or half day", "Ticket only"],
-    "Mobile tickets are usually usable the same day. Check whether the ticket includes a shuttle bus or if you need to get there on your own.") + \
-tour("Ski or snow day trip", ["Full day", "Dec – Mar", "Bundles shuttle, lift & rental"],
-    "Packages with a shuttle, lift pass and rental gear sell out on weekends, but weekday seats are often free the day before. Bring gloves, as they're rarely included.") + \
-"""
-</div>
-
-<h2>Harder to get at the last minute</h2>
-<ul>
-<li><b>DMZ tours.</b> Operators must register your passport details in advance. Most close bookings 1–3 days before, and tours can be cancelled at short notice for security reasons.</li>
-<li><b>Weekend and holiday trips.</b> Christmas, New Year and the Seollal holiday (Feb 6–9, 2027) fill up early.</li>
-<li><b>Small-group and private tours.</b> Guides need time to confirm. Message the operator before you pay.</li>
-</ul>
-
-<h2>No booking needed</h2>
-<p>If everything is sold out, you can still go on your own. The palaces, Bukchon, Insadong, the Cheonggyecheon Stream and Seoul's winter festival lights are all easy to reach by subway. See <a href="winter.html">Winter 2026–27</a> and <a href="tips.html">Local tips</a>.</p>
+<h2>Run a tour, salon or rental shop in Korea?</h2>
+<p>If you have empty slots coming up, we can list them here for international visitors. Email <a href="mailto:info@ktravelkit.com?subject=Last-minute%20deal%20listing">info@ktravelkit.com</a> with what you offer, the time, the normal and discounted price, and how guests should book.</p>
 <p>Planning further ahead? See <a href="tours.html">all day tours from Seoul</a>.</p>
 </section>
+<script>(function(){
+var cards=[].slice.call(document.querySelectorAll('.deal')),empty=document.querySelector('.empty'),f='all';
+function fmt(ms){var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h>=24?Math.floor(h/24)+'d '+(h%24)+'h ':h+'h ')+m+'m';}
+function tick(){var now=Date.now(),shown=0;cards.forEach(function(c){var left=Date.parse(c.dataset.until)-now,ok=left>0&&(f==='all'||c.dataset.cat===f);
+ c.hidden=!ok;if(left>0)c.querySelector('.cd').textContent='Book within '+fmt(left);if(ok)shown++;});empty.hidden=shown>0;}
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;tick();});});
+tick();setInterval(tick,30000);})();</script>
 """
 LASTMIN_FAQ = [
-  ("Can I book a day tour from Seoul for tomorrow?", "Often, yes. Choose a tour with instant confirmation and book before its cut-off, which is usually the evening before. Nami Island trips, night tours and theme park tickets are the easiest to get at short notice."),
-  ("Can I book a DMZ tour last minute?", "It is difficult. DMZ tours need your passport details registered in advance, so most stop taking bookings 1 to 3 days before departure."),
-  ("Are last-minute tours cheaper?", "Not usually in Korea. Prices on the big booking sites rarely drop on the day. The main last-minute risk is that bookings can't be refunded, so check the weather first."),
+  ("What is a last-minute deal?", "A tour, salon appointment, hanbok rental or activity starting soon that still has empty spots. Because the spot would otherwise go unsold, it is offered at a discount until the booking deadline."),
+  ("Can I get a refund on a last-minute deal?", "Often not. Many last-minute deals are non-refundable, so check the rules on the booking page and the weather before you pay."),
+  ("How often are new deals added?", "Daily. Deals disappear automatically when their booking deadline passes."),
 ]
 
 PAGES = [
@@ -467,8 +481,8 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
-  {"slug": "last-minute-tours", "title": "Last-Minute Tours from Seoul: What You Can Still Book Today or Tomorrow | K-Travel Kit",
-   "desc": "How to book a day tour from Seoul for today or tomorrow: instant confirmation, booking cut-offs, which tours are easy to get late and which (like the DMZ) are not.",
+  {"slug": "last-minute-deals", "title": "Last-Minute Deals in Seoul: Discounted Tours, Hair Salons, Hanbok Rental & Activities | K-Travel Kit",
+   "desc": "Last-minute deals in Seoul: tours, hair salons, hanbok rental and activities with unsold spots, discounted because they start soon. Updated daily.",
    "body": LASTMIN, "faq": LASTMIN_FAQ},
   {"slug": "tips", "title": "Korea Local Tips: Taxis, Maps, Restaurants, Etiquette & Help Numbers | K-Travel Kit",
    "desc": "How to get a taxi in Korea as a tourist, which map apps to use, restaurant etiquette, convenience stores and emergency numbers.",
