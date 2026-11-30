@@ -12,7 +12,7 @@ sys.path.insert(0, SRC)
 
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
-             nav=[("index", "All categories"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
+             nav=[("kfood", "Eat"), ("do", "Do"), ("glow", "Glow"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
              foot=[("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclosure")],
              fine="K-Travel Kit is an independent guide and is not affiliated with the Korean government. Rules and prices change, so always confirm on the official sites linked on each page. Some links are affiliate links; see our disclosure."),
 }
@@ -71,9 +71,9 @@ def head(p, lang):
 </div></header>
 <nav class="tabbar" aria-label="Main">
 <a href="index.html"{' aria-current="page"' if p["slug"]=="index" else ""}><span>🏠</span>Home</a>
-<a href="index.html#cats"><span>🗂️</span>Categories</a>
-<a href="last-minute-deals.html"{' aria-current="page"' if p["slug"]=="last-minute-deals" else ""}><span>⏰</span>Deals</a>
-<a href="index.html#trending"><span>🔥</span>Trending</a>
+<a href="kfood.html"{' aria-current="page"' if p["slug"]=="kfood" else ""}><span>🍜</span>Eat</a>
+<a href="do.html"{' aria-current="page"' if p["slug"]=="do" else ""}><span>🎟️</span>Do</a>
+<a href="glow.html"{' aria-current="page"' if p["slug"]=="glow" else ""}><span>✨</span>Glow</a>
 <a href="emergency.html" class="sos"{' aria-current="page"' if p["slug"]=="emergency" else ""}><span>🆘</span>SOS</a>
 </nav>
 <main class="wrap">

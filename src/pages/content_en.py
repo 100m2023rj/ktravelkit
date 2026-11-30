@@ -51,27 +51,35 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 </svg></div>"""
 
 # ── Home: category grid + trending reels ──────────────────────────
-# Category tiles: (slug, icon, label, tint) — main grid is 2 rows x 5 like a city-guide app
-CATS_MAIN = [
-  ("kfood", "🍜", "Restaurants", "#fff1e6"),
-  ("attraction-tickets", "🎟️", "Tickets", "#eef3ff"),
-  ("tours", "🚌", "Day tours", "#e8f6f1"),
-  ("activities", "⛷️", "Activities", "#eaf4ff"),
-  ("kbeauty", "🛍️", "Shopping", "#fdeeee"),
-  ("beauty-salons", "💇", "Hair & nails", "#fdeef4"),
-  ("massage-spa", "💆", "Massage & spa", "#f2edff"),
-  ("skin-clinics", "✨", "Skin clinics", "#fff6e0"),
+# Main categories: Eat / Do / Glow  (slug, icon, name, sub, tint, [(slug, chip)])
+MAIN3 = [
+  ("kfood", "🍜", "Eat", "Local favorites · price per person", "#fff1e6",
+     [("kfood", "Dishes to try"), ("kfood", "Book busy places"), ("last-minute-deals", "Deals")]),
+  ("do", "🎟️", "Do", "Day tours · activities · tickets & passes", "#e8f6f1",
+     [("tours", "Day tours"), ("activities", "Activities"), ("attraction-tickets", "Tickets"), ("save-money", "Passes")]),
+  ("glow", "✨", "Glow", "Hair · head spa · nails · skin clinics", "#fdeef4",
+     [("beauty-salons", "Hair & nails"), ("massage-spa", "Massage & spa"), ("skin-clinics", "Skin clinics"), ("kbeauty", "K-beauty shopping")]),
+]
+# Before you fly: shown prominently
+CATS_FLY = [
   ("e-arrival-card", "🛬", "e-Arrival Card", "#e8f6f1"),
-  ("emergency", "🆘", "SOS", "#ffeceb"),
+  ("k-eta-2027", "🛂", "K-ETA", "#eef3ff"),
+  ("before-you-go", "📶", "eSIM & airport", "#fff6e0"),
+  ("emergency", "🆘", "Emergency", "#ffeceb"),
 ]
 CATS_PLAN = [
-  ("k-eta-2027", "🛂", "K-ETA", "#eef3ff"),
-  ("before-you-go", "🧳", "Before you go", "#fff6e0"),
   ("winter", "❄️", "Winter 26/27", "#eaf4ff"),
   ("what-to-wear", "🧥", "What to wear", "#f2edff"),
   ("save-money", "💸", "Travel for less", "#e8f6f1"),
   ("tips", "💡", "Local tips", "#fff1e6"),
 ]
+def _main3():
+    out = '<div class="main3">'
+    for sl, ic, nm, sub, tint, chips in MAIN3:
+        out += (f'<div class="m3" style="--tint:{tint}"><a class="m3-head" href="{sl}.html" data-name="{nm.lower()} {sub.lower()}">'
+                f'<span class="m3-ic">{ic}</span><span class="m3-t"><b>{nm}</b><span>{sub}</span></span></a>'
+                '<div class="chips">' + "".join(f'<a class="chip" href="{c}.html">{t}</a>' for c, t in chips) + '</div></div>')
+    return out + "</div>"
 # "Guess you'll like" feed: (slug, icon, title, meta)
 FEED = [
   ("e-arrival-card", "🛬", "Korea e-Arrival Card: when and how to submit", "Entry · 5 min"),
@@ -106,19 +114,21 @@ def _feed():
         f'<a class="feed-item" href="{sl}.html"><span class="thumb">{ic}</span><span class="ft"><b>{t}</b><small>{m}</small></span></a>'
         for sl, ic, t, m in FEED) + "</div>"
 
-HOME = """<h1 class="sr">K-Travel Kit: Korea travel guide, deals and essentials</h1>
-<section id="cats" class="cats-panel">
-""" + _tiles(CATS_MAIN, "cat-grid main") + """
-<p class="no-match" hidden>No category matches. Try "food", "tour" or "visa".</p>
+HOME = """<section class="tagline"><h1>Best-value Korea, <span>picked by locals.</span></h1>
+<p>Great food, experiences and beauty at local prices, with prices shown up front and no tourist traps.</p></section>
+<section id="cats">
+""" + _main3() + """
+<p class="no-match" hidden>No category matches. Try "food", "tour", "spa" or "visa".</p>
 </section>
 <a class="lm-hero" href="last-minute-deals.html">
 <span class="lm-ic">⏰</span>
 <span class="lm-txt"><em>Starting soon · big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
 <span class="lm-go">See today's deals →</span>
 </a>
-<section class="strip">
-<h2 class="section-title">Trip essentials</h2>
-""" + _tiles(CATS_PLAN, "cat-row") + """
+<section class="fly">
+<h2 class="section-title">✈️ Before you fly</h2>
+""" + _tiles(CATS_FLY, "fly-grid") + """
+<div class="cat-row small">""" + "".join(f'<a class="mini" href="{s_}.html">{i} {n}</a>' for s_, i, n, t in CATS_PLAN) + """</div>
 </section>
 <section class="trending" id="trending">
 <h2 class="section-title">🔥 Trending in Korea now</h2>
@@ -128,12 +138,60 @@ HOME = """<h1 class="sr">K-Travel Kit: Korea travel guide, deals and essentials<
 <h2 class="section-title">You might like</h2>
 """ + _feed() + """
 </section>
+<section class="body promise">
+<h2>Our best-value promise</h2>
+<ul><li>We only list places with clear prices.</li><li>We compare with what locals pay, not tourist prices.</li><li>We warn you about extra charges before you go.</li><li>Ads and affiliate links are always labeled.</li></ul>
+</section>
 <div class="ad" data-slot="home-top"></div>
-<script>(function(){var t=[].slice.call(document.querySelectorAll('#cats .cat, .cat-row .cat')),nm=document.querySelector('.no-match');
-var alias={kfood:'food eat restaurant korean bbq','attraction-tickets':'ticket palace tower lotte everland museum',tours:'tour day trip dmz nami',activities:'ski ice fishing class kpop',kbeauty:'shopping olive young tax refund','beauty-salons':'hair salon nail skin care head spa','massage-spa':'massage spa jjimjilbang sauna scrub','skin-clinics':'clinic dermatology laser botox','e-arrival-card':'arrival card entry immigration',emergency:'sos hospital police lost 119 112','k-eta-2027':'keta visa entry','before-you-go':'esim sim money airport app',winter:'snow festival seollal','what-to-wear':'clothes weather packing','save-money':'transit pass discount cheap',tips:'taxi map etiquette luggage'};
-function f(v){v=(v||'').trim().toLowerCase();var n=0;t.forEach(function(a){var s=a.getAttribute('href').replace('.html','');var ok=!v||(a.dataset.name+' '+(alias[s]||'')).indexOf(v)>-1;a.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)document.getElementById('cats').scrollIntoView();}
+<script>(function(){var t=[].slice.call(document.querySelectorAll('.m3, .fly-grid .cat')),nm=document.querySelector('.no-match');
+var alias={kfood:'eat food restaurant korean bbq',do:'tour day trip dmz nami activity ski ticket palace pass lotte everland class',glow:'beauty hair salon nail spa massage jjimjilbang clinic skin dermatology olive young shopping','e-arrival-card':'arrival card entry immigration','k-eta-2027':'keta visa entry','before-you-go':'esim sim money airport app transfer',emergency:'sos hospital police lost 119 112'};
+function key(el){var a=el.matches('a')?el:el.querySelector('a');return a.getAttribute('href').replace('.html','');}
+function f(v){v=(v||'').trim().toLowerCase();var n=0;t.forEach(function(el){var k=key(el);var txt=(el.textContent+' '+(alias[k]||'')).toLowerCase();var ok=!v||txt.indexOf(v)>-1;el.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)document.getElementById('cats').scrollIntoView();}
 var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('.hsearch input');if(q){inp.value=q;f(q);}
 inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
+"""
+
+DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + facts(
+    ("Unlimited Seoul transit", "₩5,000", "per day (Climate Card)"),
+    ("Palaces", "Free", "if you wear hanbok"),
+    ("Booking online", "Often cheaper", "than the ticket window")) + DISCLOSE + """
+<section class="body">
+<div class="hub">
+<a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>Nami Island, DMZ, ski days, and when a private tour is worth it</small></a>
+<a class="hub-card" href="activities.html"><span>⛷️</span><b>Activities</b><small>Ice fishing, cooking and K-pop classes, temple stays</small></a>
+<a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
+<a class="hub-card" href="save-money.html"><span>💳</span><b>Passes</b><small>Climate Card, the integrated palace ticket and tax refunds</small></a>
+<a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
+</div>
+<h2>How to get the best value</h2>
+<ul>
+<li><b>Free beats cheap.</b> Palaces are free in hanbok, and many museums and the Cheonggyecheon and Han River walks cost nothing.</li>
+<li><b>Bundle.</b> Combo tickets (for example, a theme park with an observation deck) usually cost less than two separate tickets.</li>
+<li><b>Go on a weekday.</b> Tours and activities are cheaper and quieter Monday to Thursday.</li>
+<li><b>Check what's included.</b> A cheap day tour that leaves out entry fees or lunch can end up costing more.</li>
+</ul>
+""" + partner("Klook", "KKday") + """
+</section>
+"""
+GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + facts(
+    ("Deposits", "A few thousand won", "to hold a salon slot"),
+    ("Tourist VAT refund on treatments", "Ended", "Dec 31, 2025"),
+    ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
+<section class="body">
+<div class="hub">
+<a class="hub-card" href="beauty-salons.html"><span>💇</span><b>Hair &amp; nails</b><small>Korean cuts, head spas, facials and nail art</small></a>
+<a class="hub-card" href="massage-spa.html"><span>💆</span><b>Massage &amp; spa</b><small>Jjimjilbang, body scrubs and foot massage</small></a>
+<a class="hub-card" href="skin-clinics.html"><span>✨</span><b>Skin clinics</b><small>How to choose a clinic and plan treatments</small></a>
+<a class="hub-card" href="kbeauty.html"><span>🛍️</span><b>K-beauty shopping</b><small>Olive Young, tax refunds and same-day hotel delivery</small></a>
+<a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Salon slots that haven't been booked, discounted</small></a>
+</div>
+<h2>How to avoid surprise charges</h2>
+<ul>
+<li><b>Ask for the total before you start.</b> Long hair, extra product and detailed nail art often cost more than the "from" price.</li>
+<li><b>Compare per-minute prices</b> at massage shops, and choose places that list prices clearly.</li>
+<li><b>At clinics, get the quote in writing,</b> including numbing cream, aftercare and follow-ups.</li>
+</ul>
+</section>
 """
 
 BEFORE = head("Before you go to Korea", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(
@@ -726,6 +784,12 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "do", "title": "Things to Do in Korea for Less: Day Tours, Activities, Tickets & Passes | K-Travel Kit",
+   "desc": "Best-value things to do in Korea: day tours from Seoul, activities, attraction tickets, transit passes and last-minute deals.",
+   "body": DO_HUB},
+  {"slug": "glow", "title": "Korean Beauty for Visitors: Hair Salons, Spas, Nails & Skin Clinics | K-Travel Kit",
+   "desc": "Hair salons, head spas, nail art, jjimjilbang and skin clinics in Seoul: how to book as a visitor and avoid surprise charges.",
+   "body": GLOW_HUB},
   {"slug": "attraction-tickets", "title": "Seoul Attraction Tickets: Palaces, Towers, Theme Parks & How to Pay Less | K-Travel Kit",
    "desc": "Which Seoul attractions are worth a ticket (Gyeongbokgung, N Seoul Tower, Seoul Sky, Lotte World, Everland) and how to pay less than the gate price.",
    "body": TICKETS, "faq": TICKETS_FAQ},
