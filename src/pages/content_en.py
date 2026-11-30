@@ -121,7 +121,7 @@ def places(cat, title="Places"):
 <div class="chips region-chips" role="group" aria-label="Filter by region">{chips}</div>
 {subs}
 <div class="place-grid">{cards}</div>
-<p class="place-empty" hidden>Nothing listed here yet. We're adding best-value picks region by region. Know a great spot? <a href="mailto:info@ktravelkit.com?subject=Place%20suggestion">Tell us</a>.</p>
+<p class="place-empty" hidden><b>🔄 Updating with the latest picks.</b> We're adding best-value places here as fast as we can, ones that will leave you 200% satisfied. Know a great spot? <a href="mailto:info@ktravelkit.com?subject=Place%20suggestion">Tell us</a>.</p>
 </section>
 <script>(function(){{var root=document.currentScript.previousElementSibling;var r='all',c='all';
 var cards=[].slice.call(root.querySelectorAll('.place')),empty=root.querySelector('.place-empty');
@@ -245,7 +245,7 @@ REELS = [
 ]
 def _reels():
     if not REELS:
-        return '<p class="empty-reels">New reels coming soon: the places, food and pop-ups everyone in Korea is talking about right now.</p>'
+        return '<p class="empty-reels"><b>🔄 Updating with the latest reels.</b> The places, food and pop-ups everyone in Korea is talking about right now are on their way.</p>'
     items = "".join(
         f'<figure class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{r["url"]}" data-instgrm-version="14"><a href="{r["url"]}" rel="noopener">View on Instagram</a></blockquote>'
         + (f'<figcaption>{r["note"]}</figcaption>' if r.get("note") else "") + "</figure>" for r in REELS)
@@ -726,7 +726,7 @@ LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental 
 <div class="tours deals">
 """ + "".join(_deal(d) for d in DEALS) + """
 </div>
-<p class="empty" hidden>No deals right now. New ones are added daily, often for the same or next day, so check back soon.</p>
+<p class="empty" hidden><b>🔄 Updating with the latest deals.</b> We're adding deals as fast as we can, ones that will leave you 200% satisfied. New deals are often for the same or next day, so check back soon.</p>
 
 <h2>How it works</h2>
 <ol class="steps">
