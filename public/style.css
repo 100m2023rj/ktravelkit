@@ -140,3 +140,12 @@ ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .reel{margin:0}.reel figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .empty-reels{padding:18px;border:1px dashed var(--rule);border-radius:16px;color:var(--mute)}
+.lm-hero{display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;margin:18px 0 6px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#d0362c,#f0643a)}
+.lm-hero:hover{filter:brightness(1.05)}
+.lm-ic{font-size:40px;width:64px;height:64px;display:grid;place-items:center;background:rgba(255,255,255,.18);border-radius:18px}
+.lm-txt{display:grid;gap:2px}
+.lm-txt em{font-style:normal;font-size:13px;font-weight:600;opacity:.9}
+.lm-txt b{font-family:Sora,Inter,sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.15}
+.lm-txt span{font-size:15px;opacity:.95}
+.lm-go{background:#fff;color:#d0362c;font-weight:700;border-radius:999px;padding:12px 18px;white-space:nowrap}
+@media(max-width:620px){.lm-hero{grid-template-columns:auto 1fr}.lm-go{grid-column:1/-1;text-align:center}}

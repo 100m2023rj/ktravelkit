@@ -61,7 +61,6 @@ CATS_DO = [
   ("massage-spa", "💆", "Massage & spa", "#f2edff"),
   ("skin-clinics", "✨", "Skin clinics", "#fff6e0"),
   ("kbeauty", "🛍️", "Shopping", "#fdeeee"),
-  ("last-minute-deals", "⏰", "Last-minute deals", "#ffeceb"),
 ]
 CATS_PLAN = [
   ("e-arrival-card", "🛬", "e-Arrival Card", "#e8f6f1"),
@@ -97,6 +96,11 @@ HOME = """<section class="home-top">
 <label class="cat-search"><span class="sr">Search categories</span><input type="search" id="catq" placeholder="Search: food, tickets, spa, K-ETA…" autocomplete="off"></label>
 </section>
 <div class="banner slim"><b>Flying in soon?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA for 22 countries through 2027</a></span></div>
+<a class="lm-hero" href="last-minute-deals.html">
+<span class="lm-ic">⏰</span>
+<span class="lm-txt"><em>Starting soon · big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
+<span class="lm-go">See today's deals →</span>
+</a>
 <h2 class="section-title">Eat, book &amp; do</h2>
 """ + _tiles(CATS_DO) + """
 <h2 class="section-title">Plan your trip</h2>
