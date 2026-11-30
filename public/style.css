@@ -121,3 +121,22 @@ ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .deal .off{background:#d0362c;color:#fff}.deal .price s{opacity:.55}.deal .price b{font-size:20px}.deal .cd{font-weight:700;color:#d0362c}
 .empty{padding:18px;border:1px dashed var(--line,#ccc);border-radius:14px}
+
+/* home: category grid (2026-11-30) */
+.home-top{padding:clamp(22px,4vw,40px) 0 6px;max-width:760px}
+.home-top h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0 0 8px;letter-spacing:-.8px}
+.home-top p{color:var(--mute);margin:0 0 16px;font-size:18px}
+.cat-search input{width:100%;font:inherit;padding:14px 18px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.banner.slim{padding:12px 18px;margin:16px 0 8px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 8px;margin:4px 0 12px}
+.cat{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:8px 4px;border-radius:16px;text-align:center}
+.cat:hover{background:var(--panel)}
+.cat .ic{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:light-dark(var(--tint),var(--panel))}
+.cat .nm{font-size:14px;font-weight:600;line-height:1.25}
+.cat[hidden]{display:none}
+@media(max-width:520px){.cat-grid{grid-template-columns:repeat(4,1fr)}.cat .ic{width:52px;height:52px;font-size:26px;border-radius:16px}.cat .nm{font-size:12.5px}}
+.trending{margin:8px 0 28px}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.reel{margin:0}.reel figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.empty-reels{padding:18px;border:1px dashed var(--rule);border-radius:16px;color:var(--mute)}

@@ -50,33 +50,66 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 <g fill="#fff"><circle class="flake" cx="40" cy="20" r="3"/><circle class="flake" cx="110" cy="0" r="2" style="animation-delay:-2s"/><circle class="flake" cx="180" cy="40" r="2.5" style="animation-delay:-5s"/><circle class="flake" cx="260" cy="10" r="3" style="animation-delay:-1s"/><circle class="flake" cx="330" cy="30" r="2" style="animation-delay:-6s"/><circle class="flake" cx="420" cy="0" r="3" style="animation-delay:-3s"/><circle class="flake" cx="470" cy="50" r="2" style="animation-delay:-7s"/><circle class="flake" cx="80" cy="60" r="2" style="animation-delay:-4s"/></g>
 </svg></div>"""
 
-HOME = f"""<section class="hero">
-<div>
-<h1>Your Korea travel kit — the stuff guidebooks forget.</h1>
-<p>Entry rules, what to wear, cheaper tickets and tours worth booking. Short, practical, and checked against official sources.</p>
-<div class="btn-row"><a class="btn" href="e-arrival-card.html">Step 1: e-Arrival Card</a><a class="btn ghost" href="before-you-go.html">Before you go</a><a class="btn ghost" href="winter.html">Winter 2026–27</a></div>
-</div>
-{SCENE}
+# ── Home: category grid + trending reels ──────────────────────────
+# Category tiles: (slug, icon, label, tint)
+CATS_DO = [
+  ("kfood", "🍜", "Restaurants", "#fff1e6"),
+  ("attraction-tickets", "🎟️", "Attraction tickets", "#eef3ff"),
+  ("tours", "🚌", "Day tours", "#e8f6f1"),
+  ("activities", "⛷️", "Activities", "#eaf4ff"),
+  ("beauty-salons", "💇", "Hair, skin & nails", "#fdeef4"),
+  ("massage-spa", "💆", "Massage & spa", "#f2edff"),
+  ("skin-clinics", "✨", "Skin clinics", "#fff6e0"),
+  ("kbeauty", "🛍️", "Shopping", "#fdeeee"),
+  ("last-minute-deals", "⏰", "Last-minute deals", "#ffeceb"),
+]
+CATS_PLAN = [
+  ("e-arrival-card", "🛬", "e-Arrival Card", "#e8f6f1"),
+  ("k-eta-2027", "🛂", "K-ETA", "#eef3ff"),
+  ("before-you-go", "🧳", "Before you go", "#fff6e0"),
+  ("winter", "❄️", "Winter 26/27", "#eaf4ff"),
+  ("what-to-wear", "🧥", "What to wear", "#f2edff"),
+  ("save-money", "💸", "Save money", "#e8f6f1"),
+  ("tips", "💡", "Local tips", "#fff1e6"),
+  ("emergency", "🆘", "Emergency", "#ffeceb"),
+]
+def _tiles(cats):
+    return '<div class="cat-grid">' + "".join(
+        f'<a class="cat" href="{s}.html" data-name="{n.lower()}"><span class="ic" style="--tint:{t}">{i}</span><span class="nm">{n}</span></a>'
+        for s, i, n, t in cats) + "</div>"
+
+# Trending reels: paste public Instagram reel/post URLs here (newest first).
+# Each is shown with Instagram's official embed; add a one-line note in your own words.
+REELS = [
+  # {"url": "https://www.instagram.com/reel/XXXXXXXX/", "note": "Seoul's new late-night Firefly Bus"},
+]
+def _reels():
+    if not REELS:
+        return '<p class="empty-reels">New reels coming soon: the places, food and pop-ups everyone in Korea is talking about right now.</p>'
+    items = "".join(
+        f'<figure class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{r["url"]}" data-instgrm-version="14"><a href="{r["url"]}" rel="noopener">View on Instagram</a></blockquote>'
+        + (f'<figcaption>{r["note"]}</figcaption>' if r.get("note") else "") + "</figure>" for r in REELS)
+    return f'<div class="reels">{items}</div><script async src="https://www.instagram.com/embed.js"></script>'
+
+HOME = """<section class="home-top">
+<h1>Korea, sorted.</h1>
+<p>Find what you need in one tap: where to eat, what to book, and the rules to know before you fly.</p>
+<label class="cat-search"><span class="sr">Search categories</span><input type="search" id="catq" placeholder="Search: food, tickets, spa, K-ETA…" autocomplete="off"></label>
 </section>
-<div class="banner"><b>Coming this winter?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA needed for 22 countries through Dec 31, 2027</a> · Korea Grand Sale Dec 23 – Feb 13 · Seollal holiday Feb 6–9</span><a href="winter.html">See the winter guide →</a></div>
+<div class="banner slim"><b>Flying in soon?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA for 22 countries through 2027</a></span></div>
+<h2 class="section-title">Eat, book &amp; do</h2>
+""" + _tiles(CATS_DO) + """
+<h2 class="section-title">Plan your trip</h2>
+""" + _tiles(CATS_PLAN) + """
+<p class="no-match" hidden>No category matches. Try "food", "tour" or "visa".</p>
 <div class="ad" data-slot="home-top"></div>
-<h2 class="section-title">The kit</h2>
-<div class="cards">
-<a class="card first" href="e-arrival-card.html"><em>Do this first</em><b>e-Arrival Card</b><span>When to submit it and how, step by step. Free, about five minutes.</span></a>
-<a class="card" href="before-you-go.html"><em>Start here</em><b>Before you go</b><span>K-ETA, the e-Arrival Card, money, SIM vs eSIM, transit cards and the apps to install.</span></a>
-<a class="card" href="winter.html"><em>Dec – Feb</em><b>Winter 2026–27</b><span>Key dates, ice festivals, skiing and what closes over the Lunar New Year.</span></a>
-<a class="card" href="what-to-wear.html"><em>Month by month</em><b>What to wear</b><span>How cold it really gets, how locals layer, and a winter packing list.</span></a>
-<a class="card" href="save-money.html"><em>Spend less</em><b>Save money</b><span>Unlimited transit passes, free palace entry, tax refunds and seasonal sales.</span></a>
-<a class="card" href="tours.html"><em>Day trips</em><b>Tours from Seoul</b><span>The best one-day trips in winter, and when a private tour is worth it.</span></a>
-<a class="card" href="kfood.html"><em>Eat well</em><b>Food</b><span>Dishes to try first, how to book popular restaurants, and table etiquette.</span></a>
-<a class="card" href="kbeauty.html"><em>Shop smart</em><b>Shopping</b><span>Where to shop by neighborhood, K-beauty and tax-free tips.</span></a>
-<a class="card" href="tips.html"><em>Like a local</em><b>Local tips</b><span>Taxis, maps, convenience stores and everyday etiquette.</span></a>
-<a class="card sos" href="emergency.html"><em>Save before you go</em><b>Emergency help</b><span>112, 119, 1330, English-speaking hospitals and lost passports.</span></a>
-</div>
-<section class="body">
-<h2>Why trust this kit?</h2>
-<p>Korea's travel rules change every year. Every guide page here shows the date we last checked it and links to the official sources, so you can confirm anything before you rely on it.</p>
+<section class="trending">
+<h2 class="section-title">Trending in Korea now</h2>
+""" + _reels() + """
 </section>
+<script>(function(){var q=document.getElementById('catq');if(!q)return;var t=[].slice.call(document.querySelectorAll('.cat')),nm=document.querySelector('.no-match');
+var alias={kfood:'food eat restaurant korean bbq',  'attraction-tickets':'ticket palace tower lotte everland museum', tours:'tour day trip dmz nami',activities:'ski ice fishing class kpop', 'beauty-salons':'hair salon nail skin care head spa', 'massage-spa':'massage spa jjimjilbang sauna scrub', 'skin-clinics':'clinic dermatology laser botox', kbeauty:'shopping olive young tax refund', 'last-minute-deals':'deal discount cheap', 'e-arrival-card':'arrival card entry immigration', 'k-eta-2027':'keta visa entry', 'before-you-go':'esim sim money airport app', winter:'snow festival seollal', 'what-to-wear':'clothes weather packing', 'save-money':'transit pass discount', tips:'taxi map etiquette luggage', emergency:'sos hospital police lost 119 112'};
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;t.forEach(function(a){var s=a.getAttribute('href').replace('.html','');var ok=!v||(a.dataset.name+' '+(alias[s]||'')).indexOf(v)>-1;a.hidden=!ok;if(ok)n++;});nm.hidden=n>0;});})();</script>
 """
 
 BEFORE = head("Before you go to Korea", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(
@@ -491,6 +524,166 @@ LASTMIN_FAQ = [
   ("How often are new deals added?", "Daily. Deals disappear automatically when their booking deadline passes."),
 ]
 
+# ── New category pages (2026-11-30) ───────────────────────────────
+TICKETS = head("Attraction tickets in Seoul", "Palaces, observation decks, theme parks and shows: what's worth a ticket, and how to pay less than the gate price.") + facts(
+    ("Gyeongbokgung Palace", "₩3,000", "free if you wear hanbok"),
+    ("Booking online", "Often cheaper", "than the ticket window"),
+    ("Palaces closed", "Mon or Tue", "check each palace")) + DISCLOSE + """
+<section class="body">
+<h2>The big ones</h2>
+<div class="scroll"><table><thead><tr><th>Attraction</th><th>What it is</th><th>Tip</th></tr></thead><tbody>
+<tr><td>Gyeongbokgung Palace</td><td>Seoul's grandest Joseon palace</td><td>Free entry in hanbok. Closed Tuesdays. The integrated palace ticket covers five palaces.</td></tr>
+<tr><td>N Seoul Tower</td><td>Observation deck on Namsan mountain</td><td>Go at sunset. The cable car queue is shorter on weekdays.</td></tr>
+<tr><td>Seoul Sky (Lotte World Tower)</td><td>Korea's tallest observation deck</td><td>Combo tickets with Lotte World or the aquarium usually save money.</td></tr>
+<tr><td>Lotte World</td><td>Indoor and outdoor theme park in Jamsil</td><td>The indoor half makes it a good winter or rainy-day pick.</td></tr>
+<tr><td>Everland</td><td>Korea's biggest theme park, south of Seoul</td><td>Book a ticket with a shuttle bus. Getting there by public transport takes a while.</td></tr>
+<tr><td>Shows (NANTA and others)</td><td>Non-verbal performances</td><td>No Korean needed. A good evening option.</td></tr>
+</tbody></table></div>
+
+<h2>How to pay less</h2>
+<ul>
+<li><b>Book online before you go.</b> Resellers like Klook and KKday often sell tickets for less than the ticket window, especially combo tickets.</li>
+<li><b>Look for mobile tickets.</b> Some tickets still have to be swapped for a paper one at a counter, so check how entry works.</li>
+<li><b>Wear hanbok to the palaces.</b> Entry is free, and rental shops are next to Gyeongbokgung Station. See <a href="save-money.html">Save money</a>.</li>
+<li><b>Check closing days.</b> Palaces each close one weekday (Gyeongbokgung on Tuesdays). Many museums close on Mondays.</li>
+</ul>
+""" + partner("Klook", "KKday") + """
+<p>Need a whole day out instead? See <a href="tours.html">day tours from Seoul</a> or today's <a href="last-minute-deals.html">last-minute deals</a>.</p>
+</section>
+"""
+TICKETS_FAQ = [
+  ("Is it cheaper to buy Seoul attraction tickets online?", "Often, yes. Online resellers frequently sell theme parks, observation decks and combo tickets for less than the gate price. Check whether the ticket is mobile or needs to be exchanged at a counter."),
+  ("Which Seoul palace should I visit first?", "Gyeongbokgung. It's the largest, it's free if you wear hanbok, and it's next to Bukchon and Insadong. It's closed on Tuesdays."),
+]
+
+ACTIVITIES = head("Things to do in Korea: activities", "Ski days, ice fishing, cooking and K-pop classes, temple stays and other hands-on experiences, with what to book ahead.") + facts(
+    ("Ski season", "Dec – Mar", "day trips from Seoul"),
+    ("Hwacheon ice fishing", "Jan 9 – 31, 2027", "Gangwon-do"),
+    ("Classes", "2–3 hours", "cooking, K-pop dance, crafts")) + DISCLOSE + """
+<section class="body">
+<h2>Winter favorites</h2>
+<ul>
+<li><b>Skiing and snowboarding.</b> Resorts in Gangwon-do and Gyeonggi-do are an easy day trip. Packages bundle a shuttle, lift pass and rental, and you don't need your own gear. See <a href="winter.html">Winter 2026–27</a>.</li>
+<li><b>Ice fishing.</b> At the Hwacheon Sancheoneo Ice Festival (Jan 9–31, 2027) you fish through holes in a frozen river. Day tours from Seoul handle the transport.</li>
+<li><b>Ice skating.</b> The outdoor rink at Seoul Plaza opens in winter and is cheap.</li>
+</ul>
+
+<h2>Year-round experiences</h2>
+<ul>
+<li><b>Cooking classes.</b> Learn bibimbap, kimchi or Korean BBQ, often with a market visit.</li>
+<li><b>K-pop dance classes.</b> Learn one choreography in about an hour. Some studios film a video for you to take home.</li>
+<li><b>Hanbok and photo shoots.</b> Rent hanbok near the palaces, or book a studio shoot.</li>
+<li><b>Temple stay.</b> A night at a Buddhist temple with meditation and a temple meal. Book well ahead.</li>
+<li><b>Jjimjilbang.</b> A Korean spa and sauna, and the cheapest "activity" in Seoul. See <a href="massage-spa.html">Massage &amp; spa</a>.</li>
+</ul>
+
+<h2>Booking tips</h2>
+<ul>
+<li>Classes and small-group activities fill up on weekends. Book a few days ahead.</li>
+<li>Check the meeting point, what to wear and the cancellation rules, especially for outdoor activities that depend on the weather.</li>
+</ul>
+""" + partner("Klook", "KKday") + """
+</section>
+"""
+ACTIVITIES_FAQ = [
+  ("What can I do in Korea in winter?", "Skiing and snowboarding day trips, ice fishing festivals in Gangwon-do in January, outdoor ice rinks and Korean spas (jjimjilbang) are all popular from December to February."),
+  ("Do I need to bring ski gear to Korea?", "No. Resorts and nearby shops rent skis, boards, jackets and pants, and many day-trip packages include rental."),
+]
+
+BEAUTY_SALONS = head("Hair, skin care & nail salons in Seoul", "Korean haircuts, head spas, facials and nail art: how to book as a visitor, what it costs, and how to avoid surprises.") + facts(
+    ("Popular areas", "Hongdae · Myeongdong", "Gangnam · Seongsu"),
+    ("Deposits", "Often a few thousand won", "to hold a slot"),
+    ("Book ahead", "2–7 days", "for weekends")) + DISCLOSE + """
+<section class="body">
+<h2>What to book</h2>
+<ul>
+<li><b>Hair salons.</b> Korean cuts, perms and color. Many salons in Hongdae, Myeongdong, Gangnam and Seongsu are used to foreign guests and list English-speaking stylists.</li>
+<li><b>Head spas.</b> A scalp treatment with a long wash and massage, usually 40–90 minutes. A popular way to recover from a long flight.</li>
+<li><b>Skin care shops.</b> Non-medical facials, such as cleansing, hydration and soothing masks. For lasers or injections, see <a href="skin-clinics.html">skin clinics</a>.</li>
+<li><b>Nail salons.</b> Gel nails and nail art are everywhere and very detailed. Bring a photo of the design you want.</li>
+</ul>
+
+<h2>How to book as a visitor</h2>
+<ol class="steps">
+<li><b>Use an English booking page.</b> Many Korean salons take bookings through Naver, which can need a Korean phone number. Travel apps and salons' own Instagram or WhatsApp accounts are easier for visitors.</li>
+<li><b>Expect a small deposit.</b> It holds your slot and is usually taken off the final bill.</li>
+<li><b>Send reference photos.</b> Photos explain a style better than words, even with an English-speaking stylist.</li>
+<li><b>Confirm the total price.</b> Long hair, extra product, bleach or detailed nail art often cost more than the "from" price.</li>
+<li><b>Be on time.</b> Slots are tight. Being more than 10–15 minutes late can mean losing your booking.</li>
+</ol>
+<p>Want a discount? Check <a href="last-minute-deals.html">last-minute deals</a> for salon slots that haven't been booked.</p>
+""" + partner("Klook", "KKday") + """
+</section>
+"""
+BEAUTY_SALONS_FAQ = [
+  ("Can foreigners book Korean hair salons?", "Yes. Many salons in Hongdae, Myeongdong, Gangnam and Seongsu have English-speaking staff and take bookings through travel apps or their own social media. Some ask for a small deposit."),
+  ("Do I need to tip at Korean salons?", "No. Tipping is not expected in Korea."),
+]
+
+MASSAGE_SPA = head("Massage & spa in Korea", "From a cheap night at a jjimjilbang to a Korean body scrub or a foot massage after a day of walking: what each is, and how it works.") + facts(
+    ("Jjimjilbang", "Cheapest option", "saunas, hot pools, heated floors"),
+    ("Body scrub", "Seshin", "add-on at most spas"),
+    ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
+<section class="body">
+<h2>Jjimjilbang (Korean spa)</h2>
+<p>A jjimjilbang has bath areas split by gender, plus a shared area with saunas, heated floors and snack bars, where everyone wears the clothes provided. Many are open 24 hours, and some travelers even stay overnight.</p>
+<ul>
+<li>Wash fully before getting into the pools. Swimsuits aren't worn in the bath areas.</li>
+<li>Tie long hair up, and keep towels out of the water.</li>
+<li>Visible tattoos are usually fine, but a few places may refuse them.</li>
+</ul>
+
+<h2>Korean body scrub (seshin)</h2>
+<p>A staff member scrubs you head to toe with a rough mitt. It's intense but leaves your skin very smooth. Ask at the jjimjilbang front desk; it's paid separately.</p>
+
+<h2>Massage</h2>
+<ul>
+<li><b>Foot and body massage shops</b> are common around Myeongdong, Hongdae and Gangnam. Prices are usually shown by the minute.</li>
+<li><b>Hotel and day spas</b> cost more but are quieter and easier to book in English.</li>
+<li><b>Choose places that clearly list their services and prices.</b> Skip places with vague signs or that only open late at night.</li>
+</ul>
+<p>Head spa and scalp care are covered in <a href="beauty-salons.html">hair, skin &amp; nails</a>.</p>
+""" + partner("Klook", "KKday") + """
+</section>
+"""
+MASSAGE_SPA_FAQ = [
+  ("What is a jjimjilbang?", "A Korean public spa with gender-separated baths and a shared area with saunas and heated floors. It's cheap, often open 24 hours, and a classic winter experience."),
+  ("Do I tip for massages in Korea?", "No. Tipping is not expected in Korea, including at spas and massage shops."),
+]
+
+SKIN_CLINICS = head("Skin clinics in Seoul: a visitor's guide", "Lasers, skin boosters and facials at Korean dermatology clinics: how to choose a clinic, what to ask, and what changed for tourists in 2026.") + facts(
+    ("Tourist VAT refund", "Ended", "Dec 31, 2025"),
+    ("Clinic hubs", "Gangnam · Myeongdong", "Hongdae"),
+    ("Consultation", "Always first", "ask about downtime")) + DISCLOSE + """
+<section class="body">
+<div class="note warn"><b>These are medical procedures.</b> This page is general information, not medical advice. Talk to the doctor about your skin, any medicines you take, and your travel plans before you agree to a treatment.</div>
+
+<h2>How to choose a clinic</h2>
+<ul>
+<li><b>Pick a clinic registered to treat international patients.</b> They're used to foreign visitors and usually offer interpreters or English-speaking staff.</li>
+<li><b>Ask who performs the treatment.</b> Make sure it's a licensed doctor where required.</li>
+<li><b>Get the price in writing.</b> Ask whether the quote covers numbing cream, aftercare products and follow-ups.</li>
+<li><b>Be wary of very low prices</b> and of pressure to add treatments on the spot.</li>
+</ul>
+
+<h2>Plan around your trip</h2>
+<ul>
+<li>Book strong treatments early in your trip, not the day before you fly.</li>
+<li>Expect redness or swelling after lasers and injections. Avoid the sun, saunas and heavy drinking afterwards, as your clinic advises.</li>
+<li>Keep your receipts and treatment details in case you need follow-up care at home.</li>
+</ul>
+
+<h2>What changed for tourists</h2>
+<p>The VAT refund for foreign visitors on cosmetic and skin procedures ended on December 31, 2025. Bills to bring it back have been proposed but not passed, so don't count on a refund.</p>
+<p>Prefer a non-medical facial? See <a href="beauty-salons.html">hair, skin &amp; nails</a>.</p>
+</section>
+"""
+SKIN_CLINICS_FAQ = [
+  ("Can tourists get a VAT refund on skin treatments in Korea?", "No, not for treatments from 2026. The tourist VAT refund on cosmetic and skin procedures ended on December 31, 2025."),
+  ("How do I choose a skin clinic in Seoul?", "Pick one registered to treat international patients, have a consultation first, get the full price in writing, and schedule strong treatments early in your trip."),
+]
+SKIN_CLINICS_SRC = [("Korea Ministry of Economy and Finance — 2025 tax revision", "https://www.moef.go.kr/")]
+
 PAGES = [
   {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
    "desc": "A practical Korea travel kit: K-ETA and e-Arrival Card rules, what to wear each month, ways to save money, the best day tours from Seoul, and local tips.", "body": HOME},
@@ -509,6 +702,21 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "attraction-tickets", "title": "Seoul Attraction Tickets: Palaces, Towers, Theme Parks & How to Pay Less | K-Travel Kit",
+   "desc": "Which Seoul attractions are worth a ticket (Gyeongbokgung, N Seoul Tower, Seoul Sky, Lotte World, Everland) and how to pay less than the gate price.",
+   "body": TICKETS, "faq": TICKETS_FAQ},
+  {"slug": "activities", "title": "Things to Do in Korea: Skiing, Ice Fishing, Classes & Experiences | K-Travel Kit",
+   "desc": "Activities in Korea: winter ski days, the Hwacheon ice fishing festival, cooking and K-pop classes, temple stays and jjimjilbang.",
+   "body": ACTIVITIES, "faq": ACTIVITIES_FAQ},
+  {"slug": "beauty-salons", "title": "Hair, Skin Care & Nail Salons in Seoul for Visitors: How to Book | K-Travel Kit",
+   "desc": "Korean hair salons, head spas, facials and nail art in Seoul: where to go, how to book as a foreigner, deposits and prices.",
+   "body": BEAUTY_SALONS, "faq": BEAUTY_SALONS_FAQ},
+  {"slug": "massage-spa", "title": "Massage & Spa in Korea: Jjimjilbang, Body Scrubs & Massage Guide | K-Travel Kit",
+   "desc": "How Korean spas work: jjimjilbang etiquette, seshin body scrubs, foot and body massage, and how to pick a good place.",
+   "body": MASSAGE_SPA, "faq": MASSAGE_SPA_FAQ},
+  {"slug": "skin-clinics", "title": "Skin Clinics in Seoul: How to Choose & What Changed for Tourists | K-Travel Kit",
+   "desc": "A visitor's guide to Korean dermatology clinics: choosing a clinic, prices, planning treatments around your trip, and the end of the tourist VAT refund.",
+   "body": SKIN_CLINICS, "faq": SKIN_CLINICS_FAQ, "sources": SKIN_CLINICS_SRC},
   {"slug": "last-minute-deals", "title": "Last-Minute Deals in Seoul: Discounted Tours, Hair Salons, Hanbok Rental & Activities | K-Travel Kit",
    "desc": "Last-minute deals in Seoul: tours, hair salons, hanbok rental and activities with unsold spots, discounted because they start soon. Updated daily.",
    "body": LASTMIN, "faq": LASTMIN_FAQ},
