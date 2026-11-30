@@ -385,3 +385,6 @@ main.wrap{position:relative}
 .ph-credit a{color:#777}
 .body .ph-strip{margin-top:6px}
 @media(max-width:640px){.ph-strip{grid-auto-columns:72%}.ph-banner img{aspect-ratio:16/10}}
+details.ph-credit summary{cursor:pointer;color:#888;font-size:12px;list-style:none}
+details.ph-credit summary::-webkit-details-marker{display:none}
+details.ph-credit p{margin:6px 0 0;font-size:12px}

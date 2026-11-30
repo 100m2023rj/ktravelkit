@@ -218,7 +218,7 @@ def _credits(keys):
         p = PHOTOS[k]
         lic = f'<a href="{p["licurl"]}" rel="nofollow noopener" target="_blank">{p["lic"]}</a>' if p["licurl"] else p["lic"]
         items.append(f'{p["cap"]}: {p["by"]}, {lic}, <a href="{p["page"]}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>')
-    return '<p class="ph-credit nofx">📷 Photos: ' + " · ".join(items) + '</p>'
+    return '<details class="ph-credit nofx"><summary>📷 Photo credits</summary><p>' + "<br>".join(items) + '</p></details>'
 
 WHATS_ON = head(f"What's on in Korea: {SEASON_LABEL}", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
     ("Biggest festival", "Seoul Winter Festival", "Dec 11 – Jan 31"),
