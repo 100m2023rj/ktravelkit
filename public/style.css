@@ -388,3 +388,12 @@ main.wrap{position:relative}
 details.ph-credit summary{cursor:pointer;color:#888;font-size:12px;list-style:none}
 details.ph-credit summary::-webkit-details-marker{display:none}
 details.ph-credit p{margin:6px 0 0;font-size:12px}
+
+/* ---- Q-Pass inquiry ---- */
+.qp-box{max-width:740px;margin:18px auto;padding:20px 22px;border-radius:18px;background:#fff6f6;border:2px solid #c8102e22;box-shadow:0 4px 14px rgba(200,16,46,.08)}
+.qp-box h2{margin:0 0 8px;font-size:22px}
+.qp-box p{margin:0 0 12px}
+.qp-btn{display:inline-block;background:#c8102e;color:#fff!important;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:17px}
+.qp-btn:hover{filter:brightness(1.08)}
+.qp-small{font-size:14px;color:#666}
+.qp-cta.sm{display:inline-block;margin:6px 0;font-weight:700;color:#c8102e}

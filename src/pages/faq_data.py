@@ -38,9 +38,9 @@ FAQ50 = [
   ("How do I get to Nami Island?", 'Take the train to Gapyeong Station, a short taxi or shuttle to the ferry wharf, then the ferry. Or book a day tour that includes transport. <a href="tours.html">Day tours</a>'),
  ]),
  ("Theme parks & attractions", "🎢", [
-  ("What is Everland's Q-Pass and how do I buy it?", 'Q-Pass is a paid fast-track for popular rides like Safari World and T Express. Buy it in the Everland app or from ticket resellers such as Klook. Prices vary by ride and package. <a href="attraction-tickets.html">Tickets</a>'),
+  ("What is Everland's Q-Pass and how do I buy it?", 'Q-Pass is a paid fast-track for popular rides like Safari World and T Express. Buy it in the Everland app or from ticket resellers such as Klook. Prices vary by ride and package. <a href="everland-q-pass.html">Full Q-Pass guide &amp; inquiries →</a>'),
   ("What is Everland's Smart Queue?", 'A free ride reservation system in the Everland app. You book a boarding time instead of standing in line, and must arrive within your time slot or it is canceled. Download the app before you go.'),
-  ("Is the Q-Pass worth it?", 'On busy weekends and holidays, often yes for the top rides. On weekdays, the free Smart Queue is usually enough.'),
+  ("Is the Q-Pass worth it?", 'On busy weekends and holidays, often yes for the top rides. On weekdays, the free Smart Queue is usually enough. <a href="everland-q-pass.html">Ask us about your date →</a>'),
   ("What is Lotte World's Magic Pass?", 'A fast-track add-on for Lotte World rides. It doesn\'t include admission, so you need a park ticket too. Some attractions are excluded, so check the list.'),
   ("Are there foreigner-only discount tickets?", 'Yes. Resellers sell discounted Everland and Lotte World tickets for foreign visitors only. Bring your passport, as staff may check it.'),
   ("Can I visit the palaces for free?", 'Yes, if you wear hanbok. Gyeongbokgung is otherwise ₩3,000 and closed on Tuesdays. The integrated palace ticket (₩6,000) covers several palaces. <a href="save-money.html">Free palace entry</a>'),

@@ -832,7 +832,7 @@ TICKETS = head("Attraction tickets in Seoul", "Palaces, observation decks, theme
 <tr><td>N Seoul Tower</td><td>Observation deck on Namsan mountain</td><td>Go at sunset. The cable car queue is shorter on weekdays.</td></tr>
 <tr><td>Seoul Sky (Lotte World Tower)</td><td>Korea's tallest observation deck</td><td>Combo tickets with Lotte World or the aquarium usually save money.</td></tr>
 <tr><td>Lotte World</td><td>Indoor and outdoor theme park in Jamsil</td><td>The indoor half makes it a good winter or rainy-day pick.</td></tr>
-<tr><td>Everland</td><td>Korea's biggest theme park, south of Seoul</td><td>Book a ticket with a shuttle bus. Getting there by public transport takes a while.</td></tr>
+<tr><td>Everland</td><td>Korea's biggest theme park, south of Seoul</td><td>Book a ticket with a shuttle bus. Getting there by public transport takes a while. <a href="everland-q-pass.html">Q-Pass guide &amp; questions →</a></td></tr>
 <tr><td>Shows (NANTA and others)</td><td>Non-verbal performances</td><td>No Korean needed. A good evening option.</td></tr>
 </tbody></table></div>
 
@@ -980,6 +980,53 @@ SKIN_CLINICS_FAQ = [
 ]
 SKIN_CLINICS_SRC = [("Korea Ministry of Economy and Finance — 2025 tax revision", "https://www.moef.go.kr/")]
 
+
+# ---------- Everland Q-Pass guide + inquiry (checked 2026-11-30) ----------
+QPASS_MAIL = ("mailto:info@ktravelkit.com?subject=Everland%20Q-Pass%20question"
+  "&body=Visit%20date%3A%20%0AParty%20size%20(adults%2Fkids)%3A%20%0ARides%20you%20care%20about%20(e.g.%20T%20Express%2C%20Safari%20World)%3A%20%0AYour%20question%3A%20%0A")
+def _qpass_cta():
+    return f"""<div class="qp-box"><h2>🎟️ Questions about the Q-Pass? Ask us.</h2>
+<p>Not sure which pass fits your date, or stuck at checkout without a Korean phone number? Send us your visit date, party size and the rides you care about. A local on our team will reply with what's available and how to get it, usually within a day.</p>
+<a class="qp-btn" href="{QPASS_MAIL}">✉️ Send a Q-Pass inquiry</a>
+<p class="qp-small">Free to ask, no obligation. Or email <a href="mailto:info@ktravelkit.com">info@ktravelkit.com</a>.</p></div>"""
+
+QPASS = head("Everland Q-Pass: how to get one as a foreign visitor (2026–27)", "Everland's Q-Pass lets you skip the line on its biggest rides. Here's how it works, why it's tricky to buy from abroad, the free alternative, and where to ask if you get stuck.") + facts(
+    ("What it is", "Paid fast-track", "for popular rides"),
+    ("Free option", "Smart Queue", "ride reservations in the app"),
+    ("Sells out", "Often", "on weekends & holidays")) + _qpass_cta() + """
+<section class="body">
+<h2>What the Q-Pass is</h2>
+<p>The Q-Pass is Everland's paid skip-the-line add-on. It is not a park ticket: you still need admission for the same day. Passes come in bundles such as Q-Pass 3 and Q-Pass 5, which cover a set number of rides, and only some attractions accept them. Headline rides like T Express and Safari World are the usual reason people buy one.</p>
+<h2>Why it's hard to buy from abroad</h2>
+<ul>
+<li><b>It's sold through Everland's own app,</b> and much of the booking flow is in Korean.</li>
+<li><b>A Korean phone number is often needed</b> to finish checkout, which most visitors don't have.</li>
+<li><b>Daily numbers are limited</b> and popular dates sell out early, so you can't count on buying it at the gate.</li>
+<li><b>Prices change by date and pass type,</b> so the same pass can cost more on a peak weekend.</li>
+</ul>
+<h2>The free alternative: Smart Queue</h2>
+<p>Once your park ticket is registered in the Everland app, you can reserve a ride time for free with Smart Queue instead of standing in line. Slots go fast, so book as soon as you're in. Miss your slot and it's usually canceled. On a quiet weekday, Smart Queue is often all you need.</p>
+<h2>Is the Q-Pass worth it?</h2>
+<div class="scroll"><table><thead><tr><th>Your visit</th><th>Our take</th></tr></thead><tbody>
+<tr><td>Weekend, public holiday or school break</td><td>Usually worth it for your top 2–3 rides</td></tr>
+<tr><td>Weekday in winter</td><td>Smart Queue is often enough</td></tr>
+<tr><td>Short visit (half day or afternoon)</td><td>Worth it if you have one must-ride</td></tr>
+<tr><td>Kids too short for big rides</td><td>Skip it and focus on Smart Queue and shows</td></tr>
+</tbody></table></div>
+<h2>Getting there</h2>
+<p>Everland is in Yongin, about an hour south of Seoul. Shuttle buses from central Seoul are the easiest option. By subway, take the Everland Line to Jeondae–Everland Station, then the free shuttle. See <a href="attraction-tickets.html">attraction tickets</a> for ways to pay less for admission.</p>
+</section>
+""" + _qpass_cta() + """
+<section class="body"><div class="note">Q-Pass types, prices and which rides accept it change by season. Check the Everland app before you go. K-Travel Kit is an independent guide and is not affiliated with Everland.</div></section>
+"""
+QPASS_FAQ = [
+  ("What is the Everland Q-Pass?", "A paid add-on that lets you skip the regular line on selected rides. It doesn't include park admission, so you need a ticket for the same day."),
+  ("Can foreigners buy the Everland Q-Pass?", "Yes, but it can be tricky. It's sold in Everland's app, the flow is largely in Korean, and checkout often needs a Korean phone number. If you get stuck, send us an inquiry and we'll tell you what's available for your date."),
+  ("What is the difference between Q-Pass and Smart Queue?", "Smart Queue is free: you reserve a ride time in the app instead of waiting in line. Q-Pass is paid and lets you ride with little or no wait."),
+  ("Can I buy the Q-Pass at the park?", "Don't count on it. Daily numbers are limited and popular dates sell out early, so arrange it before your visit."),
+  ("Is the Everland Q-Pass worth it?", "On weekends, holidays and school breaks, usually yes for your top rides. On winter weekdays, the free Smart Queue is often enough."),
+]
+
 PAGES = [
   {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
    "desc": "A practical Korea travel kit: K-ETA and e-Arrival Card rules, what to wear each month, ways to save money, the best day tours from Seoul, and local tips.", "body": HOME},
@@ -1010,6 +1057,9 @@ PAGES = [
   {"slug": "glow", "title": "Korean Beauty for Visitors: Hair Salons, Spas, Nails & Skin Clinics | K-Travel Kit",
    "desc": "Hair salons, head spas, nail art, jjimjilbang and skin clinics in Seoul: how to book as a visitor and avoid surprise charges.",
    "body": GLOW_HUB},
+  {"slug": "everland-q-pass", "title": "Everland Q-Pass 2026–27: How to Get One as a Foreigner (Smart Queue vs Q-Pass) | K-Travel Kit",
+   "desc": "Everland Q-Pass explained for foreign visitors: how it works, why it's hard to buy without a Korean phone number, the free Smart Queue, and where to ask for help.",
+   "body": QPASS, "faq": QPASS_FAQ},
   {"slug": "attraction-tickets", "title": "Seoul Attraction Tickets: Palaces, Towers, Theme Parks & How to Pay Less | K-Travel Kit",
    "desc": "Which Seoul attractions are worth a ticket (Gyeongbokgung, N Seoul Tower, Seoul Sky, Lotte World, Everland) and how to pay less than the gate price.",
    "body": TICKETS, "faq": TICKETS_FAQ},
