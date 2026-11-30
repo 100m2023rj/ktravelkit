@@ -49,3 +49,4 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 2026-11-30: What's on(/whats-on) 추가. EVENTS 리스트(content_en.py)에 매 점검마다 새 행사 추가. 3개월마다 SEASON_LABEL과 목록 교체(다음: 2027년 3~5월 봄 시즌, 2월 중순까지 준비).
 - 2026-11-30: Travelpayouts Drive — Targeted Offers OFF(사용자 승인). Insert Recommendations는 프로젝트 심사 중이라 스위치 없음 → 심사 끝나면 OFF 처리(사용자 승인 완료). GYG/Viator 승인 시 PARTNERS 링크 교체.
 - 2026-11-30: /faq (50문항, src/pages/faq_data.py) 추가. 매 점검 때 r/koreatravel 주간 Quick Questions 스레드·Google "People also ask"에서 새 질문 1~3개 찾아 faq_data.py에 추가(공식 출처 확인). 확인 필요: 기후동행카드 단기권(1~7일) 2027년 유지 여부(30일권 종료·K-Pass 전환 보도 있음).
+- 2026-11-30: 사용자 방침 — 관광지 티켓·액티비티·라스트미닛 등은 사용자가 직접 업체와 딜을 맺어 자체 판매 예정. 해당 페이지 버튼을 Klook/KKday 상품 딥링크로 바꾸지 말 것(투어 페이지 6개만 딥링크 완료).

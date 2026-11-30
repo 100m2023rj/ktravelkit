@@ -53,7 +53,8 @@ def head(p, lang):
 <meta property="og:title" content="{p['title']}">
 <meta property="og:description" content="{p['desc']}">
 <meta property="og:url" content="{url(lang, p['slug'])}">
-<meta name="theme-color" content="#0f6e5d">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +63,8 @@ def head(p, lang):
 <!-- AdSense: paste Google's <script async src="https://pagead2.googlesyndication.com/..."> here after approval -->
 <!-- Search Console / Naver verification meta tags go here -->
 {ld}</head>
-<body>
+<body class="holiday">
+<a class="holiday-strip" href="whats-on.html"><span>🎄 Happy holidays from Korea</span><span class="hs-more">Christmas markets, light festivals &amp; winter deals →</span></a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
 <a class="city" href="index.html#cats">Korea ▾</a>

@@ -256,7 +256,8 @@ def _feed():
         f'<a class="feed-item" href="{sl}.html"><span class="thumb">{ic}</span><span class="ft"><b>{t}</b><small>{m}</small></span></a>'
         for sl, ic, t, m in FEED) + "</div>"
 
-HOME = """<section class="tagline"><h1>Best-value Korea, <span>picked by locals.</span></h1>
+HOME = """<div class="snow" aria-hidden="true">""" + "".join(f'<i style="--x:{(i*37)%100}%;--d:{6+(i*7)%9}s;--s:{4+(i*3)%6}px;--o:{0.35+((i*13)%50)/100}"></i>' for i in range(28)) + """</div>
+<section class="tagline"><h1>Best-value Korea, <span>picked by locals.</span></h1>
 <p>Great food, experiences and beauty at local prices, with prices shown up front and no tourist traps.</p></section>
 <section id="cats">
 """ + _main3() + """

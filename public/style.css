@@ -312,3 +312,61 @@ a.ext::after{content:" ↗";font-size:.85em}
 .qa p{margin:0 0 12px;color:var(--ink)}
 .qa[hidden],.body h2[hidden]{display:none}
 .body h2[id^=faq-]{scroll-margin-top:120px}
+
+/* ===== White Christmas theme + readability (2026-11-30) ===== */
+:root,:root[data-theme=dark]{color-scheme:light;
+ --bg:#ffffff;--ink:#1d2430;--mute:#5d6874;--rule:#e9edf1;--panel:#f6f8fa;
+ --jade:#1d6b4b;--red:#c8102e;--snow:#f4f8fb;--gold:#c9a24a}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font-size:17.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}
+/* readability */
+.body{max-width:740px}
+.body p,.body li{font-size:17.5px;line-height:1.8}
+.body h2{font-size:clamp(22px,2.6vw,27px);margin:38px 0 12px;line-height:1.25}
+.body h3{margin:26px 0 8px}
+.body ul,.body ol{padding-left:1.2em}.body li{margin:6px 0}
+.page-head p{color:var(--mute);font-size:18.5px;line-height:1.7}
+.fact{background:#fff;border:1px solid var(--rule);box-shadow:0 2px 10px rgba(20,30,40,.04)}
+.fact b{color:var(--ink)}
+.note{background:#fff7f8;border-left-color:var(--red)}
+table th{background:var(--panel)}
+/* holiday strip + header ribbon */
+.holiday-strip{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;font-weight:600;
+ background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px)}
+.holiday-strip .hs-more{opacity:.9;font-weight:500}
+@media(max-width:600px){.holiday-strip .hs-more{display:none}}
+.top{background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--red),#e8414f 50%,var(--red))}
+.logo b{color:var(--red)}
+.logo::after{content:" 🎀";font-size:.7em;vertical-align:.25em}
+.hsearch input,.cur select{background:#f7f8fa;border-color:#e6eaee}
+.top nav a[aria-current=page]{background:var(--red);color:#fff}
+/* home */
+.home-top,.tagline{position:relative;z-index:1}
+.tagline h1 span{color:var(--red)}
+.main3 .m3{background:#fff!important;border:1px solid var(--rule);box-shadow:0 6px 22px rgba(200,16,46,.07);position:relative;overflow:hidden}
+.m3::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:10px;transform:translateX(-50%);background:linear-gradient(var(--red),#e0303f);opacity:.9}
+.m3::after{content:"";position:absolute;left:0;right:0;top:56px;height:10px;background:linear-gradient(90deg,var(--red),#e0303f);opacity:.9}
+.m3 > *{position:relative;z-index:1}
+.m3-ic{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08);border:3px solid #fff}
+.m3 .chip{background:#fff;border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.m3-t b{color:var(--ink)}
+@media(max-width:860px){.m3::after{top:44px;height:8px}.m3::before{width:8px}}
+.lm-hero{background:linear-gradient(135deg,#c8102e,#e5394a);box-shadow:0 8px 24px rgba(200,16,46,.22)}
+.fly-grid .cat{background:#fff;box-shadow:0 2px 10px rgba(20,30,40,.04)}
+.mini{background:#fff;border:1px solid var(--rule)}
+.ev,.feed-item,.place,.hub-card,.tour{background:#fff;box-shadow:0 2px 12px rgba(20,30,40,.05)}
+.banner{background:var(--jade)}
+/* gentle snowfall on the home page */
+.snow{position:absolute;left:0;right:0;top:0;height:520px;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#cfe0ec;opacity:var(--o);animation:fall var(--d) linear infinite;animation-delay:calc(var(--d) * -.6)}
+@keyframes fall{to{transform:translate3d(14px,540px,0)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+main.wrap{position:relative}
+.foot{background:#fbfcfd}
+/* ribbon: a red band across the top of each card with a bow, never over text */
+.m3::before{top:0;bottom:auto;left:0;right:0;width:auto;height:8px;transform:none;background:linear-gradient(90deg,var(--red),#e0303f,var(--red))}
+.m3::after{content:"🎀";top:-4px;left:50%;right:auto;width:auto;height:auto;transform:translateX(-50%);background:none;font-size:26px;opacity:1;line-height:1}
+.m3{padding-top:30px!important}
+@media(max-width:860px){.m3::after{top:-3px;font-size:20px;height:auto}.m3::before{height:6px;width:auto}.m3{padding-top:22px!important}}
