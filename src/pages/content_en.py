@@ -51,6 +51,34 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 </svg></div>"""
 
 # ── Home: category grid + trending reels ──────────────────────────
+# ── FAQ: 50 questions visitors ask most ───────────────────────────
+from faq_data import FAQ50
+import json as _json, re as _re
+def _faq_page():
+    jump = "".join(f'<a class="chip" href="#faq-{i}">{ic} {cat}</a>' for i, (cat, ic, _) in enumerate(FAQ50))
+    secs = ""
+    for i, (cat, ic, qs) in enumerate(FAQ50):
+        secs += f'<h2 id="faq-{i}">{ic} {cat}</h2>' + "".join(
+            f'<details class="qa"><summary>{q}</summary><p>{a}</p></details>' for q, a in qs)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a)}}
+        for _, _, qs in FAQ50 for q, a in qs]}
+    n = sum(len(qs) for _, _, qs in FAQ50)
+    return head(f"Korea travel FAQ: the {n} questions visitors ask most", "Quick, checked answers to what people ask most before and during a trip to Korea: entry, money, getting around, theme parks, food, beauty and emergencies.") + f"""
+<section class="body">
+<label class="faq-search"><span class="sr">Search questions</span><input type="search" id="faqq" placeholder="Search {n} questions: Q-Pass, taxi, tax refund…" autocomplete="off"></label>
+<div class="chips faq-jump">{jump}</div>
+{secs}
+<p class="faq-none" hidden>No question matches. Try another word, or <a href="mailto:info@ktravelkit.com?subject=Question">ask us</a>.</p>
+<div class="note">Don't see your question? <a href="mailto:info@ktravelkit.com?subject=Question">Ask us</a> and we'll add it. Answers are checked against official sources and updated regularly.</div>
+</section>
+<script type="application/ld+json">{_json.dumps(ld, ensure_ascii=False)}</script>
+<script>(function(){{var q=document.getElementById('faqq'),items=[].slice.call(document.querySelectorAll('.qa')),hs=[].slice.call(document.querySelectorAll('.body h2[id^=faq-]')),none=document.querySelector('.faq-none');
+q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase(),n=0;items.forEach(function(d){{var ok=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.hidden=!ok;d.open=!!v&&ok;if(ok)n++;}});
+hs.forEach(function(h){{var el=h.nextElementSibling,any=false;while(el&&el.tagName==='DETAILS'){{if(!el.hidden)any=true;el=el.nextElementSibling;}}h.hidden=!any;}});none.hidden=n>0;}});}})();</script>
+"""
+FAQ_PAGE = _faq_page()
+
 # ── Places: region filter + listing cards (Eat / Do / Glow) ───────
 REGIONS = [
   ("seoul", "Seoul", []),
@@ -181,6 +209,7 @@ CATS_FLY = [
   ("emergency", "🆘", "Emergency", "#ffeceb"),
 ]
 CATS_PLAN = [
+  ("faq", "❓", "Top 50 questions", "#eef3ff"),
   ("winter", "❄️", "Winter 26/27", "#eaf4ff"),
   ("what-to-wear", "🧥", "What to wear", "#f2edff"),
   ("save-money", "💸", "Travel for less", "#e8f6f1"),
@@ -902,6 +931,9 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "faq", "title": "Korea Travel FAQ 2026–27: 50 Questions Visitors Ask Most (Everland Q-Pass, K-ETA, Taxis) | K-Travel Kit",
+   "desc": "Quick answers to the 50 questions visitors ask most about Korea: K-ETA and e-Arrival Card, money, eSIM, transit, Everland Q-Pass, Lotte World Magic Pass, food, beauty and emergencies.",
+   "body": FAQ_PAGE},
   {"slug": "whats-on", "title": "Korea Festivals & Events Dec 2026 – Feb 2027: What's On at a Glance | K-Travel Kit",
    "desc": "Every major festival, holiday and seasonal event in Korea this winter on one page: Seoul Winter Festival, ice festivals, Seollal 2027 and the Korea Grand Sale.",
    "body": WHATS_ON, "faq": WHATS_ON_FAQ},
