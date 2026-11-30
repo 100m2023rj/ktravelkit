@@ -50,3 +50,11 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 2026-11-30: Travelpayouts Drive — Targeted Offers OFF(사용자 승인). Insert Recommendations는 프로젝트 심사 중이라 스위치 없음 → 심사 끝나면 OFF 처리(사용자 승인 완료). GYG/Viator 승인 시 PARTNERS 링크 교체.
 - 2026-11-30: /faq (50문항, src/pages/faq_data.py) 추가. 매 점검 때 r/koreatravel 주간 Quick Questions 스레드·Google "People also ask"에서 새 질문 1~3개 찾아 faq_data.py에 추가(공식 출처 확인). 확인 필요: 기후동행카드 단기권(1~7일) 2027년 유지 여부(30일권 종료·K-Pass 전환 보도 있음).
 - 2026-11-30: 사용자 방침 — 관광지 티켓·액티비티·라스트미닛 등은 사용자가 직접 업체와 딜을 맺어 자체 판매 예정. 해당 페이지 버튼을 Klook/KKday 상품 딥링크로 바꾸지 말 것(투어 페이지 6개만 딥링크 완료).
+- 2026-11-30: 화이트 크리스마스 테마 적용(style.css 하단 'White Christmas theme' 블록, build.py holiday-strip, HOME snow). 1월 초에 크리스마스 요소(🎀, holiday-strip 문구) → 설날/겨울 테마로 교체.
+
+## Search Console 색인 요청 (100m2026rj 전체 권한 받음, 2026-11-30)
+- 11/30 완료(10): /, /faq, /whats-on, /e-arrival-card, /k-eta-2027, /before-you-go, /tours, /kfood, /glow, /do. sitemap 재제출 → 26페이지 인식.
+- 11번째(/winter)에서 '할당량 초과' → 하루 10개 한도.
+- 12/1: winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics, last-minute-deals, kbeauty
+- 12/2: tips, emergency, about, contact, privacy, disclaimer
+- 방법: Search Console 상단 검색(ref '검색' 버튼) → URL 입력 → '색인 생성 요청'. 이후 매일 '실적' 노출수/클릭수 확인.

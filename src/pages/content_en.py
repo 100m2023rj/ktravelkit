@@ -176,11 +176,56 @@ def _ev_months():
         out += f'<h2 id="m-{m}">{label}</h2><div class="ev-list">' + "".join(_event_card(e, "ev row") for e in EVENTS if e["start"][:7] == m) + "</div>"
     return out
 
+
+# ---------- Winter photos (Wikimedia Commons; licenses checked 2026-11-30, hotlinked with credit) ----------
+_WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+PHOTOS = {
+  "palace": dict(src=_WM+"6/6a/%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
+      alt="Gyeongbokgung Palace roofs covered in snow", cap="Gyeongbokgung after snowfall", href="attraction-tickets.html",
+      by="Yoonj", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg"),
+  "palace2": dict(src=_WM+"7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
+      alt="Snowy courtyard inside Gyeongbokgung Palace", cap="A quiet palace morning in winter", href="winter.html",
+      by="신재미 (Shin Jaemi)", lic="CC BY 4.0", licurl="https://creativecommons.org/licenses/by/4.0/", page="https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg"),
+  "gwanghwamun": dict(src=_WM+"6/6c/Nightview_of_the_Gwanghwamun_Square_2024.jpg/960px-Nightview_of_the_Gwanghwamun_Square_2024.jpg",
+      alt="Gwanghwamun Square lit up at night", cap="Gwanghwamun Square at night", href="whats-on.html",
+      by="Seoul Tourism Organization", lic="KOGL Type 1", licurl="https://www.kogl.or.kr/info/licenseTypeEn.do", page="https://commons.wikimedia.org/wiki/File:Nightview_of_the_Gwanghwamun_Square_2024.jpg"),
+  "rink": dict(src=_WM+"8/89/Seoul_city_hall_plaza_ice-rink.jpg/960px-Seoul_city_hall_plaza_ice-rink.jpg",
+      alt="Outdoor ice rink in front of Seoul City Hall", cap="Seoul Plaza ice rink", href="whats-on.html",
+      by="Wikimedia Commons user", lic="Public domain", licurl="", page="https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg"),
+  "lanterns": dict(src=_WM+"4/4c/Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg/960px-Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg",
+      alt="Glowing lantern sculptures along Cheonggyecheon Stream", cap="Lanterns on Cheonggyecheon Stream", href="whats-on.html",
+      by="Ethan Doyle White", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg"),
+  "tree": dict(src=_WM+"1/1a/Christmas_trees_of_Myeongdong_Cathedral_20231223.jpg/960px-Christmas_trees_of_Myeongdong_Cathedral_20231223.jpg",
+      alt="Christmas trees lit up at Myeongdong Cathedral", cap="Christmas trees at Myeongdong Cathedral", href="whats-on.html",
+      by="Nat4Eben", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:Christmas_trees_of_Myeongdong_Cathedral_20231223.jpg"),
+  "myeongdong": dict(src=_WM+"7/72/Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg/960px-Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg",
+      alt="Christmas lights and crowds on a Myeongdong street", cap="Myeongdong's Christmas lights", href="kbeauty.html",
+      by="Ken Eckert", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:Myeongdong_Crowd_at_Christmas,_Seoul.jpg"),
+}
+def _ph_img(k, eager=False):
+    p = PHOTOS[k]
+    return f'<img src="{p["src"]}" alt="{p["alt"]}" loading="{"eager" if eager else "lazy"}" decoding="async" referrerpolicy="no-referrer">'
+def _gallery(keys, title=None):
+    h = f'<h2 class="section-title">{title}</h2>' if title else ""
+    cards = "".join(f'<a class="ph" href="{PHOTOS[k]["href"]}">{_ph_img(k)}<span>{PHOTOS[k]["cap"]}</span></a>' for k in keys)
+    return h + f'<div class="ph-strip">{cards}</div>' + _credits(keys)
+def _banner(k):
+    p = PHOTOS[k]
+    return f'<figure class="ph-banner">{_ph_img(k, True)}<figcaption>{p["cap"]}</figcaption></figure>'
+def _credits(keys):
+    items = []
+    for k in keys:
+        p = PHOTOS[k]
+        lic = f'<a href="{p["licurl"]}" rel="nofollow noopener" target="_blank">{p["lic"]}</a>' if p["licurl"] else p["lic"]
+        items.append(f'{p["cap"]}: {p["by"]}, {lic}, <a href="{p["page"]}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>')
+    return '<p class="ph-credit nofx">📷 Photos: ' + " · ".join(items) + '</p>'
+
 WHATS_ON = head(f"What's on in Korea: {SEASON_LABEL}", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
     ("Biggest festival", "Seoul Winter Festival", "Dec 11 – Jan 31"),
     ("Big holiday", "Seollal", "Feb 6–9, 2027"),
     ("Shopping", "Korea Grand Sale", "Dec 23 – Feb 13")) + """
 <section class="body">
+""" + _gallery(["gwanghwamun","lanterns","rink","tree"]) + """
 <p class="ev-key"><span class="ev-tag t-festival">Festival</span> <span class="ev-tag t-holiday">Holiday</span> <span class="ev-tag t-sale">Sale</span> <span class="ev-tag t-seasonal">Seasonal</span> · Events happening today are marked <b class="now-mark">Now on</b>.</p>
 """ + _ev_months() + """
 <div class="note">Dates come from organizers and official announcements and can change, especially for ice festivals that depend on the weather. Check the official site before you travel. See something missing? <a href="mailto:info@ktravelkit.com?subject=Event%20suggestion">Tell us</a>.</div>
@@ -276,6 +321,9 @@ HOME = """<div class="snow" aria-hidden="true">""" + "".join(f'<i style="--x:{(i
 <section class="whatson">
 <div class="sec-head"><h2 class="section-title">📅 What's on · Dec – Feb</h2><a href="whats-on.html">See all →</a></div>
 """ + _ev_strip() + """
+</section>
+<section class="winter-pics">
+""" + _gallery(["palace","gwanghwamun","rink","lanterns","tree","myeongdong"], "❄️ Korea this winter") + """
 </section>
 <section class="trending" id="trending">
 <h2 class="section-title">🔥 Trending in Korea now</h2>
@@ -412,6 +460,7 @@ WINTER = head("Korea in winter 2026–27", "December to February is cold, bright
     ("Seollal (Lunar New Year)", "Feb 6 – 9", "national holiday; main day Feb 7"),
     ("Hwacheon Ice Festival", "Jan 9 – 31", "ice fishing on a frozen river"),
     ("Seoul nights", "Below 0°C", "often; dress in layers")) + """
+""" + _banner("palace2") + _credits(["palace2"]) + """
 <section class="body">
 <h2>Key dates at a glance</h2>
 <div class="scroll"><table><thead><tr><th>Dates</th><th>What</th><th>Why it matters</th></tr></thead><tbody>
