@@ -12,7 +12,7 @@ sys.path.insert(0, SRC)
 
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
-             nav=[("kfood", "Eat"), ("do", "Do"), ("glow", "Glow"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
+             nav=[("kfood", "Eat"), ("do", "Do"), ("glow", "Glow"), ("whats-on", "What's on"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
              foot=[("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclosure")],
              fine="K-Travel Kit is an independent guide and is not affiliated with the Korean government. Rules and prices change, so always confirm on the official sites linked on each page. Some links are affiliate links; see our disclosure."),
 }

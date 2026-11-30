@@ -51,12 +51,72 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 </svg></div>"""
 
 # ── Home: category grid + trending reels ──────────────────────────
+# ── What's on: seasonal events (update every 3 months) ───────────
+# start/end ISO dates (Korea time). type: festival | holiday | sale | seasonal
+SEASON_LABEL = "December 2026 – February 2027"
+EVENTS = [
+  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates.", "link": "winter.html"},
+  {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "About ₩1,000 / hour", "note": "Skates and helmet included. Half the tickets are sold online, half on site.", "link": "activities.html"},
+  {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
+  {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
+  {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
+  {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
+  {"start": "2027-01-01", "end": "2027-01-01", "name": "New Year's Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Sunrise spots on the east coast fill up the night before.", "link": "winter.html"},
+  {"start": "2027-01-09", "end": "2027-01-31", "name": "Hwacheon Sancheoneo Ice Festival", "where": "Hwacheon, Gangwon-do", "type": "festival", "price": "Paid programs", "note": "Fish through holes in a frozen river, then grill your catch. Day tours run from Seoul.", "link": "tours.html"},
+  {"start": "2027-01-16", "end": "2027-02-14", "name": "Cheorwon Hantan River ice trekking", "where": "Cheorwon, Gangwon-do", "type": "festival", "price": "Free", "note": "Walk on the frozen river between basalt cliffs. Conditions depend on the ice.", "link": "winter.html"},
+  {"start": "2027-02-06", "end": "2027-02-09", "name": "Seollal (Lunar New Year)", "where": "Nationwide", "type": "holiday", "price": "", "note": "The biggest holiday of the year (main day Feb 7). Some shops and restaurants close, and trains sell out.", "link": "winter.html"},
+]
+TYPE_LABEL = {"festival": "Festival", "holiday": "Holiday", "sale": "Sale", "seasonal": "Seasonal"}
+def _fmt(d):
+    import datetime as _d
+    x = _d.date.fromisoformat(d); return x.strftime("%b ") + str(x.day)
+def _range(e):
+    return _fmt(e["start"]) if e["start"] == e["end"] else f'{_fmt(e["start"])} – {_fmt(e["end"])}'
+def _event_card(e, cls="ev"):
+    return (f'<a class="{cls}" href="{e["link"]}" data-start="{e["start"]}" data-end="{e["end"]}">'
+            f'<span class="ev-date">{_range(e)}</span><span class="ev-tag t-{e["type"]}">{TYPE_LABEL[e["type"]]}</span>'
+            f'<b>{e["name"]}</b><small>📍 {e["where"]}</small>'
+            + (f'<small>💰 {e["price"]}</small>' if e["price"] else "") + '<span class="ev-now">Now on</span></a>')
+EVENT_JS = """<script>(function(){var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+document.querySelectorAll('[data-start]').forEach(function(a){var s=a.dataset.start,e=a.dataset.end;
+if(e<t){a.classList.add('past');}else if(s<=t){a.classList.add('live');}});
+var strip=document.querySelector('.ev-strip');if(strip){[].slice.call(strip.children).forEach(function(a){if(a.classList.contains('past'))a.remove();});}})();</script>"""
+def _ev_strip():
+    return '<div class="ev-strip">' + "".join(_event_card(e) for e in EVENTS) + '</div>'
+def _ev_months():
+    import datetime as _d
+    months = []
+    for e in EVENTS:
+        m = e["start"][:7]
+        if m not in months: months.append(m)
+    out = ""
+    for m in months:
+        label = _d.date.fromisoformat(m + "-01").strftime("%B %Y")
+        out += f'<h2 id="m-{m}">{label}</h2><div class="ev-list">' + "".join(_event_card(e, "ev row") for e in EVENTS if e["start"][:7] == m) + "</div>"
+    return out
+
+WHATS_ON = head(f"What's on in Korea: {SEASON_LABEL}", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
+    ("Biggest festival", "Seoul Winter Festival", "Dec 11 – Jan 31"),
+    ("Big holiday", "Seollal", "Feb 6–9, 2027"),
+    ("Shopping", "Korea Grand Sale", "Dec 23 – Feb 13")) + """
+<section class="body">
+<p class="ev-key"><span class="ev-tag t-festival">Festival</span> <span class="ev-tag t-holiday">Holiday</span> <span class="ev-tag t-sale">Sale</span> <span class="ev-tag t-seasonal">Seasonal</span> · Events happening today are marked <b class="now-mark">Now on</b>.</p>
+""" + _ev_months() + """
+<div class="note">Dates come from organizers and official announcements and can change, especially for ice festivals that depend on the weather. Check the official site before you travel. See something missing? <a href="mailto:info@ktravelkit.com?subject=Event%20suggestion">Tell us</a>.</div>
+<p>Planning around the cold? See <a href="what-to-wear.html">what to wear</a> and <a href="winter.html">the full winter guide</a>.</p>
+</section>
+""" + EVENT_JS
+WHATS_ON_FAQ = [
+  ("What festivals are in Korea in winter 2026–27?", "The Seoul Winter Festival (Dec 11, 2026 – Jan 31, 2027), the Hwacheon Sancheoneo Ice Festival (Jan 9–31, 2027) and the Cheorwon Hantan River ice trekking (Jan 16 – Feb 14, 2027) are the big ones. Seollal, the Lunar New Year, falls on Feb 6–9, 2027."),
+  ("When is Seollal in 2027?", "February 6–9, 2027, with the main day on February 7. Some shops and restaurants close, and trains and buses sell out early."),
+]
+
 # Main categories: Eat / Do / Glow  (slug, icon, name, sub, tint, [(slug, chip)])
 MAIN3 = [
   ("kfood", "🍜", "Eat", "Local favorites · price per person", "#fff1e6",
      [("kfood", "Dishes to try"), ("kfood", "Booking tips"), ("last-minute-deals", "Deals")]),
   ("do", "🎟️", "Do", "Day tours · activities · tickets & passes", "#e8f6f1",
-     [("tours", "Day tours"), ("activities", "Activities"), ("attraction-tickets", "Tickets"), ("save-money", "Passes")]),
+     [("tours", "Day tours"), ("activities", "Activities"), ("attraction-tickets", "Tickets"), ("whats-on", "Festivals")]),
   ("glow", "✨", "Glow", "Hair · head spa · nails · skin clinics", "#fdeef4",
      [("beauty-salons", "Hair & nails"), ("massage-spa", "Massage & spa"), ("skin-clinics", "Skin clinics"), ("kbeauty", "K-beauty")]),
 ]
@@ -130,6 +190,10 @@ HOME = """<section class="tagline"><h1>Best-value Korea, <span>picked by locals.
 """ + _tiles(CATS_FLY, "fly-grid") + """
 <div class="cat-row small">""" + "".join(f'<a class="mini" href="{s_}.html">{i} {n}</a>' for s_, i, n, t in CATS_PLAN) + """</div>
 </section>
+<section class="whatson">
+<div class="sec-head"><h2 class="section-title">📅 What's on · Dec – Feb</h2><a href="whats-on.html">See all →</a></div>
+""" + _ev_strip() + """
+</section>
 <section class="trending" id="trending">
 <h2 class="section-title">🔥 Trending in Korea now</h2>
 """ + _reels() + """
@@ -138,6 +202,7 @@ HOME = """<section class="tagline"><h1>Best-value Korea, <span>picked by locals.
 <h2 class="section-title">You might like</h2>
 """ + _feed() + """
 </section>
+""" + EVENT_JS + """
 <section class="body promise">
 <h2>Our best-value promise</h2>
 <ul><li>We only list places with clear prices.</li><li>We compare with what locals pay, not tourist prices.</li><li>We warn you about extra charges before you go.</li><li>Ads and affiliate links are always labeled.</li></ul>
@@ -784,6 +849,9 @@ PAGES = [
   {"slug": "tours", "title": "Best Day Tours from Seoul in Winter: DMZ, Nami Island, Ice Festival, Skiing | K-Travel Kit",
    "desc": "The best winter day tours from Seoul, from the DMZ and Nami Island to ice festivals and ski trips, plus when a private tour is worth it.",
    "body": TOURS, "faq": TOURS_FAQ},
+  {"slug": "whats-on", "title": "Korea Festivals & Events Dec 2026 – Feb 2027: What's On at a Glance | K-Travel Kit",
+   "desc": "Every major festival, holiday and seasonal event in Korea this winter on one page: Seoul Winter Festival, ice festivals, Seollal 2027 and the Korea Grand Sale.",
+   "body": WHATS_ON, "faq": WHATS_ON_FAQ},
   {"slug": "do", "title": "Things to Do in Korea for Less: Day Tours, Activities, Tickets & Passes | K-Travel Kit",
    "desc": "Best-value things to do in Korea: day tours from Seoul, activities, attraction tickets, transit passes and last-minute deals.",
    "body": DO_HUB},
