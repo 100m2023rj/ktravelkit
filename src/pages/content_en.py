@@ -51,29 +51,40 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 </svg></div>"""
 
 # ── Home: category grid + trending reels ──────────────────────────
-# Category tiles: (slug, icon, label, tint)
-CATS_DO = [
+# Category tiles: (slug, icon, label, tint) — main grid is 2 rows x 5 like a city-guide app
+CATS_MAIN = [
   ("kfood", "🍜", "Restaurants", "#fff1e6"),
-  ("attraction-tickets", "🎟️", "Attraction tickets", "#eef3ff"),
+  ("attraction-tickets", "🎟️", "Tickets", "#eef3ff"),
   ("tours", "🚌", "Day tours", "#e8f6f1"),
   ("activities", "⛷️", "Activities", "#eaf4ff"),
-  ("beauty-salons", "💇", "Hair, skin & nails", "#fdeef4"),
+  ("kbeauty", "🛍️", "Shopping", "#fdeeee"),
+  ("beauty-salons", "💇", "Hair & nails", "#fdeef4"),
   ("massage-spa", "💆", "Massage & spa", "#f2edff"),
   ("skin-clinics", "✨", "Skin clinics", "#fff6e0"),
-  ("kbeauty", "🛍️", "Shopping", "#fdeeee"),
+  ("e-arrival-card", "🛬", "e-Arrival Card", "#e8f6f1"),
+  ("emergency", "🆘", "SOS", "#ffeceb"),
 ]
 CATS_PLAN = [
-  ("e-arrival-card", "🛬", "e-Arrival Card", "#e8f6f1"),
   ("k-eta-2027", "🛂", "K-ETA", "#eef3ff"),
   ("before-you-go", "🧳", "Before you go", "#fff6e0"),
   ("winter", "❄️", "Winter 26/27", "#eaf4ff"),
   ("what-to-wear", "🧥", "What to wear", "#f2edff"),
-  ("save-money", "💸", "Save money", "#e8f6f1"),
+  ("save-money", "💸", "Travel for less", "#e8f6f1"),
   ("tips", "💡", "Local tips", "#fff1e6"),
-  ("emergency", "🆘", "Emergency", "#ffeceb"),
 ]
-def _tiles(cats):
-    return '<div class="cat-grid">' + "".join(
+# "Guess you'll like" feed: (slug, icon, title, meta)
+FEED = [
+  ("e-arrival-card", "🛬", "Korea e-Arrival Card: when and how to submit", "Entry · 5 min"),
+  ("massage-spa", "♨️", "Jjimjilbang 101: how Korean spas work", "Massage & spa · 4 min"),
+  ("kfood", "🍜", "Ten dishes to try first, and how to book busy places", "Restaurants · 6 min"),
+  ("beauty-salons", "💇", "Booking a Seoul hair salon as a visitor", "Hair & nails · 4 min"),
+  ("winter", "❄️", "Winter 2026–27: festivals, ski days and Seollal", "Seasonal · 6 min"),
+  ("attraction-tickets", "🎟️", "Palaces, towers and theme parks for less", "Tickets · 4 min"),
+  ("kbeauty", "🛍️", "Shop now, get it at your hotel tonight", "Shopping · 5 min"),
+  ("before-you-go", "🧳", "eSIM, airport transfers and apps to install", "Before you go · 7 min"),
+]
+def _tiles(cats, cls="cat-grid"):
+    return f'<div class="{cls}">' + "".join(
         f'<a class="cat" href="{s}.html" data-name="{n.lower()}"><span class="ic" style="--tint:{t}">{i}</span><span class="nm">{n}</span></a>'
         for s, i, n, t in cats) + "</div>"
 
@@ -90,30 +101,39 @@ def _reels():
         + (f'<figcaption>{r["note"]}</figcaption>' if r.get("note") else "") + "</figure>" for r in REELS)
     return f'<div class="reels">{items}</div><script async src="https://www.instagram.com/embed.js"></script>'
 
-HOME = """<section class="home-top">
-<h1>Korea, sorted.</h1>
-<p>Find what you need in one tap: where to eat, what to book, and the rules to know before you fly.</p>
-<label class="cat-search"><span class="sr">Search categories</span><input type="search" id="catq" placeholder="Search: food, tickets, spa, K-ETA…" autocomplete="off"></label>
+def _feed():
+    return '<div class="feed">' + "".join(
+        f'<a class="feed-item" href="{sl}.html"><span class="thumb">{ic}</span><span class="ft"><b>{t}</b><small>{m}</small></span></a>'
+        for sl, ic, t, m in FEED) + "</div>"
+
+HOME = """<h1 class="sr">K-Travel Kit: Korea travel guide, deals and essentials</h1>
+<section id="cats" class="cats-panel">
+""" + _tiles(CATS_MAIN, "cat-grid main") + """
+<p class="no-match" hidden>No category matches. Try "food", "tour" or "visa".</p>
 </section>
-<div class="banner slim"><b>Flying in soon?</b><span><a href="e-arrival-card.html">Submit your free e-Arrival Card</a> · <a href="k-eta-2027.html">No K-ETA for 22 countries through 2027</a></span></div>
 <a class="lm-hero" href="last-minute-deals.html">
 <span class="lm-ic">⏰</span>
 <span class="lm-txt"><em>Starting soon · big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
 <span class="lm-go">See today's deals →</span>
 </a>
-<h2 class="section-title">Eat, book &amp; do</h2>
-""" + _tiles(CATS_DO) + """
-<h2 class="section-title">Plan your trip</h2>
-""" + _tiles(CATS_PLAN) + """
-<p class="no-match" hidden>No category matches. Try "food", "tour" or "visa".</p>
-<div class="ad" data-slot="home-top"></div>
-<section class="trending">
-<h2 class="section-title">Trending in Korea now</h2>
+<section class="strip">
+<h2 class="section-title">Trip essentials</h2>
+""" + _tiles(CATS_PLAN, "cat-row") + """
+</section>
+<section class="trending" id="trending">
+<h2 class="section-title">🔥 Trending in Korea now</h2>
 """ + _reels() + """
 </section>
-<script>(function(){var q=document.getElementById('catq');if(!q)return;var t=[].slice.call(document.querySelectorAll('.cat')),nm=document.querySelector('.no-match');
-var alias={kfood:'food eat restaurant korean bbq',  'attraction-tickets':'ticket palace tower lotte everland museum', tours:'tour day trip dmz nami',activities:'ski ice fishing class kpop', 'beauty-salons':'hair salon nail skin care head spa', 'massage-spa':'massage spa jjimjilbang sauna scrub', 'skin-clinics':'clinic dermatology laser botox', kbeauty:'shopping olive young tax refund', 'last-minute-deals':'deal discount cheap', 'e-arrival-card':'arrival card entry immigration', 'k-eta-2027':'keta visa entry', 'before-you-go':'esim sim money airport app', winter:'snow festival seollal', 'what-to-wear':'clothes weather packing', 'save-money':'transit pass discount', tips:'taxi map etiquette luggage', emergency:'sos hospital police lost 119 112'};
-q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;t.forEach(function(a){var s=a.getAttribute('href').replace('.html','');var ok=!v||(a.dataset.name+' '+(alias[s]||'')).indexOf(v)>-1;a.hidden=!ok;if(ok)n++;});nm.hidden=n>0;});})();</script>
+<section class="guess">
+<h2 class="section-title">You might like</h2>
+""" + _feed() + """
+</section>
+<div class="ad" data-slot="home-top"></div>
+<script>(function(){var t=[].slice.call(document.querySelectorAll('#cats .cat, .cat-row .cat')),nm=document.querySelector('.no-match');
+var alias={kfood:'food eat restaurant korean bbq','attraction-tickets':'ticket palace tower lotte everland museum',tours:'tour day trip dmz nami',activities:'ski ice fishing class kpop',kbeauty:'shopping olive young tax refund','beauty-salons':'hair salon nail skin care head spa','massage-spa':'massage spa jjimjilbang sauna scrub','skin-clinics':'clinic dermatology laser botox','e-arrival-card':'arrival card entry immigration',emergency:'sos hospital police lost 119 112','k-eta-2027':'keta visa entry','before-you-go':'esim sim money airport app',winter:'snow festival seollal','what-to-wear':'clothes weather packing','save-money':'transit pass discount cheap',tips:'taxi map etiquette luggage'};
+function f(v){v=(v||'').trim().toLowerCase();var n=0;t.forEach(function(a){var s=a.getAttribute('href').replace('.html','');var ok=!v||(a.dataset.name+' '+(alias[s]||'')).indexOf(v)>-1;a.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)document.getElementById('cats').scrollIntoView();}
+var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('.hsearch input');if(q){inp.value=q;f(q);}
+inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
 """
 
 BEFORE = head("Before you go to Korea", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(

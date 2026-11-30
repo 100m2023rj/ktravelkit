@@ -13,7 +13,7 @@ sys.path.insert(0, SRC)
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
              nav=[("index", "All categories"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
-             foot=[("save-money", "Save money"), ("tips", "Local tips"), ("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclaimer & affiliate disclosure")],
+             foot=[("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclosure")],
              fine="K-Travel Kit is an independent guide and is not affiliated with the Korean government. Rules and prices change, so always confirm on the official sites linked on each page. Some links are affiliate links; see our disclosure."),
 }
 LIVE = ["en"]   # languages to publish; add "ja", "zh-hant", "zh-hans" when ready
@@ -65,8 +65,17 @@ def head(p, lang):
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
-<nav>{nav}</nav>
+<a class="city" href="index.html#cats">Korea ▾</a>
+<form class="hsearch" action="index.html" role="search"><input type="search" name="q" placeholder="Search food, tickets, spa, K-ETA…" aria-label="Search" autocomplete="off"></form>
+<nav class="topnav">{nav}</nav>
 </div></header>
+<nav class="tabbar" aria-label="Main">
+<a href="index.html"{' aria-current="page"' if p["slug"]=="index" else ""}><span>🏠</span>Home</a>
+<a href="index.html#cats"><span>🗂️</span>Categories</a>
+<a href="last-minute-deals.html"{' aria-current="page"' if p["slug"]=="last-minute-deals" else ""}><span>⏰</span>Deals</a>
+<a href="index.html#trending"><span>🔥</span>Trending</a>
+<a href="emergency.html" class="sos"{' aria-current="page"' if p["slug"]=="emergency" else ""}><span>🆘</span>SOS</a>
+</nav>
 <main class="wrap">
 """
 
