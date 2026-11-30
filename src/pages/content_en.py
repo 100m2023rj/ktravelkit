@@ -368,7 +368,7 @@ PRIVACY = """<section class="page-head"><h1>Privacy Policy</h1><p>Effective Dece
 <h2>Advertising and cookies</h2>
 <p>We may show ads from third parties such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in <a href="https://www.google.com/settings/ads">Google Ads Settings</a> and can block cookies in your browser.</p>
 <h2>Affiliate links</h2>
-<p>When you click an affiliate link, the partner site may set its own cookies to track bookings. Their privacy policies apply on their sites.</p>
+<p>When you click an affiliate link, the partner site may set its own cookies to track bookings. Their privacy policies apply on their sites. We use Travelpayouts, an affiliate network, whose script may turn links to travel brands into tracked affiliate links.</p>
 <h2>Contact</h2>
 <p>Questions about privacy: <b>info@ktravelkit.com</b>.</p>
 </section>
