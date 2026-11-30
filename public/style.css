@@ -273,3 +273,10 @@ ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
 .fx{color:var(--mute);font-size:.88em;font-weight:400;white-space:nowrap}
 .fact b .fx,.ev-date .fx{display:block;font-size:13px;font-family:Inter,sans-serif}
 .cur select{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+a.ext{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+a.ext::after{content:" ↗";font-size:.85em}
+.official-btn{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:18px;background:var(--jade);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(15,110,93,.25)}
+.official-btn>span:first-child{font-size:30px}
+.official-btn b{display:block;font-size:17px}.official-btn small{opacity:.9;font-size:13px}
+.official-btn .arr{margin-left:auto;font-size:24px;font-weight:700}
+.nw{white-space:nowrap}.official-btn b{font-size:19px}

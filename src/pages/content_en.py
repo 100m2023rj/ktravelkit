@@ -1105,13 +1105,13 @@ KETA = head("K-ETA in 2027: exemption extended to December 31, 2027", "Korea has
 <p>You can, even if you're exempt. The main benefit is that K-ETA holders don't have to submit an arrival card. It costs ₩10,000, isn't refundable, and is generally valid for three years within your passport's validity. For a single trip, most travelers simply skip it and fill in the free e-Arrival Card.</p>
 
 <h2>Avoid fake sites</h2>
-<div class="note warn">Search results are full of lookalike K-ETA and arrival-card sites that charge "processing fees." The only official sites are <b>k-eta.go.kr</b> (K-ETA, ₩10,000) and <b>e-arrivalcard.go.kr</b> (free). If a site asks for more, close it.</div>
+<div class="note warn">Search results are full of lookalike K-ETA and arrival-card sites that charge "processing fees." The only official sites are <b><a href="https://www.k-eta.go.kr/" target="_blank" rel="noopener" class="ext">k-eta.go.kr</a></b> (K-ETA, ₩10,000) and <b><a href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener" class="ext">e-arrivalcard.go.kr</a></b> (free). If a site asks for more, close it.</div>
 <p>More pre-trip essentials: <a href="before-you-go.html">Before you go</a> · Planning a winter trip? <a href="winter.html">Winter 2026–27 guide</a></p>
 </section>
 """
 KETA_FAQ = [
   ("Do I need a K-ETA for Korea in 2027?", "Not if you're a national of one of the 22 exempt countries and regions, such as the US, UK, Canada, Australia, Japan, Germany or France. The exemption now runs through December 31, 2027. Other visa-free nationalities generally do."),
-  ("Do I still need the e-Arrival Card if I'm K-ETA exempt?", "Yes. Submit it free on e-arrivalcard.go.kr within three days before arrival, unless you hold a valid K-ETA."),
+  ("Do I still need the e-Arrival Card if I'm K-ETA exempt?", "Yes. Submit it free on <a href='https://www.e-arrivalcard.go.kr/' target='_blank' rel='noopener' class='ext'>e-arrivalcard.go.kr</a> within three days before arrival, unless you hold a valid K-ETA."),
   ("I read that K-ETA is required from January 2027. Is that wrong?", "That was true before November 23, 2026, when Korea extended the exemption by a year. Articles written before then haven't caught up."),
   ("How much does a K-ETA cost?", "₩10,000 on the official site, non-refundable. Sites charging more are third-party agents."),
 ]
@@ -1123,6 +1123,7 @@ PAGES.insert(_k, {"slug": "k-eta-2027", "title": "K-ETA 2027: Exemption Extended
 
 # ---------- e-Arrival Card page (checked 2026-11-29 against Ministry of Justice guidance) ----------
 EARRIVAL = head("Korea e-Arrival Card: when to submit and how, step by step", "Almost every visitor to Korea now submits the arrival card online. It's free, takes about five minutes, and you can do it any time from three days before you land until you reach passport control.") + """
+<a class="official-btn" href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener"><span>🛬</span><span><small>Official site · free</small><b class="nw">e-arrivalcard.go.kr</b></span><span class="arr">↗</span></a>
 <div class="timeline" aria-label="When you can submit">
 <div class="tl-step"><b>3 days before</b><span>Submission opens (Korea time)</span></div>
 <div class="tl-step"><b>2 days before</b><span>Best time: do it at home</span></div>
@@ -1150,7 +1151,7 @@ EARRIVAL = head("Korea e-Arrival Card: when to submit and how, step by step", "A
 
 <h2>How to submit, step by step</h2>
 <ol class="steps">
-<li><b>Open the official site:</b> go to <b>e-arrivalcard.go.kr</b> on your phone or computer (you can also scan the QR code shown at airports). Switch the language to English at the top.</li>
+<li><b>Open the official site:</b> go to <b><a href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener" class="ext">e-arrivalcard.go.kr</a></b> on your phone or computer (you can also scan the QR code shown at airports). Switch the language to English at the top.</li>
 <li><b>Choose your form:</b> pick the individual e-Arrival Card. Traveling as a big group? There is a separate group option.</li>
 <li><b>Agree to the terms</b> and enter your email address.</li>
 <li><b>Enter your passport details</b> exactly as they appear in your passport.</li>
@@ -1166,7 +1167,7 @@ EARRIVAL = head("Korea e-Arrival Card: when to submit and how, step by step", "A
 <h2>Forgot to do it?</h2>
 <p>Don't panic. You can still submit after landing, as long as it's before passport control. Connect to the free airport Wi-Fi and fill it in while you walk to immigration.</p>
 
-<div class="note warn"><b>Watch out for fake sites.</b> Search ads often lead to lookalike sites that charge a "service fee." The official e-Arrival Card is free, and the only official address is <b>e-arrivalcard.go.kr</b>.</div>
+<div class="note warn"><b>Watch out for fake sites.</b> Search ads often lead to lookalike sites that charge a "service fee." The official e-Arrival Card is free, and the only official address is <b><a href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener" class="ext">e-arrivalcard.go.kr</a></b>.</div>
 <p>Next: <a href="before-you-go.html">the rest of your pre-trip checklist</a>.</p>
 </section>
 """
