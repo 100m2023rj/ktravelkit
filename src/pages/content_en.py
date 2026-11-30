@@ -51,6 +51,59 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 </svg></div>"""
 
 # ── Home: category grid + trending reels ──────────────────────────
+# ── Places: region filter + listing cards (Eat / Do / Glow) ───────
+REGIONS = [
+  ("seoul", "Seoul", []),
+  ("busan", "Busan", []),
+  ("gangwon", "Gangwon", ["Sokcho", "Gangneung"]),
+  ("gyeonggi", "Gyeonggi", ["Gapyeong", "Yongin"]),
+  ("chungcheong", "Chungcheong", ["Gongju", "Taean"]),
+]
+# One dict per place. cat: eat | do | glow. Prices in ₩ get an automatic ≈ home-currency label.
+# Only add facts checked against an official or first-party source.
+LISTINGS = [
+  {"cat": "do", "region": "seoul", "city": "Seoul", "icon": "🏯", "name": "Gyeongbokgung Palace",
+   "price": "₩3,000", "value": "Free entry if you wear hanbok. Closed Tuesdays.", "tags": ["Palace", "Half day"], "url": "attraction-tickets.html"},
+  {"cat": "do", "region": "seoul", "city": "Seoul", "icon": "⛸️", "name": "Seoul Plaza ice rink",
+   "price": "₩1,000 / hour", "value": "Skates and helmet included. Dec 18 – Feb 9.", "tags": ["Winter", "Outdoor"], "url": "whats-on.html"},
+  {"cat": "do", "region": "seoul", "city": "Seoul", "icon": "🚇", "name": "Climate Card (unlimited transit)",
+   "price": "₩5,000 / day", "value": "Unlimited Seoul subway and city buses. 1–7 day passes.", "tags": ["Pass"], "url": "save-money.html"},
+  {"cat": "do", "region": "gyeonggi", "city": "Yongin", "icon": "🎢", "name": "Everland",
+   "price": "", "value": "Korea's biggest theme park. Book a ticket with a shuttle from Seoul.", "tags": ["Theme park", "Full day"], "url": "attraction-tickets.html"},
+  {"cat": "glow", "region": "seoul", "city": "Seoul", "icon": "♨️", "name": "Jjimjilbang (Korean spa)",
+   "price": "", "value": "Saunas, hot pools and heated floors, often open 24 hours. The cheapest way to unwind.", "tags": ["Spa", "Budget"], "url": "massage-spa.html"},
+]
+
+def places(cat, title="Places"):
+    items = [x for x in LISTINGS if x["cat"] == cat]
+    chips = '<button class="chip on" data-r="all">All</button>' + "".join(
+        f'<button class="chip" data-r="{k}">{n}</button>' for k, n, _ in REGIONS)
+    subs = "".join(
+        f'<div class="subchips" data-for="{k}" hidden><button class="chip sm on" data-c="all">All {n}</button>' +
+        "".join(f'<button class="chip sm" data-c="{c}">{c}</button>' for c in cities) + "</div>"
+        for k, n, cities in REGIONS if cities)
+    cards = "".join(
+        f'<a class="place" href="{x["url"]}" data-region="{x["region"]}" data-city="{x["city"]}">'
+        f'<span class="ph">{x["icon"]}</span><span class="pb"><span class="pl">📍 {x["city"]}</span><b>{x["name"]}</b>'
+        + (f'<span class="pp">{x["price"]}</span>' if x["price"] else "")
+        + f'<span class="pv">{x["value"]}</span><span class="pt">' + "".join(f"<i>{t}</i>" for t in x["tags"]) + "</span></span></a>"
+        for x in items)
+    return f"""<section class="places" data-cat="{cat}">
+<h2 class="section-title">{title}</h2>
+<div class="chips region-chips" role="group" aria-label="Filter by region">{chips}</div>
+{subs}
+<div class="place-grid">{cards}</div>
+<p class="place-empty" hidden>Nothing listed here yet. We're adding best-value picks region by region. Know a great spot? <a href="mailto:info@ktravelkit.com?subject=Place%20suggestion">Tell us</a>.</p>
+</section>
+<script>(function(){{var root=document.currentScript.previousElementSibling;var r='all',c='all';
+var cards=[].slice.call(root.querySelectorAll('.place')),empty=root.querySelector('.place-empty');
+function apply(){{var n=0;cards.forEach(function(a){{var ok=(r==='all'||a.dataset.region===r)&&(c==='all'||a.dataset.city===c);a.hidden=!ok;if(ok)n++;}});empty.hidden=n>0;}}
+root.querySelectorAll('.region-chips .chip').forEach(function(b){{b.addEventListener('click',function(){{root.querySelectorAll('.region-chips .chip').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');r=b.dataset.r;c='all';
+root.querySelectorAll('.subchips').forEach(function(s){{s.hidden=s.dataset.for!==r;s.querySelectorAll('.chip').forEach(function(x,i){{x.classList.toggle('on',i===0)}});}});apply();}});}});
+root.querySelectorAll('.subchips .chip').forEach(function(b){{b.addEventListener('click',function(){{b.parentNode.querySelectorAll('.chip').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');c=b.dataset.c;apply();}});}});
+apply();}})();</script>
+"""
+
 # ── What's on: seasonal events (update every 3 months) ───────────
 # start/end ISO dates (Korea time). type: festival | holiday | sale | seasonal
 SEASON_LABEL = "December 2026 – February 2027"
@@ -216,7 +269,7 @@ var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('
 inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
 """
 
-DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + facts(
+DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + facts(
     ("Unlimited Seoul transit", "₩5,000", "per day (Climate Card)"),
     ("Palaces", "Free", "if you wear hanbok"),
     ("Booking online", "Often cheaper", "than the ticket window")) + DISCLOSE + """
@@ -238,7 +291,7 @@ DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to
 """ + partner("Klook", "KKday") + """
 </section>
 """
-GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + facts(
+GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + places("glow", "Best-value beauty & spa") + facts(
     ("Deposits", "A few thousand won", "to hold a salon slot"),
     ("Tourist VAT refund on treatments", "Ended", "Dec 31, 2025"),
     ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
@@ -887,7 +940,7 @@ PAGES = [
 ]
 
 # ---------- New pages: food, shopping, emergency (checked 2026-11-29) ----------
-FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + facts(
+FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + places("eat", "Best-value places to eat") + facts(
     ("Book popular restaurants", "CatchTable Global", "no Korean phone number needed"),
     ("Tipping", "Not expected", "the price on the menu is what you pay"),
     ("Water & side dishes", "Free", "refills usually included")) + """

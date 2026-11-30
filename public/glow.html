@@ -47,6 +47,20 @@
 </nav>
 <main class="wrap">
 <section class="page-head"><h1>Glow: hair, spa, nails & skin clinics</h1><p>Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.</p><span class="checked">Last checked: November 30, 2026</span></section>
+<section class="places" data-cat="glow">
+<h2 class="section-title">Best-value beauty & spa</h2>
+<div class="chips region-chips" role="group" aria-label="Filter by region"><button class="chip on" data-r="all">All</button><button class="chip" data-r="seoul">Seoul</button><button class="chip" data-r="busan">Busan</button><button class="chip" data-r="gangwon">Gangwon</button><button class="chip" data-r="gyeonggi">Gyeonggi</button><button class="chip" data-r="chungcheong">Chungcheong</button></div>
+<div class="subchips" data-for="gangwon" hidden><button class="chip sm on" data-c="all">All Gangwon</button><button class="chip sm" data-c="Sokcho">Sokcho</button><button class="chip sm" data-c="Gangneung">Gangneung</button></div><div class="subchips" data-for="gyeonggi" hidden><button class="chip sm on" data-c="all">All Gyeonggi</button><button class="chip sm" data-c="Gapyeong">Gapyeong</button><button class="chip sm" data-c="Yongin">Yongin</button></div><div class="subchips" data-for="chungcheong" hidden><button class="chip sm on" data-c="all">All Chungcheong</button><button class="chip sm" data-c="Gongju">Gongju</button><button class="chip sm" data-c="Taean">Taean</button></div>
+<div class="place-grid"><a class="place" href="massage-spa.html" data-region="seoul" data-city="Seoul"><span class="ph">♨️</span><span class="pb"><span class="pl">📍 Seoul</span><b>Jjimjilbang (Korean spa)</b><span class="pv">Saunas, hot pools and heated floors, often open 24 hours. The cheapest way to unwind.</span><span class="pt"><i>Spa</i><i>Budget</i></span></span></a></div>
+<p class="place-empty" hidden>Nothing listed here yet. We're adding best-value picks region by region. Know a great spot? <a href="mailto:info@ktravelkit.com?subject=Place%20suggestion">Tell us</a>.</p>
+</section>
+<script>(function(){var root=document.currentScript.previousElementSibling;var r='all',c='all';
+var cards=[].slice.call(root.querySelectorAll('.place')),empty=root.querySelector('.place-empty');
+function apply(){var n=0;cards.forEach(function(a){var ok=(r==='all'||a.dataset.region===r)&&(c==='all'||a.dataset.city===c);a.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+root.querySelectorAll('.region-chips .chip').forEach(function(b){b.addEventListener('click',function(){root.querySelectorAll('.region-chips .chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');r=b.dataset.r;c='all';
+root.querySelectorAll('.subchips').forEach(function(s){s.hidden=s.dataset.for!==r;s.querySelectorAll('.chip').forEach(function(x,i){x.classList.toggle('on',i===0)});});apply();});});
+root.querySelectorAll('.subchips .chip').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');c=b.dataset.c;apply();});});
+apply();})();</script>
 <div class="facts"><div class="fact"><span>Deposits</span><b>A few thousand won</b><small>to hold a salon slot</small></div><div class="fact"><span>Tourist VAT refund on treatments</span><b>Ended</b><small>Dec 31, 2025</small></div><div class="fact"><span>Tipping</span><b>Not expected</b><small>anywhere in Korea</small></div></div>
 <p class="disclose">Some buttons are affiliate links: if you book through them we may earn a commission at no extra cost to you. <a href="disclaimer.html">Disclosure</a></p>
 <section class="body">
