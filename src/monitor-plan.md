@@ -55,6 +55,6 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 ## Search Console 색인 요청 (100m2026rj 전체 권한 받음, 2026-11-30)
 - 11/30 완료(10): /, /faq, /whats-on, /e-arrival-card, /k-eta-2027, /before-you-go, /tours, /kfood, /glow, /do. sitemap 재제출 → 26페이지 인식.
 - 11번째(/winter)에서 '할당량 초과' → 하루 10개 한도.
-- 12/1: winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics, last-minute-deals, kbeauty
+- 12/1: everland-q-pass (최우선, 신규 문의 페이지), winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics, last-minute-deals, kbeauty
 - 12/2: tips, emergency, about, contact, privacy, disclaimer
 - 방법: Search Console 상단 검색(ref '검색' 버튼) → URL 입력 → '색인 생성 요청'. 이후 매일 '실적' 노출수/클릭수 확인.
