@@ -7,9 +7,17 @@ PARTNERS = {
     "Klook": "https://klook.tpx.lu/OBeIErMS",      # PARTNER (Travelpayouts)
     "KKday": "https://kkday.tpx.lu/3sywNLar",      # PARTNER (Travelpayouts)
     "GetYourGuide": "https://www.getyourguide.com/",  # PARTNER
+    "Airalo": "https://airalo.tpx.lu/wfhET9m0",          # PARTNER (Travelpayouts) Korea eSIM
+    "Welcome Pickups": "https://tpx.lu/eMoo6xNa",        # PARTNER (Travelpayouts) ICN transfer
+    "Kiwitaxi": "https://kiwitaxi.tpx.lu/D7Y3qhkY",      # PARTNER (Travelpayouts) ICN transfer
+    "Radical Storage": "https://radicalstorage.tpx.lu/I34LGDh9",  # PARTNER (Travelpayouts) luggage
 }
+TOUR_PARTNERS = ("Klook", "KKday", "GetYourGuide")
+def plink(*pairs):
+    return '<div class="partner">' + "".join(
+        f'<a href="{PARTNERS[n]}" rel="sponsored noopener" data-partner="{n}">{label}</a>' for n, label in pairs) + "</div>"
 def partner(*names):
-    names = names or tuple(PARTNERS)
+    names = names or TOUR_PARTNERS
     return '<div class="partner">' + "".join(
         f'<a href="{PARTNERS[n]}" rel="sponsored noopener" data-partner="{n}">Compare on {n}</a>' for n in names) + "</div>"
 
@@ -99,9 +107,20 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <tr><td>Pocket Wi-Fi</td><td>Groups sharing one connection</td><td>Battery life; one person carries it</td></tr>
 </tbody></table>
 <p>A Korean phone number makes some local apps easier, but the tourist-friendly apps below work without one.</p>
-""" + partner("Klook", "KKday") + DISCLOSE + """
+<p>The easiest option for most visitors is a Korea eSIM: buy it online, scan the QR code at home, and switch it on when you land. Check first that your phone supports eSIM and isn't carrier-locked.</p>
+""" + plink(("Airalo", "Get a Korea eSIM on Airalo")) + partner("Klook", "KKday") + DISCLOSE + """
 
-<h2>4. Getting around</h2>
+<h2>4. From Incheon Airport into Seoul</h2>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Time to central Seoul</th><th>Good for</th></tr></thead><tbody>
+<tr><td>AREX airport train</td><td>About 45–60 min to Seoul Station</td><td>Light luggage, daytime arrivals</td></tr>
+<tr><td>Airport limousine bus</td><td>About 60–90 min, depending on traffic</td><td>Hotels near a bus stop, heavy bags</td></tr>
+<tr><td>Taxi from the rank</td><td>About 1 hour</td><td>Late arrivals, small groups</td></tr>
+<tr><td>Pre-booked private transfer</td><td>About 1 hour, door to door</td><td>Families, lots of luggage, late-night flights</td></tr>
+</tbody></table></div>
+<p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name. For example, Welcome Pickups lists Incheon to central Seoul from about €98 (more at night), for up to 3 people in a sedan.</p>
+""" + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
+
+<h2>5. Getting around</h2>
 <p>Seoul's subway and buses are cheap, clean and signed in English. You pay with a transit card.</p>
 <div class="scroll"><table><thead><tr><th>Card</th><th>How it works</th><th>Good for</th></tr></thead><tbody>
 <tr><td>Climate Card (short-term)</td><td>Unlimited Seoul subway and city buses for 1, 2, 3, 5 or 7 days. Starts as soon as you charge it.</td><td>Busy days in Seoul</td></tr>
@@ -109,7 +128,7 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 </tbody></table></div>
 <p>Prices and the full comparison are on <a href="save-money.html">Save money</a>. Between cities, the KTX high-speed train is the fastest option.</p>
 
-<h2>5. Install these apps before you fly</h2>
+<h2>6. Install these apps before you fly</h2>
 <ul>
 <li><b>Naver Map</b> or <b>Kakao Map</b> — Google Maps doesn't give full walking and driving directions in Korea.</li>
 <li><b>K.Ride</b> (by Kakao Mobility) or <b>Uber</b> — taxis with a foreign phone number and foreign card. Register your card at home; verification texts can be slow on airport Wi-Fi.</li>
@@ -322,6 +341,15 @@ TIPS = head("Local tips for Korea", "Small things that make a big difference: ta
 <li><b>Kakao T</b> is what locals use. If your foreign card won't register, choose "pay to driver" and pay with a card or T-money in the taxi.</li>
 <li>Have your destination written in Korean, or show it on a map app.</li>
 </ul>
+
+<h2>Check-out day: what to do with your bags</h2>
+<p>Most hotels will hold your bags after check-out. If yours won't, or you're between hotels, try one of these:</p>
+<ul>
+<li><b>Coin lockers</b> at big subway and train stations. They're cheap, but large suitcases often don't fit and lockers fill up by midday.</li>
+<li><b>Luggage-storage shops.</b> Cafés and shops around Seoul hold bags for a daily fee. Radical Storage lists about 70 spots in Seoul, from around ₩5,100 per bag per day, and you can book ahead.</li>
+<li><b>Delivery to the airport.</b> Send your bags ahead and go sightseeing until your flight. See <a href="kbeauty.html">Shopping</a> for same-day delivery options.</li>
+</ul>
+""" + plink(("Radical Storage", "Find luggage storage in Seoul")) + """
 
 <h2>Maps</h2>
 <p>Use <b>Naver Map</b> or <b>Kakao Map</b> for directions. Both have English interfaces and show subway exits, bus numbers and walking routes.</p>
