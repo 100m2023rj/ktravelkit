@@ -270,3 +270,6 @@ ol.steps{padding-left:22px}ol.steps li{margin:10px 0;padding-left:4px}
 .now-mark{color:var(--jade)}
 @media(max-width:860px){.ev{width:200px;padding:12px}}
 .whatson .section-title{font-size:20px;margin:22px 0 10px}@media(max-width:860px){.whatson .section-title{font-size:17px;margin:16px 0 8px}}
+.fx{color:var(--mute);font-size:.88em;font-weight:400;white-space:nowrap}
+.fact b .fx,.ev-date .fx{display:block;font-size:13px;font-family:Inter,sans-serif}
+.cur select{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:6px 8px;background:var(--bg);color:var(--ink)}

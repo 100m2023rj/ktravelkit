@@ -66,6 +66,7 @@ def head(p, lang):
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
 <a class="city" href="index.html#cats">Korea ▾</a>
+<label class="cur"><span class="sr">Currency</span><select class="cur-pick" aria-label="Show prices in"><option>USD</option></select></label>
 <form class="hsearch" action="index.html" role="search"><input type="search" name="q" placeholder="Search food, tickets, spa, K-ETA…" aria-label="Search" autocomplete="off"></form>
 <nav class="topnav">{nav}</nav>
 </div></header>
@@ -86,8 +87,10 @@ def foot(lang):
 <footer class="foot"><div class="wrap">
 <a class="logo" href="index.html">K-Travel <b>Kit</b></a>
 <nav>{nav}</nav>
+<p class="fine">Prices in ₩ show an approximate conversion (<span class="fx-rate nofx"></span>), updated daily. Your card or exchange rate will differ.</p>
 <p class="fine">{c['fine']}</p>
 </div></footer>
+<script src="{c['asset']}fx.js" defer></script>
 """
 
 def build():
