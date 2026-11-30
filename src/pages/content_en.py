@@ -180,18 +180,18 @@ def _ev_months():
 # ---------- Winter photos (Wikimedia Commons; licenses checked 2026-11-30, hotlinked with credit) ----------
 _WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
 PHOTOS = {
-  "palace": dict(src=_WM+"6/6a/%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
-      alt="Gyeongbokgung Palace roofs covered in snow", cap="Gyeongbokgung after snowfall", href="attraction-tickets.html",
-      by="Yoonj", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg"),
+  "palace": dict(src=_WM+"f/fc/KOCIS_Korea_Snowfall_in_Gyeongbokgung_20_%2811318786585%29.jpg/960px-KOCIS_Korea_Snowfall_in_Gyeongbokgung_20_%2811318786585%29.jpg",
+      alt="Gyeongbokgung Palace covered in fresh snow", cap="Gyeongbokgung after snowfall", href="attraction-tickets.html",
+      by="Korea.net / KOCIS (Jeon Han)", lic="CC BY-SA 2.0", licurl="https://creativecommons.org/licenses/by-sa/2.0/", page="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Snowfall_in_Gyeongbokgung_20_(11318786585).jpg"),
   "palace2": dict(src=_WM+"7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
       alt="Snowy courtyard inside Gyeongbokgung Palace", cap="A quiet palace morning in winter", href="winter.html",
       by="신재미 (Shin Jaemi)", lic="CC BY 4.0", licurl="https://creativecommons.org/licenses/by/4.0/", page="https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg"),
   "gwanghwamun": dict(src=_WM+"6/6c/Nightview_of_the_Gwanghwamun_Square_2024.jpg/960px-Nightview_of_the_Gwanghwamun_Square_2024.jpg",
       alt="Gwanghwamun Square lit up at night", cap="Gwanghwamun Square at night", href="whats-on.html",
       by="Seoul Tourism Organization", lic="KOGL Type 1", licurl="https://www.kogl.or.kr/info/licenseTypeEn.do", page="https://commons.wikimedia.org/wiki/File:Nightview_of_the_Gwanghwamun_Square_2024.jpg"),
-  "rink": dict(src=_WM+"8/89/Seoul_city_hall_plaza_ice-rink.jpg/960px-Seoul_city_hall_plaza_ice-rink.jpg",
-      alt="Outdoor ice rink in front of Seoul City Hall", cap="Seoul Plaza ice rink", href="whats-on.html",
-      by="Wikimedia Commons user", lic="Public domain", licurl="", page="https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg"),
+  "rink": dict(src=_WM+"8/8e/Seoul_Plaza_IceSatingRink_20150106_01_%2816218310495%29.jpg/960px-Seoul_Plaza_IceSatingRink_20150106_01_%2816218310495%29.jpg",
+      alt="Skaters on the outdoor ice rink at Seoul Plaza", cap="Seoul Plaza ice rink", href="whats-on.html",
+      by="Korea.net / KOCIS (Jeon Han)", lic="CC BY-SA 2.0", licurl="https://creativecommons.org/licenses/by-sa/2.0/", page="https://commons.wikimedia.org/wiki/File:Seoul_Plaza_IceSatingRink_20150106_01_(16218310495).jpg"),
   "lanterns": dict(src=_WM+"4/4c/Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg/960px-Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg",
       alt="Glowing lantern sculptures along Cheonggyecheon Stream", cap="Lanterns on Cheonggyecheon Stream", href="whats-on.html",
       by="Ethan Doyle White", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/", page="https://commons.wikimedia.org/wiki/File:Lantern_Sculptures_at_the_2019_Seoul_Lantern_Festival.jpg"),
@@ -218,7 +218,7 @@ def _credits(keys):
         p = PHOTOS[k]
         lic = f'<a href="{p["licurl"]}" rel="nofollow noopener" target="_blank">{p["lic"]}</a>' if p["licurl"] else p["lic"]
         items.append(f'{p["cap"]}: {p["by"]}, {lic}, <a href="{p["page"]}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>')
-    return '<details class="ph-credit nofx"><summary>📷 Photo credits</summary><p>' + "<br>".join(items) + '</p></details>'
+    return '<details class="ph-credit nofx"><summary>📷 Photo credits</summary><p>' + "<br>".join(items) + '<br>Use of these photos does not imply endorsement by any government agency.</p></details>'
 
 WHATS_ON = head(f"What's on in Korea: {SEASON_LABEL}", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
     ("Biggest festival", "Seoul Winter Festival", "Dec 11 – Jan 31"),
