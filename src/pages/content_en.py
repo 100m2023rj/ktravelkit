@@ -547,9 +547,26 @@ SAVE_FAQ = [
 ]
 SAVE_SRC = [("Royal Palaces and Tombs Center", "https://royal.khs.go.kr/"), ("Visit Korea — Korea Grand Sale and tax refunds", "https://english.visitkorea.or.kr/")]
 
-def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide")):
+def tour(title, tags, text, names=("Klook", "KKday", "GetYourGuide"), links=None):
+    if links:  # deep links straight to the matching product on each platform
+        btns = '<div class="partner">' + "".join(
+            f'<a href="{u}" rel="sponsored noopener" target="_blank" data-partner="{n}">See this tour on {n} ↗</a>' for n, u in links.items()) + "</div>"
+    else:
+        btns = partner(*names)
     return (f'<article class="tour"><h3>{title}</h3><div class="meta">' + "".join(f'<span class="tag">{t}</span>' for t in tags) +
-            f'</div><p>{text}</p>{partner(*names)}</article>')
+            f'</div><p>{text}</p>{btns}</article>')
+
+def _gyg(q):
+    from urllib.parse import quote
+    return "https://www.getyourguide.com/s/?q=" + quote(q)
+TOUR_LINKS = {
+  "DMZ": {"Klook": "https://klook.tpx.lu/15HilRVh", "KKday": "https://kkday.tpx.lu/anufVERT", "GetYourGuide": _gyg("DMZ tour from Seoul")},
+  "Nami": {"Klook": "https://klook.tpx.lu/wnHhuUuf", "KKday": "https://kkday.tpx.lu/sTnVXnPR", "GetYourGuide": _gyg("Nami Island Garden of Morning Calm")},
+  "Hwacheon": {"Klook": "https://klook.tpx.lu/RT5kMmB5", "KKday": "https://kkday.tpx.lu/pRQQdD8e", "GetYourGuide": _gyg("Hwacheon ice festival")},
+  "Ski": {"Klook": "https://klook.tpx.lu/rMfQw6cy", "KKday": "https://kkday.tpx.lu/v9FadeXK", "GetYourGuide": _gyg("ski day trip from Seoul")},
+  "Food": {"Klook": "https://klook.tpx.lu/UgPBCrWx", "KKday": "https://kkday.tpx.lu/SVkPmuSG", "GetYourGuide": _gyg("Seoul night food tour")},
+  "Suwon": {"Klook": "https://klook.tpx.lu/ON4fSeyB", "KKday": "https://kkday.tpx.lu/3v9bYArx", "GetYourGuide": _gyg("Suwon Hwaseong Fortress tour")},
+}
 
 TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
 <section class="body">
@@ -557,17 +574,17 @@ TOURS = head("The best day tours from Seoul this winter", "Where to go in a day,
 <h2>Winter day trips</h2>
 <div class="tours">
 """ + tour("DMZ (Demilitarized Zone)", ["Half or full day", "History", "Passport required"],
-    "The border between the two Koreas, with observatories and tunnels. You can only visit on a tour, and you need your passport on the day. Tours can be changed or cancelled at short notice for security reasons.") + \
+    "The border between the two Koreas, with observatories and tunnels. You can only visit on a tour, and you need your passport on the day. Tours can be changed or cancelled at short notice for security reasons.", links=TOUR_LINKS["DMZ"]) + \
 tour("Nami Island & the Garden of Morning Calm", ["Full day", "Scenery", "Great in snow"],
-    "Tree-lined Nami Island looks its best under snow, and the Garden of Morning Calm holds a winter lighting festival. Many tours combine both, sometimes with Petite France.") + \
+    "Tree-lined Nami Island looks its best under snow, and the Garden of Morning Calm holds a winter lighting festival. Many tours combine both, sometimes with Petite France.", links=TOUR_LINKS["Nami"]) + \
 tour("Hwacheon Ice Festival (Jan 9–31)", ["Full day", "Families", "Seasonal"],
-    "Try ice fishing for mountain trout on a frozen river, then grill your catch on site. A tour handles the long drive to Gangwon. 2027 prices are still being finalised.") + \
+    "Try ice fishing for mountain trout on a frozen river, then grill your catch on site. A tour handles the long drive to Gangwon. 2027 prices are still being finalised.", links=TOUR_LINKS["Hwacheon"]) + \
 tour("Ski or snowboard day trip", ["Full day", "Beginners welcome", "Dec – early Mar"],
-    "Shuttle, lift pass, clothing and equipment rental bundled together, with optional lessons. Ideal if you've never skied and don't want to plan anything.") + \
+    "Shuttle, lift pass, clothing and equipment rental bundled together, with optional lessons. Ideal if you've never skied and don't want to plan anything.", links=TOUR_LINKS["Ski"]) + \
 tour("Seoul night food tour", ["3–4 hours", "Foodies", "Evening"],
-    "A local guide takes a small group through a market or food alley, orders for you and explains what you're eating. A great first-night activity to learn what to order later on your own.") + \
+    "A local guide takes a small group through a market or food alley, orders for you and explains what you're eating. A great first-night activity to learn what to order later on your own.", links=TOUR_LINKS["Food"]) + \
 tour("Suwon Hwaseong Fortress", ["Half day", "UNESCO site", "Easy by subway"],
-    "An 18th-century fortress wall you can walk around. It's easy to visit on your own by subway, so a tour is mainly worth it for the guide's stories.") + """
+    "An 18th-century fortress wall you can walk around. It's easy to visit on your own by subway, so a tour is mainly worth it for the guide's stories.", links=TOUR_LINKS["Suwon"]) + """
 </div>
 
 <h2>Is a private tour worth it?</h2>
