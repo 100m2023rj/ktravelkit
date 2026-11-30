@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: November 29, 2026"
+CHECKED = "Last checked: November 30, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -583,13 +583,35 @@ SHOP = head("Shopping in Seoul: where to go and how to pay less", "Seoul is easi
 <li><b>Shopping a lot?</b> Luggage-delivery services can carry your bags to your hotel or the airport, so you can keep shopping hands-free.</li>
 <li><b>Korea Grand Sale</b> (Dec 23, 2026 – Feb 13, 2027) adds coupons and gifts for foreign visitors at participating stores.</li>
 </ul>
+
+<h2>Shop now, get it at your hotel tonight</h2>
+<p>You don't have to carry shopping bags around all day. These options get purchases to your hotel the same day:</p>
+<ul>
+<li><b>The Hyundai Seoul (Yeouido) bag and shopping delivery.</b> Go to the tourist desk on the 1st floor and register through the delivery app, which works in English, Chinese and Japanese. Within Seoul, items dropped off before 3 pm arrive by 7 pm, and items dropped off between 3 and 6 pm arrive by 10 pm. Shopping bags cost about ₩16,900 each within Seoul. Suitcases start at about ₩24,500 and cost more outside Seoul. It can also deliver to Incheon or Gimpo airport.</li>
+<li><b>Olive Young same-day delivery ("Today Dream").</b> Orders in Olive Young's Korean app are delivered within a few hours. You can send them to your hotel if you enter the hotel address and your room number. Signing up and paying in the Korean app can need a Korean phone number, so ask your hotel's front desk if you get stuck.</li>
+<li><b>Luggage-delivery apps.</b> Several services pick up bags from stores, stations and hotels and deliver them across Seoul or to the airport. Book the day before during busy seasons.</li>
+</ul>
+<p class="note">Times and prices are the operators' own figures as of November 2026. Confirm the cut-off time when you drop off.</p>
+
+<h2>Hair salons, head spas and skin clinics</h2>
+<p>A Korean haircut, a head spa or a skin treatment is now part of many trips. How it usually works:</p>
+<ul>
+<li><b>Book ahead.</b> Popular salons in Hongdae, Seongsu, Myeongdong and Gangnam fill up, especially on weekends. Many take bookings through travel apps, and some ask for a small deposit (often a few thousand won) to hold the slot.</li>
+<li><b>Ask about English.</b> Salons and clinics used to foreign guests list the languages they speak. If yours doesn't, bring reference photos. They work better than words.</li>
+<li><b>Check the final price first.</b> Long hair, extra product and bleach often cost more than the listed "from" price. Ask for the total before they start.</li>
+<li><b>Skin clinics are medical clinics.</b> Choose one registered to treat international patients, have a consultation first, and don't book strong treatments right before a flight or a beach day.</li>
+<li><b>No more VAT refund on cosmetic treatments.</b> The tourist VAT refund on cosmetic and skin procedures ended on December 31, 2025. Bills to bring it back have been proposed but not passed, so don't count on it.</li>
+</ul>
+<p>Looking for a discount? Check today's <a href="last-minute-deals.html">last-minute deals</a>.</p>
 </section>
 """
 SHOP_FAQ = [
+  ("Can shopping be delivered to my hotel in Seoul the same day?", "Yes. The Hyundai Seoul's tourist desk sends shopping bags to hotels in Seoul the same evening (drop off before 3 pm for delivery by 7 pm). Olive Young's app also offers same-day delivery to a hotel address."),
+  ("Do I get a tax refund on skin treatments in Korea?", "Not anymore. The VAT refund for foreign visitors on cosmetic and skin procedures ended on December 31, 2025."),
   ("Is shopping in Seoul cheaper than at home?", "K-beauty usually is, especially with 1+1 deals and the tax refund. International luxury brands are often similar or more expensive, though duty-free and Grand Sale coupons can help."),
   ("Do I need my passport to shop tax-free?", "Yes, the physical passport for on-the-spot refunds. A photo on your phone is not accepted."),
 ]
-SHOP_SRC = [("Visit Korea — shopping and tax refunds", "https://english.visitkorea.or.kr/")]
+SHOP_SRC = [("Visit Korea — shopping and tax refunds", "https://english.visitkorea.or.kr/"), ("Olive Young — same-day delivery", "https://corp.oliveyoung.com/en/business/global"), ("The Korea Herald — The Hyundai Seoul delivery service", "https://mbiz.heraldcorp.com/article/10903609")]
 
 HELP = head("Emergency help in Korea", "Save these numbers before you need them. Korea is very safe, but if something goes wrong, help is available in English and other languages.") + """
 <div class="facts">
