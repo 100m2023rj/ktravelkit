@@ -54,11 +54,11 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 # Main categories: Eat / Do / Glow  (slug, icon, name, sub, tint, [(slug, chip)])
 MAIN3 = [
   ("kfood", "🍜", "Eat", "Local favorites · price per person", "#fff1e6",
-     [("kfood", "Dishes to try"), ("kfood", "Book busy places"), ("last-minute-deals", "Deals")]),
+     [("kfood", "Dishes to try"), ("kfood", "Booking tips"), ("last-minute-deals", "Deals")]),
   ("do", "🎟️", "Do", "Day tours · activities · tickets & passes", "#e8f6f1",
      [("tours", "Day tours"), ("activities", "Activities"), ("attraction-tickets", "Tickets"), ("save-money", "Passes")]),
   ("glow", "✨", "Glow", "Hair · head spa · nails · skin clinics", "#fdeef4",
-     [("beauty-salons", "Hair & nails"), ("massage-spa", "Massage & spa"), ("skin-clinics", "Skin clinics"), ("kbeauty", "K-beauty shopping")]),
+     [("beauty-salons", "Hair & nails"), ("massage-spa", "Massage & spa"), ("skin-clinics", "Skin clinics"), ("kbeauty", "K-beauty")]),
 ]
 # Before you fly: shown prominently
 CATS_FLY = [
@@ -122,8 +122,8 @@ HOME = """<section class="tagline"><h1>Best-value Korea, <span>picked by locals.
 </section>
 <a class="lm-hero" href="last-minute-deals.html">
 <span class="lm-ic">⏰</span>
-<span class="lm-txt"><em>Starting soon · big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
-<span class="lm-go">See today's deals →</span>
+<span class="lm-txt"><em>Big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
+<span class="lm-go">See deals →</span>
 </a>
 <section class="fly">
 <h2 class="section-title">✈️ Before you fly</h2>
