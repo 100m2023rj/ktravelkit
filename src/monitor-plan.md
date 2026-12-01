@@ -65,3 +65,5 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 인스타(12/1): 새 게시물 5건. 미반영: 별마당 서울시향×10CM 무료공연(12.12, 공식 2026 공지 확인 안 됨 → 내일 재확인), 겨울잠자기대회(12.20 DDP, 한국어 신청·외국인 관련도 낮음), 호텔 라운지 5곳·연희동 문구샵 8곳(개별 업장, 추후 Eat/쇼핑 리스트 후보). 마지막 게시물: seoultravel 2026-11-30T12:30Z / samdori_archive 2026-11-30T03:01Z.
 - 방문자(Cloudflare, 봇 제외): 11/29 페이지뷰 36·방문 21, 11/30 페이지뷰 67·방문 44. 첫 구글 유입 3건, 해외 접속 PL·CA·LU·GB·DE·SG·CN.
 - 다음 점검: #3 Klook blog Korea. 보강 후보: 환전 가이드, 공항버스, 스키장 가이드(Trazy 대비 약점).
+- 2026-12-01: 예약 요청 기능 오픈. /book(일반 요청 폼, mailto → info@ktravelkit.com, 요청번호 KTK-YYMMDD-XXXX), 업체 상품 페이지 템플릿(src/pages/booking.py의 PRODUCTS에 dict 하나 추가 → /p-<slug>.html + 카테고리 카드 자동 생성), 데모 /p-demo-head-spa(noindex). Glow/Do/Eat 하단에 "Send a booking request" 박스. 큐패스·한복 문의 버튼도 /book으로 연결. 입점 제안서·영업 메일 문서: https://claude.ai/artifact/Jy6zGzpEZPjTDMaS1JRd6t , 업체용 화면 시안: https://claude.ai/artifact/5EBhwgqRb1geGsbJLEaqaR
+- 다음 단계 후보: 요청이 월 30건 넘으면 이메일 대신 Cloudflare Worker+KV로 요청 저장·알림, 업체용 관리 화면 실제 구현, 해외카드 결제.
