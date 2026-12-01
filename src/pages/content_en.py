@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: November 30, 2026"
+CHECKED = "Last checked: December 1, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -138,6 +138,7 @@ SEASON_LABEL = "December 2026 – February 2027"
 EVENTS = [
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates.", "link": "winter.html"},
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "About ₩1,000 / hour", "note": "Skates and helmet included. Half the tickets are sold online, half on site.", "link": "activities.html"},
+  {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
@@ -565,7 +566,7 @@ SAVE = head("How to save money in Korea", "Small savings add up: unlimited trans
 
 <h2>Palaces: free entry in hanbok</h2>
 <ul>
-<li><b>Gyeongbokgung</b> costs ₩3,000 for adults (foreign visitors 19–64). Visitors wearing hanbok, seniors 65+ and young children get in free.</li>
+<li><b>Gyeongbokgung</b> costs ₩3,000 for adults (foreign visitors 19–64). Visitors wearing hanbok, seniors 65+ and young children get in free. <a href="hanbok-rental.html">Hanbok rental guide →</a></li>
 <li>An <b>integrated palace ticket</b> (₩6,000) covers Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo.</li>
 <li>Gyeongbokgung is <b>closed on Tuesdays</b>. In winter (Nov–Feb) it's open 9:00–17:00, last entry an hour before closing.</li>
 </ul>
@@ -593,7 +594,7 @@ SAVE = head("How to save money in Korea", "Small savings add up: unlimited trans
 """
 SAVE_FAQ = [
   ("Is the Climate Card worth it for tourists?", "If you'll ride the Seoul subway or buses three or more times a day, usually yes. For airport trains or trips outside Seoul, use T-money."),
-  ("How do I get free palace entry?", "Wear a hanbok that meets the palace's guidelines. Rental shops near Gyeongbokgung offer qualifying outfits. Check the official site, because the rule is under review."),
+  ("How do I get free palace entry?", "Wear a hanbok that meets the palace's guidelines. Rental shops near Gyeongbokgung offer qualifying outfits. Both traditional and modern hanbok count, but half an outfit (a hanbok top with jeans, say) does not. <a href='hanbok-rental.html'>Hanbok rental guide →</a>"),
 ]
 SAVE_SRC = [("Royal Palaces and Tombs Center", "https://royal.khs.go.kr/"), ("Visit Korea — Korea Grand Sale and tax refunds", "https://english.visitkorea.or.kr/")]
 
@@ -1027,6 +1028,56 @@ QPASS_FAQ = [
   ("Is the Everland Q-Pass worth it?", "On weekends, holidays and school breaks, usually yes for your top rides. On winter weekdays, the free Smart Queue is often enough."),
 ]
 
+# ---------- Hanbok rental guide (checked 2026-12-01; royal.khs.go.kr free-admission guidelines) ----------
+HANBOK = head("Hanbok rental near Gyeongbokgung: how it works, what it costs, free palace entry", "Renting a hanbok is the easiest way to get great palace photos, and it gets you into Seoul's royal palaces for free. Here's how rental works, what to pay, and the rules that catch people out.") + facts(
+    ("Palace entry", "Free", "in a full hanbok"),
+    ("Typical rental", "2–4 hours", "longer options exist"),
+    ("Watch out", "Tuesdays", "Gyeongbokgung is closed")) + """
+<section class="body">
+<h2>How hanbok rental works</h2>
+<ol>
+<li><b>Book a time slot</b> online or walk in. Weekends and cherry-blossom or autumn-leaf season fill up, so book ahead then.</li>
+<li><b>Pick your outfit</b> at the shop. Most shops sort them into basic, themed or "modern," and premium tiers. Sizes run from kids to 3XL at many shops.</li>
+<li><b>Hair styling</b> (braids, pins, a ribbon) is often included or costs a few thousand won extra.</li>
+<li><b>Leave your things</b> in a locker at the shop and walk to the palace.</li>
+<li><b>Return on time.</b> Late returns usually cost extra, and many shops stop accepting returns around 6–7pm.</li>
+</ol>
+<h2>What it costs</h2>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Typical price</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Modern / simple hanbok, 1–2 hours</td><td>about ₩15,000–₩30,000</td><td>Quick palace photos on a budget</td></tr>
+<tr><td>Traditional or themed, 2–4 hours</td><td>about ₩30,000–₩50,000</td><td>A relaxed palace visit plus Bukchon</td></tr>
+<tr><td>Premium or royal-style outfits</td><td>₩50,000 and up</td><td>Statement photos</td></tr>
+<tr><td>Add a photographer at the palace</td><td>from about ₩60,000</td><td>Couples and friend groups</td></tr>
+</tbody></table></div>
+<p>Prices vary by shop and season. Booking platforms often list the same shops cheaper than the walk-in price, so compare before you go.</p>
+<h2>Free palace entry: the rules</h2>
+<ul>
+<li>Visitors wearing hanbok get in free at Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo Shrine. This applies to foreign visitors too.</li>
+<li><b>Both traditional and modern hanbok count.</b></li>
+<li><b>Half an outfit doesn't.</b> A hanbok top with jeans, or a hanbok skirt with a T-shirt, won't get you free entry.</li>
+<li>Staff check the clothes at the gate, not a document.</li>
+</ul>
+<h2>Timing tips</h2>
+<ul>
+<li><b>Gyeongbokgung is closed on Tuesdays,</b> and many nearby rental shops close then too. Go to Changdeokgung or Deoksugung instead, or pick another day.</li>
+<li>In winter the palace closes at 5pm (last entry 4pm). Start by 1pm so you're not rushed.</li>
+<li>Winter rentals usually come with a shawl or fur vest, but wear thermals underneath. It's cold in the courtyards.</li>
+<li>The royal guard-changing ceremony at Gwanghwamun Gate is a great photo backdrop. It doesn't run on Tuesdays.</li>
+</ul>
+</section>
+<div class="qp-box"><h2>👘 Want help choosing a shop?</h2>
+<p>Tell us your date, group size and the look you want (classic, modern, royal). A local on our team will suggest shops near the palace that fit your budget.</p>
+<a class="qp-btn" href="mailto:info@ktravelkit.com?subject=Hanbok%20rental%20question&amp;body=Date%3A%20%0AGroup%20size%3A%20%0AStyle%20you%20like%3A%20%0ABudget%3A%20%0A">✉️ Ask about hanbok rental</a>
+<p class="qp-small">Free to ask, no obligation.</p></div>
+<section class="body"><div class="note">Palace entry rules come from the Royal Palaces and Tombs Center. Rental prices are typical ranges, not quotes. Check the shop before you book.</div></section>
+"""
+HANBOK_FAQ = [
+  ("Do you get free entry to Gyeongbokgung in hanbok?", "Yes. Visitors wearing hanbok, including foreign visitors, get in free at Seoul's royal palaces and Jongmyo Shrine. Both traditional and modern hanbok count, but half an outfit does not."),
+  ("How much does hanbok rental cost in Seoul?", "Roughly ₩15,000–₩30,000 for a simple 1–2 hour rental, ₩30,000–₩50,000 for 2–4 hours, and more for premium outfits or a photographer."),
+  ("Is Gyeongbokgung open on Tuesday?", "No. Gyeongbokgung is closed on Tuesdays, and many nearby rental shops close too. Changdeokgung and Deoksugung are good alternatives."),
+  ("Can I wear hanbok in winter?", "Yes. Most shops add a shawl or fur vest in winter, but wear warm layers underneath."),
+]
+
 PAGES = [
   {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
    "desc": "A practical Korea travel kit: K-ETA and e-Arrival Card rules, what to wear each month, ways to save money, the best day tours from Seoul, and local tips.", "body": HOME},
@@ -1057,6 +1108,9 @@ PAGES = [
   {"slug": "glow", "title": "Korean Beauty for Visitors: Hair Salons, Spas, Nails & Skin Clinics | K-Travel Kit",
    "desc": "Hair salons, head spas, nail art, jjimjilbang and skin clinics in Seoul: how to book as a visitor and avoid surprise charges.",
    "body": GLOW_HUB},
+  {"slug": "hanbok-rental", "title": "Hanbok Rental near Gyeongbokgung 2026: Prices, Free Palace Entry Rules & Tips | K-Travel Kit",
+   "desc": "How hanbok rental near Gyeongbokgung works: typical prices, the free palace entry rules for foreigners, Tuesday closures and winter tips.",
+   "body": HANBOK, "faq": HANBOK_FAQ},
   {"slug": "everland-q-pass", "title": "Everland Q-Pass 2026–27: How to Get One as a Foreigner (Smart Queue vs Q-Pass) | K-Travel Kit",
    "desc": "Everland Q-Pass explained for foreign visitors: how it works, why it's hard to buy without a Korean phone number, the free Smart Queue, and where to ask for help.",
    "body": QPASS, "faq": QPASS_FAQ},
