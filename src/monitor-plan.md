@@ -67,3 +67,5 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 다음 점검: #3 Klook blog Korea. 보강 후보: 환전 가이드, 공항버스, 스키장 가이드(Trazy 대비 약점).
 - 2026-12-01: 예약 요청 기능 오픈. /book(일반 요청 폼, mailto → info@ktravelkit.com, 요청번호 KTK-YYMMDD-XXXX), 업체 상품 페이지 템플릿(src/pages/booking.py의 PRODUCTS에 dict 하나 추가 → /p-<slug>.html + 카테고리 카드 자동 생성), 데모 /p-demo-head-spa(noindex). Glow/Do/Eat 하단에 "Send a booking request" 박스. 큐패스·한복 문의 버튼도 /book으로 연결. 입점 제안서·영업 메일 문서: https://claude.ai/artifact/Jy6zGzpEZPjTDMaS1JRd6t , 업체용 화면 시안: https://claude.ai/artifact/5EBhwgqRb1geGsbJLEaqaR
 - 다음 단계 후보: 요청이 월 30건 넘으면 이메일 대신 Cloudflare Worker+KV로 요청 저장·알림, 업체용 관리 화면 실제 구현, 해외카드 결제.
+- 2026-12-01 19:30 KST 색인 요청 10건 완료: everland-q-pass, hanbok-rental, winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics. 이미 색인됨 확인: winter, what-to-wear, save-money, attraction-tickets, activities, skin-clinics (사이트맵으로 자동 수집). 아직 미색인: everland-q-pass, hanbok-rental, beauty-salons, massage-spa. Search Console 개요: 구글 검색 클릭 2회(11/30).
+- 12/2 19:30 KST 다음 10건: book, last-minute-deals, kbeauty, tips, emergency, faq(재요청), do, glow, kfood, contact
