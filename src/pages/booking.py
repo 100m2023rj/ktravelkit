@@ -1,0 +1,181 @@
+"""Partner listings + booking requests.
+
+HOW TO ADD A PARTNER (no code needed beyond one dict):
+  1. Copy the DEMO dict below into PRODUCTS, give it a new "slug" and fill in the partner's real details.
+  2. python3 src/build.py  -> creates /p-<slug>.html, lists it on its category page, adds it to the sitemap.
+  3. Push. Requests arrive by email at info@ktravelkit.com with a request number (KTK-...).
+
+Fields:
+  slug         url part, lowercase-with-dashes (page = /p-<slug>.html)
+  cat          "glow" | "do" | "eat"      sub: short label shown on the card ("Head spa", "Hanbok")
+  name         what the guest books            partner / area / station: where
+  badge        optional ("Weekday deal", "New partner", "Last-minute")
+  tint         card colour until real photos arrive    photo: optional image URL (partner-supplied, with permission)
+  options      [{"name", "dur", "price", "was"}]  price in won; "was" = usual walk-in price (optional)
+  mode         "slots" (date + time) | "date" (date only, e.g. hanbok rental for the day)
+  open/close   "10:00"/"19:00", slotMin = minutes between start times, lastStartBeforeClose = minutes
+  slots        optional fixed list like ["11:00", "15:00"] (classes with set start times) instead of open/close
+  closedDays   weekdays closed, 0=Sun ... 6=Sat      blackout: ["2026-12-25", ...]
+  leadDays     0 = same-day requests allowed, 1 = from tomorrow    horizonDays: how far ahead (default 60)
+  maxPeople    per request                      english: "Basic English", "English OK" ...
+  about        2-3 sentences in our own words   good: list of short "good to know" lines
+"""
+import json, html
+
+PRODUCTS = [
+    # Real partners go here. See DEMO for the shape.
+]
+
+DEMO = {
+    "slug": "demo-head-spa", "cat": "glow", "sub": "Head spa",
+    "name": "Haircut + Korean head spa", "partner": "Sample Salon (demo)", "area": "Hongdae", "station": "Hongik Univ. Exit 9, 3 min",
+    "badge": "Demo", "tint": "#f6e3e6",
+    "options": [
+        {"name": "Haircut only", "dur": "45 min", "price": 30000, "was": 40000},
+        {"name": "Haircut + head spa", "dur": "90 min · most popular", "price": 65000, "was": 85000},
+        {"name": "Head spa only", "dur": "60 min", "price": 45000, "was": 55000},
+    ],
+    "mode": "slots", "open": "10:00", "close": "19:00", "slotMin": 60, "lastStartBeforeClose": 90,
+    "closedDays": [1], "blackout": ["2026-12-25", "2027-01-01"], "leadDays": 0, "horizonDays": 60, "maxPeople": 3,
+    "english": "Basic English",
+    "about": "This is a demo listing to show how booking requests work. Prices and the shop are not real.",
+    "good": ["Free cancellation up to 24 hours before", "Pay at the shop (card or cash)", "We confirm your spot by email or messenger", "We send your request to the shop in Korean"],
+}
+
+CAT_NAME = {"glow": "Glow", "do": "Do", "eat": "Eat"}
+CAT_PAGE = {"glow": "glow.html", "do": "do.html", "eat": "kfood.html"}
+
+def _e(s): return html.escape(str(s), quote=True)
+def _won(n): return "₩{:,}".format(int(n))
+
+def _public(p):
+    keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
+            "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople"]
+    return {k: p[k] for k in keys if k in p}
+
+def products_json():
+    return '<script type="application/json" id="ktk-products">' + json.dumps([_public(p) for p in PRODUCTS + [DEMO]], ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+def cards(cat):
+    """Partner cards for a category page. Empty string when there are no partners yet."""
+    items = [p for p in PRODUCTS if p["cat"] == cat]
+    if not items: return ""
+    out = []
+    for p in items:
+        o = min(p["options"], key=lambda x: x["price"])
+        img = f'<img src="{_e(p["photo"])}" alt="" loading="lazy">' if p.get("photo") else ""
+        was = f'<s>{_won(o["was"])}</s>' if o.get("was") else ""
+        badge = f'<span class="pc-badge">{_e(p["badge"])}</span>' if p.get("badge") else ""
+        out.append(f'<a class="pc" href="p-{_e(p["slug"])}.html"><div class="pc-img" style="background:{_e(p.get("tint","#eef2f5"))}">{img}{badge}</div>'
+                   f'<div class="pc-b"><small>{_e(p.get("sub",""))} · {_e(p["area"])}</small><b>{_e(p["name"])}</b>'
+                   f'<span class="pc-price">from {_won(o["price"])} {was}</span><span class="pc-tags"><i>Local price</i><i>{_e(p.get("english","English OK"))}</i></span></div></a>')
+    return '<section class="body"><h2>Book with our partners</h2><div class="pc-grid">' + "".join(out) + "</div></section>"
+
+def ask_box(what, label):
+    q = "book.html?what=" + html.escape(what.replace(" ", "+"), quote=True)
+    return (f'<div class="qp-box"><h2>🙋 {label}</h2><p>Tell us what you want and when. A local on our team checks availability with the shop '
+            f'in Korean and replies, usually within a day. Nothing is charged; you pay at the shop.</p>'
+            f'<a class="qp-btn" href="{q}">Send a booking request</a><p class="qp-small">Free to ask, no obligation.</p></div>')
+
+def product_body(p, demo=False):
+    opts = p["options"]
+    lo = min(opts, key=lambda x: x["price"])
+    was = f'<div class="bk-was"><small>Usual walk-in</small><s>{_won(lo["was"])}</s></div>' if lo.get("was") else ""
+    img = f'<img src="{_e(p["photo"])}" alt="{_e(p["name"])}">' if p.get("photo") else '<span class="bk-ph-note">Partner photos coming soon</span>'
+    good = "".join(f"<li>{_e(g)}</li>" for g in p.get("good", []))
+    demo_note = '<div class="note bk-demo"><b>Demo page.</b> This shows how booking requests work. The shop and prices are not real; real partner listings appear on the Glow, Do and Eat pages.</div>' if demo else ""
+    times = "" if p.get("mode") == "date" else ""
+    return f"""{demo_note}
+<section id="bk" class="bk">
+<div class="bk-hero" style="background:{_e(p.get('tint','#eef2f5'))}">{img}</div>
+<div class="bk-head">
+<p class="crumb"><a href="{CAT_PAGE[p['cat']]}">{CAT_NAME[p['cat']]}</a> › {_e(p.get('sub',''))}</p>
+<div class="bk-tags">{'<span class="pc-badge">'+_e(p['badge'])+'</span>' if p.get('badge') else ''}<i>Local price</i><i>{_e(p.get('english','English OK'))}</i></div>
+<h1>{_e(p['name'])}</h1>
+<p class="bk-where">{_e(p['partner'])} · {_e(p['area'])}{' · '+_e(p['station']) if p.get('station') else ''}</p>
+<div class="bk-price"><div><small>K-Travel Kit price</small><b>from {_won(lo['price'])}</b></div>{was}</div>
+<p>{_e(p.get('about',''))}</p>
+</div>
+<h2>1. Choose a service</h2>
+<div id="bk-opts" class="bk-opts"></div>
+<h2>2. Pick a date</h2>
+<div class="bk-cal">
+<div class="bk-cal-top"><button type="button" id="bk-prev" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" id="bk-next" aria-label="Next month">›</button></div>
+<div class="bk-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<div id="bk-days" class="bk-days"></div>
+<p class="bk-legend">Grey days are closed or fully booked.</p>
+</div>
+<div id="bk-times-wrap">
+<h2>3. Pick a preferred time</h2>
+<p class="bk-sub" id="bk-date-label"></p>
+<div id="bk-times" class="bk-times"></div>
+<p class="bk-sub">This is a request: the shop confirms the exact time before your visit.</p>
+</div>
+<div class="bk-people"><div><h2>People</h2><p class="bk-sub">Up to {int(p.get('maxPeople',6))} per request</p></div>
+<div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
+<h2>Good to know</h2><ul>{good}</ul>
+<div class="bk-bar"><div><small id="bk-sum"></small><b id="bk-total"></b><small id="bk-hint" class="bk-hint"></small></div><a id="bk-go" class="qp-btn off" href="book.html" aria-disabled="true">Request booking</a></div>
+</section>
+<script type="application/json" id="ktk-product">{json.dumps(_public(p), ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="booking.js" defer></script>
+"""
+
+BOOK_BODY = """
+<section id="rq" class="rq">
+<h1>Send a booking request</h1>
+<p class="lead">Tell us what you'd like to book. A local on our team checks with the shop in Korean and confirms by email or messenger. Nothing is charged now; you pay at the shop.</p>
+<div id="rq-item" class="rq-item" hidden><div class="rq-item-ph"></div><div><b id="rq-item-name"></b><small id="rq-item-where"></small><small id="rq-item-when"></small><span id="rq-item-price"></span></div></div>
+<form id="rq-form" class="rq-form">
+<div id="rq-what-wrap">
+<label>What would you like to book?
+<select name="what" required>
+<option value="">Choose one</option>
+<option>Hair salon / haircut</option><option>Head spa / scalp care</option><option>Nails / lashes</option><option>Massage / spa</option>
+<option>Skin clinic / dermatology</option><option>Hanbok rental</option><option>Everland Q-Pass / theme park</option>
+<option>Cooking class / activity</option><option>Restaurant reservation</option><option>Something else</option>
+</select></label>
+</div>
+<div class="rq-row"><label>Date<input type="date" name="date"></label><label>Preferred time (KST)<input type="time" name="time" step="900"></label></div>
+<label>People<input type="number" name="people" min="1" max="20" value="1" required></label>
+<label>Full name<input type="text" name="name" autocomplete="name" required placeholder="As on your passport"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+<fieldset><legend>Where should we confirm?</legend>
+<div class="rq-chs"><button type="button" class="rq-ch on" data-ch="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" class="rq-ch" data-ch="KakaoTalk" aria-pressed="false">KakaoTalk</button><button type="button" class="rq-ch" data-ch="Email" aria-pressed="false">Email</button></div></fieldset>
+<label><span id="rq-contact-label">WhatsApp number or ID</span><input type="text" name="contact" required placeholder="+1 555 000 0000"></label>
+<label>Anything we should know?<textarea name="notes" rows="3" placeholder="e.g. the style you want, hair length, allergies, budget"></textarea></label>
+<p class="bk-sub">Nothing is charged now. Free cancellation up to 24 hours before, unless the shop says otherwise.</p>
+<button type="submit" class="qp-btn rq-submit">Send booking request</button>
+<p class="bk-sub">Your email app opens with the request filled in; just press send.</p>
+</form>
+<div id="rq-done" class="rq-done" hidden>
+<div class="rq-check">✓</div>
+<h2>Almost done: press send in your email app</h2>
+<p>Request no. <b id="rq-id"></b>. We'll reply on <b id="rq-ch"></b>.</p>
+<ol class="rq-steps">
+<li><b>Request received</b><small>As soon as your email arrives</small></li>
+<li><b>We check with the shop</b><small>Usually within a few hours (10:00–20:00 KST)</small></li>
+<li><b>You get a confirmation</b><small>With the address in Korean for your taxi</small></li>
+<li><b>Visit and pay at the shop</b><small>Show your request number at the counter</small></li>
+</ol>
+<p class="bk-sub">Email app didn't open? <button type="button" id="rq-copy" class="linkbtn">Copy the request</button> and send it to <a href="mailto:info@ktravelkit.com">info@ktravelkit.com</a>.</p>
+<textarea id="rq-copy-text" rows="8" hidden readonly></textarea>
+</div>
+</section>
+<script src="booking.js" defer></script>
+"""
+
+def book_body():
+    return BOOK_BODY + products_json()
+
+def pages():
+    out = []
+    for p in PRODUCTS:
+        o = min(p["options"], key=lambda x: x["price"])
+        out.append({"slug": "p-" + p["slug"], "title": f'{p["name"]} in {p["area"]} — book in English from {_won(o["price"])} | K-Travel Kit',
+                    "desc": f'{p["name"]} at {p["partner"]}, {p["area"]}. Local price, book in English, pay at the shop.', "body": product_body(p)})
+    out.append({"slug": "p-" + DEMO["slug"], "title": "Booking demo | K-Travel Kit", "desc": "Demo of a K-Travel Kit booking request.",
+                "body": product_body(DEMO, demo=True), "noindex": True})
+    out.append({"slug": "book", "title": "Send a booking request — salons, spas, hanbok, Q-Pass & more | K-Travel Kit",
+                "desc": "Ask a local to book Korean salons, head spas, hanbok rental, Everland Q-Pass and more. Nothing charged; pay at the shop.",
+                "body": book_body()})
+    return out

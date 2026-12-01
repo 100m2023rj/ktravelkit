@@ -53,6 +53,7 @@ SCENE = r"""<div class="scene" aria-hidden="true"><svg viewBox="0 0 500 400" pre
 # ── Home: category grid + trending reels ──────────────────────────
 # ── FAQ: 50 questions visitors ask most ───────────────────────────
 from faq_data import FAQ50
+import booking
 import json as _json, re as _re
 def _faq_page():
     jump = "".join(f'<a class="chip" href="#faq-{i}">{ic} {cat}</a>' for i, (cat, ic, _) in enumerate(FAQ50))
@@ -348,7 +349,7 @@ var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('
 inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
 """
 
-DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + facts(
+DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + booking.cards("do") + booking.ask_box("Hanbok rental", "Want us to book a class, hanbok or ticket?") + facts(
     ("Unlimited Seoul transit", "₩5,000", "per day (Climate Card)"),
     ("Palaces", "Free", "if you wear hanbok"),
     ("Booking online", "Often cheaper", "than the ticket window")) + DISCLOSE + """
@@ -370,7 +371,7 @@ DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to
 """ + partner("Klook", "KKday") + """
 </section>
 """
-GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + places("glow", "Best-value beauty & spa") + facts(
+GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + places("glow", "Best-value beauty & spa") + booking.cards("glow") + booking.ask_box("Hair salon / haircut", "Want us to book a salon, spa or clinic for you?") + facts(
     ("Deposits", "A few thousand won", "to hold a salon slot"),
     ("Tourist VAT refund on treatments", "Ended", "Dec 31, 2025"),
     ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
@@ -988,7 +989,7 @@ QPASS_MAIL = ("mailto:info@ktravelkit.com?subject=Everland%20Q-Pass%20question"
 def _qpass_cta():
     return f"""<div class="qp-box"><h2>🎟️ Questions about the Q-Pass? Ask us.</h2>
 <p>Not sure which pass fits your date, or stuck at checkout without a Korean phone number? Send us your visit date, party size and the rides you care about. A local on our team will reply with what's available and how to get it, usually within a day.</p>
-<a class="qp-btn" href="{QPASS_MAIL}">✉️ Send a Q-Pass inquiry</a>
+<a class="qp-btn" href="book.html?what=Everland+Q-Pass+%2F+theme+park">✉️ Send a Q-Pass inquiry</a>
 <p class="qp-small">Free to ask, no obligation. Or email <a href="mailto:info@ktravelkit.com">info@ktravelkit.com</a>.</p></div>"""
 
 QPASS = head("Everland Q-Pass: how to get one as a foreign visitor (2026–27)", "Everland's Q-Pass lets you skip the line on its biggest rides. Here's how it works, why it's tricky to buy from abroad, the free alternative, and where to ask if you get stuck.") + facts(
@@ -1067,7 +1068,7 @@ HANBOK = head("Hanbok rental near Gyeongbokgung: how it works, what it costs, fr
 </section>
 <div class="qp-box"><h2>👘 Want help choosing a shop?</h2>
 <p>Tell us your date, group size and the look you want (classic, modern, royal). A local on our team will suggest shops near the palace that fit your budget.</p>
-<a class="qp-btn" href="mailto:info@ktravelkit.com?subject=Hanbok%20rental%20question&amp;body=Date%3A%20%0AGroup%20size%3A%20%0AStyle%20you%20like%3A%20%0ABudget%3A%20%0A">✉️ Ask about hanbok rental</a>
+<a class="qp-btn" href="book.html?what=Hanbok+rental">✉️ Ask about hanbok rental</a>
 <p class="qp-small">Free to ask, no obligation.</p></div>
 <section class="body"><div class="note">Palace entry rules come from the Royal Palaces and Tombs Center. Rental prices are typical ranges, not quotes. Check the shop before you book.</div></section>
 """
@@ -1141,9 +1142,10 @@ PAGES = [
   {"slug": "disclaimer", "title": "Disclaimer & Affiliate Disclosure | K-Travel Kit", "desc": "How K-Travel Kit makes money and the limits of the information on this site.", "body": DISCLAIMER},
   {"slug": "404", "title": "Page not found | K-Travel Kit", "desc": "Page not found.", "body": NOTFOUND},
 ]
+PAGES += booking.pages()
 
 # ---------- New pages: food, shopping, emergency (checked 2026-11-29) ----------
-FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + places("eat", "Best-value places to eat") + facts(
+FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + places("eat", "Best-value places to eat") + booking.cards("eat") + booking.ask_box("Restaurant reservation", "Can't get a table? We can try for you.") + facts(
     ("Book popular restaurants", "CatchTable Global", "no Korean phone number needed"),
     ("Tipping", "Not expected", "the price on the menu is what you pay"),
     ("Water & side dishes", "Free", "refills usually included")) + """

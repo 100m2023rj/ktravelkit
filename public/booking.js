@@ -1,0 +1,171 @@
+/* K-Travel Kit booking requests: product calendar + request form.
+   No payment, no backend: the request is sent as an email to info@ktravelkit.com,
+   and the partner confirms the slot before the visit. */
+(function () {
+  "use strict";
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fromIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function nice(s) { var d = fromIso(s); return DOW[d.getDay()] + ", " + MON[d.getMonth()].slice(0, 3) + " " + d.getDate(); }
+  function won(n) { return "₩" + Number(n).toLocaleString("en-US"); }
+  // "Now" in Korea, whatever the visitor's own time zone is.
+  function nowKST() { var n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000); }
+  function products() { try { return JSON.parse($("#ktk-products").textContent); } catch (e) { return []; } }
+
+  /* ---------- Product page ---------- */
+  function productPage(root) {
+    var P = JSON.parse($("#ktk-product").textContent);
+    var st = { opt: 0, date: null, time: null, n: 1 };
+    var today = nowKST(); today.setHours(0, 0, 0, 0);
+    var first = new Date(today.getTime()); first.setDate(first.getDate() + (P.leadDays || 0));
+    var last = new Date(today.getTime()); last.setDate(last.getDate() + (P.horizonDays || 60));
+    var view = new Date(first.getFullYear(), first.getMonth(), 1);
+
+    function openDay(d) {
+      if (d < first || d > last) return false;
+      if ((P.closedDays || []).indexOf(d.getDay()) >= 0) return false;
+      if ((P.blackout || []).indexOf(iso(d)) >= 0) return false;
+      return true;
+    }
+    function slots(dateStr) {
+      if (P.slots) return P.slots.slice();
+      var out = [], o = P.open.split(":"), c = P.close.split(":");
+      var t = +o[0] * 60 + +o[1], end = +c[0] * 60 + +c[1] - (P.lastStartBeforeClose || 0);
+      for (; t <= end; t += (P.slotMin || 60)) out.push(pad(Math.floor(t / 60)) + ":" + pad(t % 60));
+      return out;
+    }
+    function drawOpts() {
+      var box = $("#bk-opts", root); box.innerHTML = "";
+      P.options.forEach(function (o, i) {
+        var b = el("button", { type: "button", class: "bk-opt" + (i === st.opt ? " on" : ""), "aria-pressed": i === st.opt ? "true" : "false" });
+        var l = el("span", { class: "bk-opt-l" });
+        l.appendChild(el("b", null, o.name)); if (o.dur) l.appendChild(el("small", null, o.dur));
+        b.appendChild(l); b.appendChild(el("span", { class: "bk-opt-p" }, won(o.price)));
+        b.onclick = function () { st.opt = i; drawOpts(); sum(); };
+        box.appendChild(b);
+      });
+    }
+    function drawCal() {
+      $("#bk-month", root).textContent = MON[view.getMonth()] + " " + view.getFullYear();
+      var g = $("#bk-days", root); g.innerHTML = "";
+      var pre = view.getDay(), dim = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (var i = 0; i < pre; i++) g.appendChild(el("span", { class: "bk-day blank", "aria-hidden": "true" }));
+      for (var d = 1; d <= dim; d++) {
+        var day = new Date(view.getFullYear(), view.getMonth(), d), s = iso(day), ok = openDay(day);
+        var b = el("button", { type: "button", class: "bk-day" + (ok ? "" : " off") + (s === st.date ? " on" : ""), "aria-label": nice(s) + (ok ? "" : " (not available)") }, String(d));
+        if (!ok) b.disabled = true;
+        (function (s) { b.onclick = function () { st.date = s; st.time = null; drawCal(); drawTimes(); sum(); }; })(s);
+        g.appendChild(b);
+      }
+      $("#bk-prev", root).disabled = view <= new Date(first.getFullYear(), first.getMonth(), 1);
+      $("#bk-next", root).disabled = view >= new Date(last.getFullYear(), last.getMonth(), 1);
+    }
+    function drawTimes() {
+      var wrap = $("#bk-times-wrap", root);
+      if (P.mode === "date") { wrap.hidden = true; return; }
+      var g = $("#bk-times", root); g.innerHTML = "";
+      $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" : "Pick a date first";
+      if (!st.date) return;
+      var now = nowKST(), isToday = st.date === iso(now);
+      slots(st.date).forEach(function (t) {
+        var hm = t.split(":"), past = isToday && (+hm[0] * 60 + +hm[1]) <= now.getHours() * 60 + now.getMinutes() + 60;
+        var b = el("button", { type: "button", class: "bk-time" + (t === st.time ? " on" : "") + (past ? " off" : "") }, t);
+        if (past) b.disabled = true;
+        b.onclick = function () { st.time = t; drawTimes(); sum(); };
+        g.appendChild(b);
+      });
+    }
+    function sum() {
+      var o = P.options[st.opt];
+      $("#bk-n", root).textContent = st.n;
+      $("#bk-total", root).textContent = won(o.price * st.n);
+      var bits = [o.name];
+      if (st.date) bits.push(nice(st.date)); if (st.time) bits.push(st.time);
+      $("#bk-sum", root).textContent = bits.join(" · ");
+      var ready = st.date && (P.mode === "date" || st.time);
+      var go = $("#bk-go", root);
+      go.setAttribute("aria-disabled", ready ? "false" : "true");
+      go.classList.toggle("off", !ready);
+      var q = "item=" + encodeURIComponent(P.slug) + "&opt=" + st.opt + "&n=" + st.n;
+      if (st.date) q += "&date=" + st.date; if (st.time) q += "&time=" + encodeURIComponent(st.time);
+      go.href = "book.html?" + q;
+      $("#bk-hint", root).textContent = ready ? "" : (P.mode === "date" ? "Pick a date to continue" : "Pick a date and a time to continue");
+    }
+    $("#bk-prev", root).onclick = function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); drawCal(); };
+    $("#bk-next", root).onclick = function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); drawCal(); };
+    $("#bk-minus", root).onclick = function () { st.n = Math.max(1, st.n - 1); sum(); };
+    $("#bk-plus", root).onclick = function () { st.n = Math.min(P.maxPeople || 6, st.n + 1); sum(); };
+    $("#bk-go", root).addEventListener("click", function (e) { if (this.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#bk-hint", root).classList.add("shake"); setTimeout(function () { $("#bk-hint", root).classList.remove("shake"); }, 400); } });
+    drawOpts(); drawCal(); drawTimes(); sum();
+  }
+
+  /* ---------- Request form ---------- */
+  function bookPage(root) {
+    var q = new URLSearchParams(location.search), list = products(), P = null;
+    for (var i = 0; i < list.length; i++) if (list[i].slug === q.get("item")) P = list[i];
+    var form = $("#rq-form", root), ch = "WhatsApp";
+    if (P) {
+      var o = P.options[+q.get("opt") || 0] || P.options[0], n = Math.max(1, +q.get("n") || 1);
+      $("#rq-item", root).hidden = false;
+      $("#rq-item-name", root).textContent = o.name;
+      $("#rq-item-where", root).textContent = P.partner + " · " + P.area;
+      $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" : "") + " · " + n + (n > 1 ? " people" : " person");
+      $("#rq-item-price", root).textContent = won(o.price * n) + " · pay at the shop";
+      $("#rq-what-wrap", root).hidden = true;
+      form.what.value = P.name + " — " + o.name; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
+    } else {
+      var pre = q.get("what"); if (pre) form.what.value = pre;
+    }
+    var min = nowKST(); form.date.min = iso(min);
+    root.querySelectorAll(".rq-ch").forEach(function (b) {
+      b.onclick = function () {
+        ch = b.getAttribute("data-ch");
+        root.querySelectorAll(".rq-ch").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        $("#rq-contact-label", root).textContent = ch === "Email" ? "Backup phone (optional)" : ch + " number or ID";
+        form.contact.required = ch !== "Email";
+      };
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var id = "KTK-" + iso(nowKST()).replace(/-/g, "").slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var lines = [
+        "Request no.: " + id,
+        "What: " + form.what.value,
+        "Date: " + (form.date.value || "flexible") + (form.time.value ? "  Time: " + form.time.value + " KST" : ""),
+        "People: " + form.people.value,
+        "Name: " + form.name.value,
+        "Email: " + form.email.value,
+        "Reply on: " + ch + (form.contact.value ? " (" + form.contact.value + ")" : ""),
+        "Notes: " + (form.notes.value || "-"),
+        "",
+        "Sent from " + location.href
+      ];
+      var body = lines.join("\n");
+      $("#rq-copy-text", root).value = body;
+      $("#rq-id", root).textContent = id;
+      $("#rq-ch", root).textContent = ch;
+      form.hidden = true; $("#rq-item", root).classList.add("sent"); $("#rq-done", root).hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      location.href = "mailto:info@ktravelkit.com?subject=" + encodeURIComponent("[Booking request " + id + "] " + form.what.value) + "&body=" + encodeURIComponent(body);
+    });
+    $("#rq-copy", root).onclick = function () {
+      var t = $("#rq-copy-text", root); t.hidden = false; t.select();
+      try { navigator.clipboard.writeText(t.value); this.textContent = "Copied — paste it into an email to info@ktravelkit.com"; } catch (err) { document.execCommand("copy"); }
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var p = $("#bk"); if (p) productPage(p);
+    var b = $("#rq"); if (b) bookPage(b);
+  });
+})();

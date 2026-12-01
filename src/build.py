@@ -46,7 +46,7 @@ def head(p, lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']}</title>
 <meta name="description" content="{p['desc']}">
-<link rel="canonical" href="{url(lang, p['slug'])}">
+<link rel="canonical" href="{url(lang, p['slug'])}">{'<meta name="robots" content="noindex">' if p.get("noindex") else ""}
 {alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="K-Travel Kit">
 <meta property="og:locale" content="{c['locale']}">
@@ -115,7 +115,7 @@ def build():
             html = head(p, lang) + body + foot(lang) + "</body>\n</html>\n"
             with open(os.path.join(outdir, p["slug"] + ".html"), "w", encoding="utf-8") as f:
                 f.write(html)
-            if p["slug"] != "404":
+            if p["slug"] != "404" and not p.get("noindex"):
                 sitemap.append(f"<url><loc>{url(lang, p['slug'])}</loc><lastmod>{today}</lastmod></url>")
         print(lang, len(mod.PAGES), "pages")
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
