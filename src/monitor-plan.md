@@ -55,6 +55,13 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 ## Search Console 색인 요청 (100m2026rj 전체 권한 받음, 2026-11-30)
 - 11/30 완료(10): /, /faq, /whats-on, /e-arrival-card, /k-eta-2027, /before-you-go, /tours, /kfood, /glow, /do. sitemap 재제출 → 26페이지 인식.
 - 11번째(/winter)에서 '할당량 초과' → 하루 10개 한도.
-- 12/1: everland-q-pass (최우선, 신규 문의 페이지), winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics, last-minute-deals, kbeauty
+- 12/1 오전 10시: '할당량 초과'(전날 18~19시 요청분의 24시간이 안 지남) → 12/1 19:30 KST에 재시도: everland-q-pass, hanbok-rental(신규), winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics
+- 다음: last-minute-deals, kbeauty, tips, emergency, about, contact, privacy, disclaimer
+- 팁: 할당량은 약 24시간 단위로 풀리는 것으로 보임 → 매일 같은 시간대(저녁)에 요청
 - 12/2: tips, emergency, about, contact, privacy, disclaimer
 - 방법: Search Console 상단 검색(ref '검색' 버튼) → URL 입력 → '색인 생성 요청'. 이후 매일 '실적' 노출수/클릭수 확인.
+
+- 2026-12-01: #2 Trazy 점검. Trazy 강점 = 한복대여 제휴(3355, 그날의한복, 아리한복, 한복남, 팰리스폭스, 한복남여), 스키장 가이드(2026-27), 계절 축제, KR Pass·T-money·SIM 가이드. 반영: 신규 /hanbok-rental 페이지(가격대, 궁궐 무료입장 규정 — 궁능유적본부 지침: 전통·생활한복 모두 인정, 상의만/하의만 착용은 불인정, 경복궁 화요일 휴궁, 겨울 운영시간, 문의 버튼) + 티켓 페이지·FAQ 링크, FAQ '규정 검토 중' 문구를 공식 지침 기준으로 수정. What's on에 서울시향 '환희의 송가'(12.17~18 예술의전당, ₩10,000~150,000, sac.or.kr 확인) 추가. partners.csv +6(Trazy 한복대여, 업체 연락처 미확인). 호텔배송(B): 더현대 서울 서비스 변동 없음(1월 글로벌 VIP 라운지 오픈 예정 보도).
+- 인스타(12/1): 새 게시물 5건. 미반영: 별마당 서울시향×10CM 무료공연(12.12, 공식 2026 공지 확인 안 됨 → 내일 재확인), 겨울잠자기대회(12.20 DDP, 한국어 신청·외국인 관련도 낮음), 호텔 라운지 5곳·연희동 문구샵 8곳(개별 업장, 추후 Eat/쇼핑 리스트 후보). 마지막 게시물: seoultravel 2026-11-30T12:30Z / samdori_archive 2026-11-30T03:01Z.
+- 방문자(Cloudflare, 봇 제외): 11/29 페이지뷰 36·방문 21, 11/30 페이지뷰 67·방문 44. 첫 구글 유입 3건, 해외 접속 PL·CA·LU·GB·DE·SG·CN.
+- 다음 점검: #3 Klook blog Korea. 보강 후보: 환전 가이드, 공항버스, 스키장 가이드(Trazy 대비 약점).
