@@ -69,3 +69,10 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 다음 단계 후보: 요청이 월 30건 넘으면 이메일 대신 Cloudflare Worker+KV로 요청 저장·알림, 업체용 관리 화면 실제 구현, 해외카드 결제.
 - 2026-12-01 19:30 KST 색인 요청 10건 완료: everland-q-pass, hanbok-rental, winter, what-to-wear, save-money, attraction-tickets, activities, beauty-salons, massage-spa, skin-clinics. 이미 색인됨 확인: winter, what-to-wear, save-money, attraction-tickets, activities, skin-clinics (사이트맵으로 자동 수집). 아직 미색인: everland-q-pass, hanbok-rental, beauty-salons, massage-spa. Search Console 개요: 구글 검색 클릭 2회(11/30).
 - 12/2 19:30 KST 다음 10건: book, last-minute-deals, kbeauty, tips, emergency, faq(재요청), do, glow, kfood, contact
+- 2026-12-02: ⚠️ 이전 작업 대화가 삭제되어 새 대화에서 복원. 저장소 src/monitor-plan.md로 plan.md 복구. partners.csv(31행: Creatrip 25 + Trazy 6)는 저장소에 없어 소실 → 헤더만 새로 만듦, 다음 회차부터 다시 수집(Creatrip·Trazy분 재수집 필요). 예약 작업도 새 대화로 다시 만듦.
+- 2026-12-02: #3 Klook blog Korea 점검. Klook 블로그 강점 = Korea Rail Pass·서울→부산 일정, 서울 숙소 지역 가이드, 제주 렌터카, 입국 빠른 통과(SES), 스키 호텔. 반영: /before-you-go에 AREX 직통 ₩13,000(어린이 ₩9,500, T1 43분/T2 51분)·일반 ₩4,750/₩5,350 표 + "Between cities: KTX" 섹션(2026.9.1 KTX·SRT 통합·운임 평균 10% 인하·수서역, 코레일+ 앱, 10.1부터 2개월 전 예매, 동일구간 ±7일 무료 변경, KR Pass 2일 ₩131,000/3일 ₩186,000 손익). FAQ 3개 수정 + 2개 추가. 출처: 국토부·코레일 발표 보도(뉴시스·SBS Biz·매일신문·korea.kr). 미반영(다음 후보): 제주 렌터카·국제운전면허, SES 자동출입국, 서울 숙소 지역 가이드, 부산 가이드.
+- 제휴 업체(A): Klook 블로그는 자체 판매 상품 위주라 제휴·소개 업체명이 거의 없음 → 이번 회차 0곳.
+- 호텔배송(B): 더현대 서울 서비스 변동 확인 못 함(새 공지 없음).
+- 인스타(12/2): 새 게시물 15건. 보류: 포켓몬 트리 빌리지(2026 서울빛초롱축제, 청계천 장통교, 12.11~1.31) — 서울시 공식 2026 공지 확인 안 됨 → 내일 재확인. 별마당 서울시향×10CM(12.12) — 여전히 공식 공지 없음 → 한 번 더 확인 후 없으면 제외. 미반영: GT아이스링크(강남, ₩15,000, 공식 확인 필요), 횡성 트윙클 크리스마스가든(12.18~27, 광고), 티하우스·불멍카페·하트디저트 리스트(개별 업장), 겨울잠자기대회 신청 12.4~14(한국어 신청), 서울 도심 마라톤 제한 검토(12.4 발표 예정, 미확정), 2027 서울색 블룸레드. 마지막 게시물: seoultravel 2026-12-02T06:00Z / samdori_archive 2026-12-02T02:33Z.
+- 방문자(Cloudflare, 봇 제외, 12/1 UTC): 페이지뷰 9·방문 9, 구글 유입 1. 국가 KR3·US2·FR·AU·CA·DE. 인기: /, what-to-wear, book, hanbok-rental.
+- 다음 점검: #4 Visit Korea (english.visitkorea.or.kr). 보강 후보: 환전 가이드, 스키장 가이드, 제주 렌터카, SES.
