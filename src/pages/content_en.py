@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 1, 2026"
+CHECKED = "Last checked: December 2, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -425,7 +425,8 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 
 <h2>4. From Incheon Airport into Seoul</h2>
 <div class="scroll"><table><thead><tr><th>Option</th><th>Time to central Seoul</th><th>Good for</th></tr></thead><tbody>
-<tr><td>AREX airport train</td><td>About 45–60 min to Seoul Station</td><td>Light luggage, daytime arrivals</td></tr>
+<tr><td>AREX Express train</td><td>43 min from Terminal 1, 51 min from Terminal 2, non-stop to Seoul Station. Reserved seat, ₩13,000 for adults (₩9,500 for children)</td><td>Light luggage, daytime arrivals</td></tr>
+<tr><td>AREX all-stop train</td><td>About 1 hour to Seoul Station, with stops at Gimpo Airport and Hongik Univ. About ₩4,750 from T1 or ₩5,350 from T2 with a T-money card</td><td>Budget travelers, hotels in Hongdae</td></tr>
 <tr><td>Airport limousine bus</td><td>About 60–90 min, depending on traffic</td><td>Hotels near a bus stop, heavy bags</td></tr>
 <tr><td>Taxi from the rank</td><td>About 1 hour</td><td>Late arrivals, small groups</td></tr>
 <tr><td>Pre-booked private transfer</td><td>About 1 hour, door to door</td><td>Families, lots of luggage, late-night flights</td></tr>
@@ -439,7 +440,17 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <tr><td>Climate Card (short-term)</td><td>Unlimited Seoul subway and city buses for 1, 2, 3, 5 or 7 days. Starts as soon as you charge it.</td><td>Busy days in Seoul</td></tr>
 <tr><td>T-money</td><td>Pay per ride; top up with cash at stations and convenience stores.</td><td>Trips outside Seoul, airport trains, taxis</td></tr>
 </tbody></table></div>
-<p>Prices and the full comparison are on <a href="save-money.html">Save money</a>. Between cities, the KTX high-speed train is the fastest option.</p>
+<p>Prices and the full comparison are on <a href="save-money.html">Save money</a>.</p>
+
+<h3>Between cities: KTX high-speed trains</h3>
+<p>The KTX is the fastest way to reach Busan (about 2.5 hours from Seoul), Gyeongju, Daegu, Jeonju or Gangneung. Three changes in autumn 2026 make it easier for visitors:</p>
+<ul>
+<li><b>One operator, lower fares.</b> On September 1, 2026, the KTX and the SRT merged into a single KTX service. KTX fares dropped by about 10% on average to match the old SRT fares, and trains from Suseo Station in southern Seoul (handy for Gangnam) are now part of the same system.</li>
+<li><b>One app.</b> Search and book trains from both Seoul Station and Suseo Station in the <b>Korail+</b> app or on the Korail website, which has English pages and accepts foreign cards.</li>
+<li><b>Book up to two months ahead.</b> Since October 1, 2026, tickets go on sale two months before departure instead of one. Book early for Seollal (Feb 6–9, 2027) and other holidays.</li>
+</ul>
+<p>Plans changed? On the same route, you can usually move your ticket to another train within 7 days either side, free of charge, up to 30 minutes before departure. Cancelling for a refund costs more on weekends and close to departure.</p>
+<p><b>Is the Korail Pass (KR Pass) worth it?</b> The pass is for foreign visitors only. Adult prices start at ₩131,000 for any 2 days within 10 days (₩186,000 for 3 days). Now that fares have dropped, a simple Seoul–Busan return usually costs less with regular tickets. The pass pays off when you take two or more long trips on the same day, or visit three or more cities. Compare it with regular fares in the Korail+ app before you buy.</p>
 
 <h2>6. Install these apps before you fly</h2>
 <ul>
@@ -453,9 +464,10 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 BEFORE_FAQ = [
   ("Do I need a K-ETA for a winter 2026–27 trip?", "Not if you are a national of one of the 22 exempt countries and regions: the exemption now runs through December 31, 2027. Everyone else should check the official K-ETA site."),
   ("Is the e-Arrival Card free?", "Yes. Submit it on the official site up to three days before you arrive. Sites that charge for it are not the government site."),
+  ("Can foreigners book KTX tickets two months ahead?", "Yes. Since October 1, 2026, Korail sells tickets up to two months before departure. Use the Korail+ app or the Korail website in English."),
   ("Can I use Google Maps in Korea?", "For searching places, yes, but it does not give full walking or driving directions in Korea. Use Naver Map or Kakao Map for routes."),
 ]
-BEFORE_SRC = [("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+BEFORE_SRC = [("Korail (train tickets, English)", "https://www.letskorail.com/"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
 
 WINTER = head("Korea in winter 2026–27", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
     ("Korea Grand Sale", "Dec 23 – Feb 13", "discounts & gifts for foreign visitors"),
