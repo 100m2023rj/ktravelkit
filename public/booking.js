@@ -28,9 +28,19 @@
     var today = nowKST(); today.setHours(0, 0, 0, 0);
     var first = new Date(today.getTime()); first.setDate(first.getDate() + (P.leadDays || 0));
     var last = new Date(today.getTime()); last.setDate(last.getDate() + (P.horizonDays || 60));
+    if (P.dates && P.dates.length) { var fd = fromIso(P.dates.slice().sort()[0]); if (fd > first) first = fd; }
     var view = new Date(first.getFullYear(), first.getMonth(), 1);
+    // Booking for a date closes at P.cutoff (e.g. "18:00") Korea time on the day before.
+    function closed(d) {
+      if (!P.cutoff) return false;
+      var c = P.cutoff.split(":"), dl = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, +c[0], +c[1]);
+      return nowKST() >= dl;
+    }
 
     function openDay(d) {
+      if (P.dates && P.dates.indexOf(iso(d)) < 0) return false;
+      if (closed(d)) return false;
+      if (P.leftByDate && P.leftByDate[iso(d)] === 0) return false;
       if (d < first || d > last) return false;
       if ((P.closedDays || []).indexOf(d.getDay()) >= 0) return false;
       if ((P.blackout || []).indexOf(iso(d)) >= 0) return false;
@@ -39,7 +49,8 @@
     function slots(dateStr) {
       if (P.slots) return P.slots.slice();
       var out = [], o = P.open.split(":"), c = P.close.split(":");
-      var t = +o[0] * 60 + +o[1], end = +c[0] * 60 + +c[1] - (P.lastStartBeforeClose || 0);
+      var hrs = (P.options[st.opt] || {}).hours, back = hrs ? hrs * 60 : (P.lastStartBeforeClose || 0);
+      var t = +o[0] * 60 + +o[1], end = +c[0] * 60 + +c[1] - back;
       for (; t <= end; t += (P.slotMin || 60)) out.push(pad(Math.floor(t / 60)) + ":" + pad(t % 60));
       return out;
     }
@@ -49,8 +60,12 @@
         var b = el("button", { type: "button", class: "bk-opt" + (i === st.opt ? " on" : ""), "aria-pressed": i === st.opt ? "true" : "false" });
         var l = el("span", { class: "bk-opt-l" });
         l.appendChild(el("b", null, o.name)); if (o.dur) l.appendChild(el("small", null, o.dur));
-        b.appendChild(l); b.appendChild(el("span", { class: "bk-opt-p" }, won(o.price)));
-        b.onclick = function () { st.opt = i; drawOpts(); sum(); };
+        b.appendChild(l);
+        var pr = el("span", { class: "bk-opt-p" });
+        if (o.was) pr.appendChild(el("s", null, won(o.was)));
+        pr.appendChild(document.createTextNode(won(o.price)));
+        b.appendChild(pr);
+        b.onclick = function () { st.opt = i; if (st.time && slots(st.date).indexOf(st.time) < 0) st.time = null; drawOpts(); drawTimes(); sum(); };
         box.appendChild(b);
       });
     }
@@ -73,7 +88,8 @@
       var wrap = $("#bk-times-wrap", root);
       if (P.mode === "date") { wrap.hidden = true; return; }
       var g = $("#bk-times", root); g.innerHTML = "";
-      $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" : "Pick a date first";
+      var lft = P.leftByDate && st.date ? P.leftByDate[st.date] : null;
+      $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" + (lft ? " · " + lft + " " + (P.unit || "spot") + (lft > 1 ? "s" : "") + " left" : "") : "Pick a date first";
       if (!st.date) return;
       var now = nowKST(), isToday = st.date === iso(now);
       slots(st.date).forEach(function (t) {
@@ -87,8 +103,8 @@
     function sum() {
       var o = P.options[st.opt];
       $("#bk-n", root).textContent = st.n;
-      $("#bk-total", root).textContent = won(o.price * st.n);
-      var bits = [o.name];
+      $("#bk-total", root).textContent = won(P.perGroup ? o.price : o.price * st.n) + (P.unit ? " / " + P.unit : "");
+      var bits = [o.name + (P.perGroup ? " · " + st.n + (st.n > 1 ? " people" : " person") : "")];
       if (st.date) bits.push(nice(st.date)); if (st.time) bits.push(st.time);
       $("#bk-sum", root).textContent = bits.join(" · ");
       var ready = st.date && (P.mode === "date" || st.time);
@@ -118,8 +134,9 @@
       $("#rq-item", root).hidden = false;
       $("#rq-item-name", root).textContent = o.name;
       $("#rq-item-where", root).textContent = P.partner + " · " + P.area;
+      if (P.timeLabel) { var tl = form.time.closest("label"); if (tl && tl.firstChild) tl.firstChild.nodeValue = P.timeLabel + " (KST)"; }
       $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" : "") + " · " + n + (n > 1 ? " people" : " person");
-      $("#rq-item-price", root).textContent = won(o.price * n) + " · pay at the shop";
+      $("#rq-item-price", root).textContent = won(P.perGroup ? o.price : o.price * n) + (P.unit ? " per " + P.unit : "") + " · " + (P.pay || "pay at the shop");
       $("#rq-what-wrap", root).hidden = true;
       form.what.value = P.name + " — " + o.name; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
     } else {

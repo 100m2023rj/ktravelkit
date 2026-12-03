@@ -23,7 +23,45 @@ Fields:
 import json, html
 
 PRODUCTS = [
-    # Real partners go here. See DEMO for the shape.
+    {
+        "slug": "seoul-private-car-charter", "cat": "do", "sub": "Private car + driver",
+        "name": "Private car with driver: Seoul, Nami Island or Seoraksan",
+        "partner": "K-Travel Kit partner driver", "area": "Pickup at your Seoul hotel",
+        "badge": "Last-minute", "tint": "#e6eef7",
+        "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
+        "photo_credit": 'Photo: Shin Jaemi, <a href="https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg" rel="noopener">CC BY 4.0</a>',
+        # Prices from the "Options & prices" sheet (Dec 3, 2026). One price per car, 1-8 people.
+        "options": [
+            {"name": "Seoul City · 4 hours", "dur": "Up to 8 people · price per car", "hours": 4, "price": 140000, "was": 220000},
+            {"name": "Seoul City · 8 hours", "dur": "Up to 8 people · price per car", "hours": 8, "price": 170000, "was": 250000},
+            {"name": "Seoul suburbs · 8 hours", "dur": "Up to 8 people · price per car", "hours": 8, "price": 299000, "was": 379000},
+            {"name": "Nami Island & Alpaca World · 10 hours", "dur": "Up to 8 people · price per car", "hours": 10, "price": 311300, "was": 391300},
+            {"name": "Seoraksan & Sokcho · 10 hours", "dur": "Up to 8 people · price per car", "hours": 10, "price": 360800, "was": 440800},
+        ],
+        "mode": "slots", "open": "06:00", "close": "21:00", "slotMin": 30,
+        # Deal dates from the "Deal details" sheet. Booking closes at 18:00 KST the day before.
+        "dates": ["2026-12-05"], "cutoff": "18:00", "leftByDate": {"2026-12-05": 2},
+        "leadDays": 0, "horizonDays": 60, "maxPeople": 8, "perGroup": True, "unit": "car",
+        "timeLabel": "Pickup time",
+        "english": "English or Chinese driver",
+        "pay": "Nothing charged now · we send a payment link after confirming",
+        "about": "A private van and driver for your group, for a day around Seoul or a trip out to Nami Island, Alpaca World, Seoraksan or Sokcho. Tell us the places you want to see and your driver plans the route. Fuel, tolls, parking and the driver's meals are included.",
+        "good": [
+            "One price per car for up to 8 people (Staria or Carnival)",
+            "Luggage: 6 to 8 suitcases (24 inch), depending on how many people ride",
+            "English- or Chinese-speaking driver",
+            "Included: fuel, tolls, parking and the driver's meals",
+            "Not included: attraction tickets, meals, insurance and personal expenses",
+            "Free pickup and drop-off at Seoul city hotels. Incheon Airport pickup or drop-off: +₩100,000",
+            "Service hours 06:00 to 21:00. Extra time ₩10,000 per hour; outside service hours ₩25,000 per hour",
+            "Up to 3 stops in Seoul or 2 in Gangwon-do. Child seat ₩10,000 each",
+            "We send a short guide and YouTube videos of the places on your route",
+            "Your driver messages you the day before (WhatsApp, LINE, WeChat or KakaoTalk) with the car plate and driver details",
+            "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
+            "Pay after we confirm: PayPal, Stripe, WeChat Pay or Alipay. Extras are paid to the driver in cash or the same ways",
+            "Staying several days? Ask us about a multi-day discount",
+        ],
+    },
 ]
 
 DEMO = {
@@ -50,7 +88,8 @@ def _won(n): return "₩{:,}".format(int(n))
 
 def _public(p):
     keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
-            "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople"]
+            "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople",
+            "dates", "cutoff", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
     return {k: p[k] for k in keys if k in p}
 
 def products_json():
@@ -80,20 +119,21 @@ def ask_box(what, label):
 def product_body(p, demo=False):
     opts = p["options"]
     lo = min(opts, key=lambda x: x["price"])
-    was = f'<div class="bk-was"><small>Usual walk-in</small><s>{_won(lo["was"])}</s></div>' if lo.get("was") else ""
+    was = f'<div class="bk-was"><small>{'Usual price' if p.get('unit') else 'Usual walk-in'}</small><s>{_won(lo["was"])}</s></div>' if lo.get("was") else ""
     img = f'<img src="{_e(p["photo"])}" alt="{_e(p["name"])}">' if p.get("photo") else '<span class="bk-ph-note">Partner photos coming soon</span>'
+    credit = f'<p class="bk-credit">{p["photo_credit"]}</p>' if p.get("photo_credit") else ""
     good = "".join(f"<li>{_e(g)}</li>" for g in p.get("good", []))
     demo_note = '<div class="note bk-demo"><b>Demo page.</b> This shows how booking requests work. The shop and prices are not real; real partner listings appear on the Glow, Do and Eat pages.</div>' if demo else ""
     times = "" if p.get("mode") == "date" else ""
     return f"""{demo_note}
 <section id="bk" class="bk">
-<div class="bk-hero" style="background:{_e(p.get('tint','#eef2f5'))}">{img}</div>
+<div class="bk-hero" style="background:{_e(p.get('tint','#eef2f5'))}">{img}</div>{credit}
 <div class="bk-head">
 <p class="crumb"><a href="{CAT_PAGE[p['cat']]}">{CAT_NAME[p['cat']]}</a> › {_e(p.get('sub',''))}</p>
 <div class="bk-tags">{'<span class="pc-badge">'+_e(p['badge'])+'</span>' if p.get('badge') else ''}<i>Local price</i><i>{_e(p.get('english','English OK'))}</i></div>
 <h1>{_e(p['name'])}</h1>
 <p class="bk-where">{_e(p['partner'])} · {_e(p['area'])}{' · '+_e(p['station']) if p.get('station') else ''}</p>
-<div class="bk-price"><div><small>K-Travel Kit price</small><b>from {_won(lo['price'])}</b></div>{was}</div>
+<div class="bk-price"><div><small>K-Travel Kit price</small><b>from {_won(lo['price'])}</b>{'<small>per '+_e(p['unit'])+'</small>' if p.get('unit') else ''}</div>{was}</div>
 <p>{_e(p.get('about',''))}</p>
 </div>
 <h2>1. Choose a service</h2>
@@ -103,15 +143,15 @@ def product_body(p, demo=False):
 <div class="bk-cal-top"><button type="button" id="bk-prev" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" id="bk-next" aria-label="Next month">›</button></div>
 <div class="bk-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
 <div id="bk-days" class="bk-days"></div>
-<p class="bk-legend">Grey days are closed or fully booked.</p>
+<p class="bk-legend">{'Deal dates are bookable until 18:00 Korea time the day before. Grey days are not available.' if p.get('cutoff') else 'Grey days are closed or fully booked.'}</p>
 </div>
 <div id="bk-times-wrap">
-<h2>3. Pick a preferred time</h2>
+<h2>3. {_e(p.get('timeLabel','Pick a preferred time'))}</h2>
 <p class="bk-sub" id="bk-date-label"></p>
 <div id="bk-times" class="bk-times"></div>
-<p class="bk-sub">This is a request: the shop confirms the exact time before your visit.</p>
+<p class="bk-sub">{'Times are Korea time (KST). Your driver confirms the pickup time the day before.' if p.get('unit') else 'This is a request: the shop confirms the exact time before your visit.'}</p>
 </div>
-<div class="bk-people"><div><h2>People</h2><p class="bk-sub">Up to {int(p.get('maxPeople',6))} per request</p></div>
+<div class="bk-people"><div><h2>People</h2><p class="bk-sub">Up to {int(p.get('maxPeople',6))} {'per car' if p.get('unit') else 'per request'}</p></div>
 <div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
 <h2>Good to know</h2><ul>{good}</ul>
 <div class="bk-bar"><div><small id="bk-sum"></small><b id="bk-total"></b><small id="bk-hint" class="bk-hint"></small></div><a id="bk-go" class="qp-btn off" href="book.html" aria-disabled="true">Request booking</a></div>
@@ -172,7 +212,7 @@ def pages():
     for p in PRODUCTS:
         o = min(p["options"], key=lambda x: x["price"])
         out.append({"slug": "p-" + p["slug"], "title": f'{p["name"]} in {p["area"]} — book in English from {_won(o["price"])} | K-Travel Kit',
-                    "desc": f'{p["name"]} at {p["partner"]}, {p["area"]}. Local price, book in English, pay at the shop.', "body": product_body(p)})
+                    "desc": f'{p["name"]}. {p["area"]}. From {_won(o["price"])}, book in English.', "body": product_body(p)})
     out.append({"slug": "p-" + DEMO["slug"], "title": "Booking demo | K-Travel Kit", "desc": "Demo of a K-Travel Kit booking request.",
                 "body": product_body(DEMO, demo=True), "noindex": True})
     out.append({"slug": "book", "title": "Send a booking request — salons, spas, hanbok, Q-Pass & more | K-Travel Kit",

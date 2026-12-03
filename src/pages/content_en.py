@@ -784,6 +784,9 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 # Expired deals (book_by in the past) hide themselves automatically.
 # cat: "tour" | "beauty" | "hanbok" | "activity"
 DEALS = [
+  {"cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island or Seoraksan",
+   "when": "Sat, Dec 5 · you pick the pickup time", "was": 220000, "now": 140000, "from": True, "left": 2, "unit": "cars",
+   "book_by": "2026-12-04T18:00:00+09:00", "url": "p-seoul-private-car-charter.html"},
   # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
   #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
   #  "book_by": "2026-12-03T09:00:00+09:00", "url": "https://..."},
@@ -794,9 +797,9 @@ def _deal(d):
     off = round(100 * (1 - d["now"] / d["was"])) if d.get("was") else 0
     return (f'<article class="tour deal" data-cat="{d["cat"]}" data-until="{d["book_by"]}">'
             f'<div class="meta"><span class="tag">{CAT_NAME[d["cat"]]}</span>' + (f'<span class="tag off">−{off}%</span>' if off else "") +
-            f'<span class="tag left">{d["left"]} spots left</span></div><h3>{d["title"]}</h3>'
+            f'<span class="tag left">{d["left"]} {d.get("unit", "spots")} left</span></div><h3>{d["title"]}</h3>'
             f'<p>{d["where"]} · {d["when"]}</p><p class="price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "") +
-            f'<b>₩{d["now"]:,}</b></p><p class="cd"></p>'
+            f'<b>{"from " if d.get("from") else ""}₩{d["now"]:,}</b></p><p class="cd"></p>'
             f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
 
 LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
