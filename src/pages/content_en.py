@@ -359,7 +359,7 @@ DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to
 <a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>Nami Island, DMZ, ski days, and when a private tour is worth it</small></a>
 <a class="hub-card" href="activities.html"><span>⛷️</span><b>Activities</b><small>Ice fishing, cooking and K-pop classes, temple stays</small></a>
 <a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
-<a class="hub-card" href="save-money.html"><span>💳</span><b>Passes</b><small>Climate Card, the integrated palace ticket and tax refunds</small></a>
+<a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, K-Tour, Korail &amp; Climate Card compared</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -451,7 +451,7 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <li><b>Book up to two months ahead.</b> Since October 1, 2026, tickets go on sale two months before departure instead of one. Book early for Seollal (Feb 6–9, 2027) and other holidays.</li>
 </ul>
 <p>Plans changed? On the same route, you can usually move your ticket to another train within 7 days either side, free of charge, up to 30 minutes before departure. Cancelling for a refund costs more on weekends and close to departure.</p>
-<p><b>Heading to Busan? Look at the K-Tour Pass.</b> Since October 1, 2026, foreign visitors can buy this ₩15,000 pass from Klook or Hop&amp;Hop (Webtour). It is a pilot run by Korea's tourism ministry and the Korea Tourism Organization. Pick one of two options: 40% off your train or bus to Busan, or a discount on a Korail Pass. Both options also give free entry to one of about 35 paid Busan attractions and discounts at about 50 shops and restaurants. Pilot benefits are scheduled to end on December 31, 2026, so check the dates before you buy.</p>
+<p><b>Heading to Busan? Look at the K-Tour Pass.</b> Since October 1, 2026, foreign visitors can buy this ₩15,000 pass from Klook or Hop&amp;Hop (Webtour). It is a pilot run by Korea's tourism ministry and the Korea Tourism Organization. Pick one of two options: 40% off your train or bus to Busan, or a discount on a Korail Pass. Both options also give free entry to one of about 35 paid Busan attractions and discounts at about 50 shops and restaurants. Pilot benefits are scheduled to end on December 31, 2026, so check the dates before you buy. <a href="korea-passes.html#ktour">How the K-Tour Pass works →</a></p>
 <p><b>Is the Korail Pass (KR Pass) worth it?</b> The pass is for foreign visitors only. Adult prices start at ₩131,000 for any 2 days within 10 days (₩186,000 for 3 days). Now that fares have dropped, a simple Seoul–Busan return usually costs less with regular tickets. The pass pays off when you take two or more long trips on the same day, or visit three or more cities. Compare it with regular fares in the Korail+ app before you buy.</p>
 
 <h2>6. Install these apps before you fly</h2>
@@ -569,6 +569,7 @@ SAVE = head("How to save money in Korea", "Small savings add up: unlimited trans
     ("Tax refund from", "₩15,000", "per purchase at tax-free stores"),
     ("Korea Grand Sale", "Dec 23 – Feb 13", "winter 2026–27")) + """
 <section class="body">
+<div class="note">Comparing city attraction passes, the K-Tour Pass or the Korail Pass? <a href="korea-passes.html">See all six tourist passes →</a></div>
 <h2>Transit: the Climate Card short-term pass</h2>
 <div class="scroll"><table><thead><tr><th>Pass</th><th>Price</th><th>Per day</th></tr></thead><tbody>
 <tr><td>1 day</td><td class="num">₩5,000</td><td class="num">₩5,000</td></tr>
@@ -1457,3 +1458,176 @@ _e = [p["slug"] for p in PAGES].index("before-you-go") + 1
 PAGES.insert(_e, {"slug": "e-arrival-card", "title": "Korea e-Arrival Card 2026–27: When to Submit & How (Step by Step) | K-Travel Kit",
    "desc": "When to submit Korea's free e-Arrival Card (from 3 days before arrival until passport control), what you need, step-by-step instructions, and how to edit it.",
    "body": EARRIVAL, "faq": EARRIVAL_FAQ, "sources": EARRIVAL_SRC})
+
+# ---- Korea tourist passes guide (added 2026-12-03) ----
+def _pass_nav():
+    items = [("seoul", "Discover Seoul Pass"), ("busan", "Visit Busan Pass"), ("ktour", "K-Tour Pass"),
+             ("korail", "Korail Pass"), ("climate", "Climate Card"), ("wowpass", "WOWPASS")]
+    return '<div class="partner">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in items) + "</div>\n"
+
+PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only foreign visitors can buy, with what each one gets you, what those places normally cost, where to buy it and how to use it, so you can do the maths before you pay.") + facts(
+    ("Seoul attractions", "from ₩49,000", "Discover Seoul Pass"),
+    ("Busan attractions", "from ₩45,000", "Visit Busan Pass"),
+    ("Busan by train, 40% off", "₩15,000", "K-Tour Pass, ends Dec 31"),
+    ("Seoul subway & bus", "₩5,000/day", "Climate Card")) + """
+<section class="body">
+""" + _pass_nav() + """
+<h2>Which pass fits your trip?</h2>
+<div class="scroll"><table><thead><tr><th>Your trip</th><th>Pass</th><th>Price</th><th>Worth it if…</th></tr></thead><tbody>
+<tr><td>2–5 busy sightseeing days in Seoul</td><td><a href="#seoul">Discover Seoul Pass</a></td><td class="num">₩49,000–130,000</td><td>you'll do one paid big-ticket sight (theme park, tower) plus 2–3 more a day</td></tr>
+<tr><td>1–2 days of sights in Busan</td><td><a href="#busan">Visit Busan Pass</a></td><td class="num">₩45,000–85,000</td><td>you'll visit 3+ paid attractions in the time window</td></tr>
+<tr><td>One trip Seoul → Busan</td><td><a href="#ktour">K-Tour Pass</a></td><td class="num">₩15,000</td><td>almost always, until December 31, 2026</td></tr>
+<tr><td>Several cities by KTX</td><td><a href="#korail">Korail Pass</a></td><td class="num">from ₩131,000</td><td>you take 2+ long trains on most pass days</td></tr>
+<tr><td>Getting around Seoul</td><td><a href="#climate">Climate Card</a></td><td class="num">₩5,000/day</td><td>you ride the subway or bus 3+ times a day</td></tr>
+<tr><td>Paying and riding without cash</td><td><a href="#wowpass">WOWPASS</a></td><td class="num">₩5,000 card</td><td>you want one card for shops, exchange and transit</td></tr>
+</tbody></table></div>
+<div class="note">Prices are adult prices checked in December 2026. Online sellers sometimes discount them, and attractions change what they include, so check the seller's current list before you pay.</div>
+
+<h2 id="seoul">1. Discover Seoul Pass</h2>
+<p>Seoul's official attraction pass for foreign visitors. A timed pass gets you free, one-time entry to a long list of Seoul sights (Lotte World, N Seoul Tower, palaces, museums, river cruises and more) for 48, 72 or 120 hours, plus discounts at 100+ other places. A <b>Pick 3</b> pass gets you any three sights over five days. All versions come with a free 5-day eSIM.</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Price</th><th>What you get</th></tr></thead><tbody>
+<tr><td>Pick 3 Basic</td><td class="num">₩49,000</td><td>Any 3 sights except theme parks, within 5 days</td></tr>
+<tr><td>Pick 3 Theme Park</td><td class="num">₩70,000</td><td>Any 3 sights, theme parks (Lotte World, Everland, Seoul Land) included</td></tr>
+<tr><td>48 hours</td><td class="num">₩70,000</td><td>Unlimited free sights for 48 hours (mobile pass)</td></tr>
+<tr><td>72 hours</td><td class="num">₩90,000</td><td>Unlimited free sights for 72 hours</td></tr>
+<tr><td>120 hours</td><td class="num">₩130,000</td><td>Unlimited free sights for 120 hours</td></tr>
+</tbody></table></div>
+<h3>Does it pay off? A 48-hour example</h3>
+<div class="scroll"><table><thead><tr><th>Day</th><th>Sight</th><th>Gate price</th></tr></thead><tbody>
+<tr><td>Day 1</td><td>Gyeongbokgung Palace</td><td class="num">₩3,000</td></tr>
+<tr><td>Day 1</td><td>N Seoul Tower observatory</td><td class="num">₩29,000</td></tr>
+<tr><td>Day 2</td><td>Lotte World (1-day ticket)</td><td class="num">₩67,000</td></tr>
+<tr><td colspan="2"><b>Total at the gate</b></td><td class="num"><b>₩99,000</b></td></tr>
+<tr><td colspan="2"><b>48-hour pass</b></td><td class="num"><b>₩70,000</b></td></tr>
+</tbody></table></div>
+<p>Three sights already save about ₩29,000, and anything more you squeeze in is a bonus. If you won't go to a theme park or an observation deck, the pass rarely pays off: most palaces cost ₩3,000 or less and are free in hanbok.</p>
+<h3>Where to buy</h3>
+<ul>
+<li><b>Online</b> (Klook, KKday, Trip.com and others) as a mobile pass or a card you collect in Korea. Online sellers are often a little cheaper than the counter.</li>
+<li><b>Card pickup:</b> Incheon Airport Terminals 1 and 2 (SK roaming desks, some open 24 hours), Myeongdong Tourist Information Center and Seoul Tourism Plaza (both 9:00–18:00). Bring your passport.</li>
+</ul>
+<h3>How to use it</h3>
+<ol>
+<li>Install the <b>Discover Seoul Pass app</b> and register your mobile code, or scan the QR code on the back of your card.</li>
+<li>The clock starts at your <b>first free sight</b>, and an AREX airport train or a city bike ride counts. Plan your first stop for the morning.</li>
+<li>Show the pass at each ticket desk. Each sight can be used <b>once</b>. With the card version, carry the physical card; you can't get in without it.</li>
+<li>The card also works as a transit card once you top it up at a convenience store or subway machine.</li>
+</ol>
+<div class="note warn"><b>Watch out:</b> foreigners only, so bring your passport. Groups of 10 or more may be refused. Opening hours vary, so check the app before you go to each sight.</div>
+
+<h2 id="busan">2. Visit Busan Pass</h2>
+<p>Busan's version: free one-time entry to about 40 Busan attractions within 24 or 48 hours, or any 3 or 5 sights within 180 days, plus deals at 160+ shops, cafés and restaurants.</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Price</th><th>What you get</th></tr></thead><tbody>
+<tr><td>BIG3</td><td class="num">₩45,000</td><td>3 sights (1 from the purple group + 2 from the blue group), within 180 days</td></tr>
+<tr><td>BIG5</td><td class="num">see seller</td><td>5 sights (2 purple + 3 blue), within 180 days</td></tr>
+<tr><td>24 hours</td><td class="num">₩55,000</td><td>All included sights for 24 hours</td></tr>
+<tr><td>48 hours</td><td class="num">₩85,000</td><td>All included sights for 48 hours</td></tr>
+</tbody></table></div>
+<h3>Does it pay off? A 24-hour example</h3>
+<div class="scroll"><table><thead><tr><th>Sight</th><th>Gate price</th></tr></thead><tbody>
+<tr><td>Lotte World Adventure Busan (1-day)</td><td class="num">₩49,000</td></tr>
+<tr><td>Busan X the Sky observatory</td><td class="num">₩27,000</td></tr>
+<tr><td>Skyline Luge Busan (2 rides)</td><td class="num">₩30,000</td></tr>
+<tr><td><b>Total at the gate</b></td><td class="num"><b>₩106,000</b></td></tr>
+<tr><td><b>24-hour pass</b></td><td class="num"><b>₩55,000</b></td></tr>
+</tbody></table></div>
+<p>Other included favourites: the Haeundae Blueline Park beach train, Songdo Marine Cable Car, Busan City Tour bus and evening yacht cruises. The Sky Capsule and Lotte World's Magic Pass are not included.</p>
+<h3>Where to buy and how to use it</h3>
+<ol>
+<li>Buy on the official Visit Busan Pass site or app, or on Klook or KKday. The <b>mobile pass</b> gives QR entry; the <b>card pass</b> also works as a transit card (it starts empty, so top it up).</li>
+<li>The 24/48-hour clock starts when you use it at your first attraction, not when you collect the card.</li>
+<li>Show the QR code or card at each attraction. One visit per attraction.</li>
+</ol>
+
+<h2 id="ktour">3. K-Tour Pass (new, Busan pilot)</h2>
+<p>A ₩15,000 pass from Korea's tourism ministry and the Korea Tourism Organization, launched October 1, 2026 to get visitors out of Seoul. It's a trial, and its coupons and mobile ticket <b>expire on December 31, 2026</b>.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Pass 1</th><th>Pass 2</th></tr></thead><tbody>
+<tr><td>Price</td><td class="num">₩15,000</td><td class="num">₩15,000</td></tr>
+<tr><td>Transport</td><td>40% off one train or bus ticket to Busan (up to ₩24,000 off)</td><td>₩24,000 off a Korail Pass (bought separately)</td></tr>
+<tr><td>Free attraction</td><td colspan="2">1 of about 35 Busan sights, such as Busan X the Sky, SEA LIFE Busan Aquarium, ARTE Museum Busan, Busan Tower or Songdo Marine Cable Car</td></tr>
+<tr><td>Also included</td><td colspan="2">Half price on a one-way AREX airport train (up to ₩6,000 off), deals at about 50 partner shops, and a WOWPASS card</td></tr>
+</tbody></table></div>
+<p><b>Example:</b> a Seoul–Busan KTX ticket costs about ₩54,400. With Pass 1 you save ₩21,760 on the train, plus free entry to Busan X the Sky (₩27,000). That's about ₩48,000 of value for ₩15,000.</p>
+<h3>Where to buy and how to use it</h3>
+<ol>
+<li>Buy it on <b>Klook</b> (train or bus coupon) or <b>Hop&amp;Hop</b> by Webtour (train coupon only).</li>
+<li>Register the transport coupon and use it when you book your ticket to Busan.</li>
+<li>Collect the WOWPASS card at a K-Tour Pass kiosk at Incheon Airport, Gimpo Airport, Seoul Station, Busan Station or Gimhae Airport using your 8-digit voucher number and passport. The card starts empty.</li>
+<li>Show the live barcode in the app at the attraction. Screenshots and printouts may be refused.</li>
+</ol>
+<div class="note warn"><b>Refunds:</b> you can get your money back only if nothing has been used. Registering a coupon, looking up the WOWPASS code or using the ticket anywhere makes it non-refundable.</div>
+
+<h2 id="korail">4. Korail Pass (KR Pass)</h2>
+<p>Unlimited standard-class rides on KTX and other Korail trains on any 2–5 days within a 10-day window. You can reserve up to 2 seats a day for free. It's for foreign visitors only.</p>
+<div class="scroll"><table><thead><tr><th>Pass</th><th>Adult (13+)</th><th>Child (6–12)</th><th>Per day (adult)</th></tr></thead><tbody>
+<tr><td>2 days within 10</td><td class="num">₩131,000</td><td class="num">₩66,000</td><td class="num">₩65,500</td></tr>
+<tr><td>3 days within 10</td><td class="num">₩186,000</td><td class="num">₩93,000</td><td class="num">₩62,000</td></tr>
+<tr><td>4 days within 10</td><td class="num">₩234,000</td><td class="num">₩117,000</td><td class="num">₩58,500</td></tr>
+<tr><td>5 days within 10</td><td class="num">₩275,000</td><td class="num">₩138,000</td><td class="num">₩55,000</td></tr>
+</tbody></table></div>
+<h3>Does it pay off?</h3>
+<div class="scroll"><table><thead><tr><th>Plan</th><th>Regular tickets</th><th>Pass</th><th>Winner</th></tr></thead><tbody>
+<tr><td>Seoul–Busan return</td><td class="num">₩108,800</td><td class="num">₩131,000</td><td>Tickets</td></tr>
+<tr><td>Day trips to Busan and Daegu from Seoul</td><td class="num">₩186,800</td><td class="num">₩131,000</td><td>Pass</td></tr>
+<tr><td>Day trips to Busan, Daegu and Gwangju</td><td class="num">about ₩270,800</td><td class="num">₩186,000</td><td>Pass</td></tr>
+</tbody></table></div>
+<p>Since KTX fares dropped in September 2026, a simple Seoul–Busan return is cheaper with regular tickets. Pair those with a <a href="#ktour">K-Tour Pass</a> instead.</p>
+<h3>Where to buy and how to use it</h3>
+<ol>
+<li>Buy online from Korail or a reseller, or at Seoul Station, Busan Station or Incheon Airport T1.</li>
+<li>Reserve seats in the <b>Korail Talk</b> app or on the Korail website ("KORAIL Pass" menu) from 30 days ahead. Weekend trains sell out.</li>
+<li>Show the pass and seat ticket if asked on board. Without a reservation you can still ride, but you may have to stand.</li>
+</ol>
+<div class="note"><b>Not covered:</b> city subways. Since the KTX–SRT merger, check that trains from Suseo Station are covered before you book.</div>
+
+<h2 id="climate">5. Climate Card (short-term pass)</h2>
+<p>Seoul's unlimited transit pass. Load a 1–7-day pass and ride Seoul subway lines and Seoul city buses as often as you like.</p>
+<div class="scroll"><table><thead><tr><th>Pass</th><th>Price</th><th>Per day</th></tr></thead><tbody>
+<tr><td>1 day</td><td class="num">₩5,000</td><td class="num">₩5,000</td></tr>
+<tr><td>2 days</td><td class="num">₩8,000</td><td class="num">₩4,000</td></tr>
+<tr><td>3 days</td><td class="num">₩10,000</td><td class="num">₩3,333</td></tr>
+<tr><td>5 days</td><td class="num">₩15,000</td><td class="num">₩3,000</td></tr>
+<tr><td>7 days</td><td class="num">₩20,000</td><td class="num">₩2,857</td></tr>
+</tbody></table></div>
+<p><b>Example:</b> a basic subway ride costs ₩1,550 on a transit card, so 4 rides a day is about ₩6,200. A 3-day pass costs ₩3,333 a day.</p>
+<h3>Where to buy and how to use it</h3>
+<ol>
+<li>Buy the card (₩3,000) at a Seoul Metro information centre on lines 1–8, a convenience store near a station, Seoul Tourism Plaza or the Myeongdong Tourist Information Center.</li>
+<li>Load the pass at a subway ticket machine. Since March 17, 2026, the machines take foreign Visa and Mastercard.</li>
+<li>The pass <b>starts the moment you load it</b>, so load it on the morning you start riding, not the night before.</li>
+</ol>
+<div class="note warn"><b>Not included:</b> the Sinbundang Line, airport buses and intercity buses, and Seoul's public bikes (Ttareungi). Outside Seoul, use a T-money card or WOWPASS.</div>
+
+<h2 id="wowpass">6. WOWPASS</h2>
+<p>A prepaid card for foreign visitors. Change cash at a WOWPASS machine straight onto the card, pay in shops like a debit card, and ride with its built-in T-money.</p>
+<ul>
+<li><b>Fees:</b> ₩5,000 to register the first time, ₩1,000 per cash withdrawal, ₩3,000 to reissue. Exchange, top-ups and payments are free.</li>
+<li><b>Where:</b> 440+ WOWPASS machines in airports, subway stations, hotels and shopping areas. The card comes free with the K-Tour Pass.</li>
+<li><b>Transit:</b> the T-money balance is separate from the payment balance. Top it up at a subway machine or convenience store before you ride.</li>
+</ul>
+<p>Good if your home card charges foreign fees or gets declined in small shops. If your card works well in Korea, you don't need it.</p>
+""" + partner("Klook", "KKday") + DISCLOSE + """
+<h2>Keep reading</h2>
+<div class="hub">
+<a class="hub-card" href="save-money.html"><span>💳</span><b>Save money</b><small>Free palace entry, tax refunds, Korea Grand Sale</small></a>
+<a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Attraction tickets</b><small>Gate prices and how to pay less</small></a>
+<a class="hub-card" href="before-you-go.html"><span>✈️</span><b>Before you go</b><small>Airport trains, KTX booking, apps</small></a>
+</div>
+</section>
+"""
+PASSES_FAQ = [
+  ("Can Koreans buy these passes?", "No. The Discover Seoul Pass, Visit Busan Pass, K-Tour Pass, Korail Pass and WOWPASS are for foreign visitors, and sellers may ask for your passport. The Climate Card short-term pass is open to anyone."),
+  ("When does a timed pass start counting?", "At your first use, not at purchase. The Discover Seoul Pass and Visit Busan Pass start at the first attraction (for Seoul, an AREX ride also counts). The Climate Card is different: it starts the moment you load it."),
+  ("Can I visit the same attraction twice with a pass?", "No. Both city passes allow one visit per attraction."),
+  ("Is the K-Tour Pass still on sale in 2027?", "The pilot runs until December 31, 2026. The government plans to expand it to more regions in 2027, and we'll update this page when details are announced."),
+  ("Which pass should I get for 5 days in Seoul and 2 in Busan?", "A Climate Card for Seoul transit, a K-Tour Pass for the train to Busan (until Dec 31, 2026), and a Discover Seoul Pass or Visit Busan Pass only if you'll visit the paid big-ticket sights."),
+]
+PASSES_SRC = [("Visit Korea — passes and transit cards for visitors", "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663"),
+              ("Busan Metropolitan City — Visit Busan Pass", "https://www.busan.go.kr/eng/bsnews01/1610727"),
+              ("K-Tour Pass pilot (Korea.net)", "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=300427"),
+              ("Korail (KORAIL PASS, English)", "https://www.letskorail.com/"),
+              ("WOWPASS official site", "https://wowpass.io/")]
+_s = [p["slug"] for p in PAGES].index("save-money") + 1
+PAGES.insert(_s, {"slug": "korea-passes", "title": "Korea Tourist Passes 2026–27: Discover Seoul Pass, Busan Pass, K-Tour Pass, Korail Pass & More | K-Travel Kit",
+   "desc": "Six passes only foreign visitors can buy in Korea: prices, what's included, gate prices compared, where to buy and how to use each one. Checked December 2026.",
+   "body": PASSES, "faq": PASSES_FAQ, "sources": PASSES_SRC})
