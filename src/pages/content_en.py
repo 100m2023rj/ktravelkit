@@ -1460,6 +1460,19 @@ PAGES.insert(_e, {"slug": "e-arrival-card", "title": "Korea e-Arrival Card 2026�
    "body": EARRIVAL, "faq": EARRIVAL_FAQ, "sources": EARRIVAL_SRC})
 
 # ---- Korea tourist passes guide (added 2026-12-03) ----
+# Where to buy each pass. Plain product links for now: swap in your Travelpayouts/affiliate
+# deep links here (PARTNER) so bookings are tracked.
+PASS_BUY = {
+    "seoul":   [("Klook", "https://www.klook.com/activity/3819-discover-seoul-pass-seoul/")],
+    "busan":   [("Klook", "https://www.klook.com/activity/81576-visit-busan-pass/"), ("KKday", "https://www.kkday.com/en/product/138477")],
+    "ktour":   [("Klook", "https://www.klook.com/destination/c46-busan/")],
+    "korail":  [("Klook", "https://www.klook.com/activity/2847-korea-rail-pass-seoul/"), ("KKday", "https://www.kkday.com/en/product/2930")],
+    "wowpass": [("Klook", "https://www.klook.com/activity/86208-travelaz-wowpass-prepaid-card-for-cashless-payment-in-korea/"), ("KKday", "https://www.kkday.com/en/product/530847")],
+}
+def buy(key, label="Buy"):
+    return '<div class="partner">' + "".join(
+        f'<a href="{u}" rel="sponsored noopener" target="_blank" data-partner="{n}">{label} on {n} →</a>' for n, u in PASS_BUY[key]) + "</div>\n"
+
 def _pass_nav():
     items = [("seoul", "Discover Seoul Pass"), ("busan", "Visit Busan Pass"), ("ktour", "K-Tour Pass"),
              ("korail", "Korail Pass"), ("climate", "Climate Card"), ("wowpass", "WOWPASS")]
@@ -1513,7 +1526,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <li>Show the pass at each ticket desk. Each sight can be used <b>once</b>. With the card version, carry the physical card; you can't get in without it.</li>
 <li>The card also works as a transit card once you top it up at a convenience store or subway machine.</li>
 </ol>
-<div class="note warn"><b>Watch out:</b> foreigners only, so bring your passport. Groups of 10 or more may be refused. Opening hours vary, so check the app before you go to each sight.</div>
+""" + buy("seoul") + """<div class="note warn"><b>Watch out:</b> foreigners only, so bring your passport. Groups of 10 or more may be refused. Opening hours vary, so check the app before you go to each sight.</div>
 
 <h2 id="busan">2. Visit Busan Pass</h2>
 <p>Busan's version: free one-time entry to about 40 Busan attractions within 24 or 48 hours, or any 3 or 5 sights within 180 days, plus deals at 160+ shops, cafés and restaurants.</p>
@@ -1539,6 +1552,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <li>Show the QR code or card at each attraction. One visit per attraction.</li>
 </ol>
 
+""" + buy("busan") + """
 <h2 id="ktour">3. K-Tour Pass (new, Busan pilot)</h2>
 <p>A ₩15,000 pass from Korea's tourism ministry and the Korea Tourism Organization, launched October 1, 2026 to get visitors out of Seoul. It's a trial, and its coupons and mobile ticket <b>expire on December 31, 2026</b>.</p>
 <div class="scroll"><table><thead><tr><th></th><th>Pass 1</th><th>Pass 2</th></tr></thead><tbody>
@@ -1555,7 +1569,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <li>Collect the WOWPASS card at a K-Tour Pass kiosk at Incheon Airport, Gimpo Airport, Seoul Station, Busan Station or Gimhae Airport using your 8-digit voucher number and passport. The card starts empty.</li>
 <li>Show the live barcode in the app at the attraction. Screenshots and printouts may be refused.</li>
 </ol>
-<div class="note warn"><b>Refunds:</b> you can get your money back only if nothing has been used. Registering a coupon, looking up the WOWPASS code or using the ticket anywhere makes it non-refundable.</div>
+""" + buy("ktour", "Find it") + """<div class="note warn"><b>Refunds:</b> you can get your money back only if nothing has been used. Registering a coupon, looking up the WOWPASS code or using the ticket anywhere makes it non-refundable.</div>
 
 <h2 id="korail">4. Korail Pass (KR Pass)</h2>
 <p>Unlimited standard-class rides on KTX and other Korail trains on any 2–5 days within a 10-day window. You can reserve up to 2 seats a day for free. It's for foreign visitors only.</p>
@@ -1578,7 +1592,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <li>Reserve seats in the <b>Korail Talk</b> app or on the Korail website ("KORAIL Pass" menu) from 30 days ahead. Weekend trains sell out.</li>
 <li>Show the pass and seat ticket if asked on board. Without a reservation you can still ride, but you may have to stand.</li>
 </ol>
-<div class="note"><b>Not covered:</b> city subways. Since the KTX–SRT merger, check that trains from Suseo Station are covered before you book.</div>
+""" + buy("korail") + """<div class="note"><b>Not covered:</b> city subways. Since the KTX–SRT merger, check that trains from Suseo Station are covered before you book.</div>
 
 <h2 id="climate">5. Climate Card (short-term pass)</h2>
 <p>Seoul's unlimited transit pass. Load a 1–7-day pass and ride Seoul subway lines and Seoul city buses as often as you like.</p>
@@ -1605,7 +1619,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <li><b>Where:</b> 440+ WOWPASS machines in airports, subway stations, hotels and shopping areas. The card comes free with the K-Tour Pass.</li>
 <li><b>Transit:</b> the T-money balance is separate from the payment balance. Top it up at a subway machine or convenience store before you ride.</li>
 </ul>
-<p>Good if your home card charges foreign fees or gets declined in small shops. If your card works well in Korea, you don't need it.</p>
+""" + buy("wowpass") + """<p>Good if your home card charges foreign fees or gets declined in small shops. If your card works well in Korea, you don't need it.</p>
 """ + partner("Klook", "KKday") + DISCLOSE + """
 <h2>Keep reading</h2>
 <div class="hub">
