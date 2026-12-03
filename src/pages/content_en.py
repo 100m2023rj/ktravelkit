@@ -1460,14 +1460,14 @@ PAGES.insert(_e, {"slug": "e-arrival-card", "title": "Korea e-Arrival Card 2026â
    "body": EARRIVAL, "faq": EARRIVAL_FAQ, "sources": EARRIVAL_SRC})
 
 # ---- Korea tourist passes guide (added 2026-12-03) ----
-# Where to buy each pass. Plain product links for now: swap in your Travelpayouts/affiliate
-# deep links here (PARTNER) so bookings are tracked.
+# Where to buy each pass: Travelpayouts deep links (sub ID "passes"), created 2026-12-03.
+# Seoul=Klook 3819, Busan=Klook 81576 / KKday 138477, K-Tour=Klook Busan page, Korail=Klook 2847 / KKday 2930, WOWPASS=Klook 86208 / KKday 530847
 PASS_BUY = {
-    "seoul":   [("Klook", "https://www.klook.com/activity/3819-discover-seoul-pass-seoul/")],
-    "busan":   [("Klook", "https://www.klook.com/activity/81576-visit-busan-pass/"), ("KKday", "https://www.kkday.com/en/product/138477")],
-    "ktour":   [("Klook", "https://www.klook.com/destination/c46-busan/")],
-    "korail":  [("Klook", "https://www.klook.com/activity/2847-korea-rail-pass-seoul/"), ("KKday", "https://www.kkday.com/en/product/2930")],
-    "wowpass": [("Klook", "https://www.klook.com/activity/86208-travelaz-wowpass-prepaid-card-for-cashless-payment-in-korea/"), ("KKday", "https://www.kkday.com/en/product/530847")],
+    "seoul":   [("Klook", "https://klook.tpx.lu/kcqR16EG")],
+    "busan":   [("Klook", "https://klook.tpx.lu/KC8sq7eI"), ("KKday", "https://kkday.tpx.lu/Jk1WpNdF")],
+    "ktour":   [("Klook", "https://klook.tpx.lu/IWnHMz9X")],
+    "korail":  [("Klook", "https://klook.tpx.lu/oNe5FLzs"), ("KKday", "https://kkday.tpx.lu/9ol3jepT")],
+    "wowpass": [("Klook", "https://klook.tpx.lu/u3dDlXT7"), ("KKday", "https://kkday.tpx.lu/MLHOd4D3")],
 }
 def buy(key, label="Buy"):
     return '<div class="partner">' + "".join(
