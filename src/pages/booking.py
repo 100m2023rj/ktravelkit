@@ -25,7 +25,7 @@ import json, html
 PRODUCTS = [
     {
         "slug": "seoul-private-car-charter", "cat": "do", "sub": "Private car + driver",
-        "name": "Private car with driver: Seoul, Nami Island or Seoraksan",
+        "name": "Private car with driver: Seoul, Nami Island, Seoraksan or Gangneung",
         "partner": "K-Travel Kit partner driver", "area": "Pickup at your Seoul hotel",
         "badge": "Last-minute", "tint": "#e6eef7",
         "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
@@ -37,7 +37,9 @@ PRODUCTS = [
             {"name": "Seoul suburbs · 8 hours", "dur": "Up to 8 people · price per car", "hours": 8, "price": 299000, "was": 379000},
             {"name": "Nami Island & Alpaca World · 10 hours", "dur": "Up to 8 people · price per car", "hours": 10, "price": 311300, "was": 391300},
             {"name": "Seoraksan & Sokcho · 10 hours", "dur": "Up to 8 people · price per car", "hours": 10, "price": 360800, "was": 440800},
+            {"name": "Gangneung · 10 hours", "dur": "Up to 8 people · price per car", "hours": 10, "price": 380800, "was": 460800},
         ],
+        "addons": [{"name": "Incheon Airport pickup or drop-off", "price": 90000}],
         "mode": "slots", "open": "06:00", "close": "21:00", "slotMin": 30,
         # Deal dates from the "Deal details" sheet. Booking closes at 18:00 KST the day before.
         "dates": ["2026-12-05"], "cutoff": "18:00", "leftByDate": {"2026-12-05": 2},
@@ -45,14 +47,14 @@ PRODUCTS = [
         "timeLabel": "Pickup time",
         "english": "English or Chinese driver",
         "pay": "Nothing charged now · we send a payment link after confirming",
-        "about": "A private van and driver for your group, for a day around Seoul or a trip out to Nami Island, Alpaca World, Seoraksan or Sokcho. Tell us the places you want to see and your driver plans the route. Fuel, tolls, parking and the driver's meals are included.",
+        "about": "A private van and driver for your group, for a day around Seoul or a trip out to Nami Island, Alpaca World, Seoraksan, Sokcho or Gangneung. Tell us the places you want to see and your driver plans the route. Fuel, tolls, parking and the driver's meals are included.",
         "good": [
             "One price per car for up to 8 people (Staria or Carnival)",
             "Luggage: 6 to 8 suitcases (24 inch), depending on how many people ride",
             "English- or Chinese-speaking driver",
             "Included: fuel, tolls, parking and the driver's meals",
             "Not included: attraction tickets, meals, insurance and personal expenses",
-            "Free pickup and drop-off at Seoul city hotels. Incheon Airport pickup or drop-off: +₩100,000",
+            "Free pickup and drop-off at Seoul city hotels. Incheon Airport pickup or drop-off: +₩90,000 (same day as your charter)",
             "Service hours 06:00 to 21:00. Extra time ₩10,000 per hour; outside service hours ₩25,000 per hour",
             "Up to 3 stops in Seoul or 2 in Gangwon-do. Child seat ₩10,000 each",
             "We send a short guide and YouTube videos of the places on your route",
@@ -89,7 +91,7 @@ def _won(n): return "₩{:,}".format(int(n))
 def _public(p):
     keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
             "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople",
-            "dates", "cutoff", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
+            "addons", "dates", "cutoff", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
     return {k: p[k] for k in keys if k in p}
 
 def products_json():
@@ -153,6 +155,7 @@ def product_body(p, demo=False):
 </div>
 <div class="bk-people"><div><h2>People</h2><p class="bk-sub">Up to {int(p.get('maxPeople',6))} {'per car' if p.get('unit') else 'per request'}</p></div>
 <div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
+<div id="bk-addons"></div>
 <h2>Good to know</h2><ul>{good}</ul>
 <div class="bk-bar"><div><small id="bk-sum"></small><b id="bk-total"></b><small id="bk-hint" class="bk-hint"></small></div><a id="bk-go" class="qp-btn off" href="book.html" aria-disabled="true">Request booking</a></div>
 </section>
