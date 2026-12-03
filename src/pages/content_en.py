@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 2, 2026"
+CHECKED = "Last checked: December 3, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -139,6 +139,7 @@ SEASON_LABEL = "December 2026 – February 2027"
 EVENTS = [
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates.", "link": "winter.html"},
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "About ₩1,000 / hour", "note": "Skates and helmet included. Half the tickets are sold online, half on site.", "link": "activities.html"},
+  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route.", "link": "winter.html"},
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
@@ -450,6 +451,7 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <li><b>Book up to two months ahead.</b> Since October 1, 2026, tickets go on sale two months before departure instead of one. Book early for Seollal (Feb 6–9, 2027) and other holidays.</li>
 </ul>
 <p>Plans changed? On the same route, you can usually move your ticket to another train within 7 days either side, free of charge, up to 30 minutes before departure. Cancelling for a refund costs more on weekends and close to departure.</p>
+<p><b>Heading to Busan? Look at the K-Tour Pass.</b> Since October 1, 2026, foreign visitors can buy this ₩15,000 pass from Klook or Hop&amp;Hop (Webtour). It is a pilot run by Korea's tourism ministry and the Korea Tourism Organization. Pick one of two options: 40% off your train or bus to Busan, or a discount on a Korail Pass. Both options also give free entry to one of about 35 paid Busan attractions and discounts at about 50 shops and restaurants. Pilot benefits are scheduled to end on December 31, 2026, so check the dates before you buy.</p>
 <p><b>Is the Korail Pass (KR Pass) worth it?</b> The pass is for foreign visitors only. Adult prices start at ₩131,000 for any 2 days within 10 days (₩186,000 for 3 days). Now that fares have dropped, a simple Seoul–Busan return usually costs less with regular tickets. The pass pays off when you take two or more long trips on the same day, or visit three or more cities. Compare it with regular fares in the Korail+ app before you buy.</p>
 
 <h2>6. Install these apps before you fly</h2>
@@ -467,7 +469,7 @@ BEFORE_FAQ = [
   ("Can foreigners book KTX tickets two months ahead?", "Yes. Since October 1, 2026, Korail sells tickets up to two months before departure. Use the Korail+ app or the Korail website in English."),
   ("Can I use Google Maps in Korea?", "For searching places, yes, but it does not give full walking or driving directions in Korea. Use Naver Map or Kakao Map for routes."),
 ]
-BEFORE_SRC = [("Korail (train tickets, English)", "https://www.letskorail.com/"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+BEFORE_SRC = [("Korail (train tickets, English)", "https://www.letskorail.com/"), ("K-Tour Pass pilot (Korea.net)", "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=300427"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
 
 WINTER = head("Korea in winter 2026–27", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
     ("Korea Grand Sale", "Dec 23 – Feb 13", "discounts & gifts for foreign visitors"),

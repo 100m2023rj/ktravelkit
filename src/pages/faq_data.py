@@ -35,6 +35,7 @@ FAQ50 = [
   ("How do I get from Seoul to Busan?", 'The KTX high-speed train is the fastest overland option, at about 2.5 hours, from Seoul Station or Suseo Station. Fares dropped about 10% in September 2026. Book ahead for weekends and holidays. <a href="before-you-go.html">KTX tips</a>'),
   ("How do I book a KTX train as a foreigner?", 'Use the Korail+ app or the Korail website in English (foreign cards accepted), or buy at the station. Tickets go on sale two months ahead, and seats sell out around holidays such as Seollal, so book early.'),
   ("Is the Korail Pass (KR Pass) worth it?", 'Only for busy rail itineraries. Adult prices start at ₩131,000 for 2 days. For one Seoul–Busan return, regular tickets are usually cheaper since fares dropped in 2026. <a href="before-you-go.html">Compare</a>'),
+  ("What is the K-Tour Pass?", 'A ₩15,000 pass for foreign visitors, piloted in Busan since October 2026. It gives 40% off travel to Busan (or a Korail Pass discount), free entry to one of about 35 Busan attractions and discounts at partner shops. Buy it on Klook or Hop&Hop. <a href="before-you-go.html">Details</a>'),
   ("How do I get to Everland?", 'Take a shuttle bus from Seoul (often bundled with tickets), or take the subway to Jeondae-Everland Station on the Yongin EverLine and transfer to the park shuttle.'),
   ("How do I get to Nami Island?", 'Take the train to Gapyeong Station, a short taxi or shuttle to the ferry wharf, then the ferry. Or book a day tour that includes transport. <a href="tours.html">Day tours</a>'),
  ]),
