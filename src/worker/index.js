@@ -107,7 +107,7 @@ export default {
     if (url.pathname === "/api/indexnow" && req.method === "GET") {
       const sm = await (await env.ASSETS.fetch(new Request(url.origin + "/sitemap.xml"))).text();
       const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const r = await fetch("https://api.indexnow.org/indexnow", {
+      const r = await fetch("https://www.bing.com/indexnow", {
         method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
         body: JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList }),
       });
