@@ -8,6 +8,7 @@ import PRODUCTS from "./products.json";
 const KST = 9 * 3600e3;
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
 const FROM = "booking@ktravelkit.com";
+const INDEXNOW_KEY = "cd183977b2674659b8e9ef535561d46f";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -101,6 +102,16 @@ export default {
       const P = PRODUCTS.find((p) => p.slug === url.searchParams.get("item"));
       if (!P) return json({ error: "Unknown product" }, 404);
       return json({ left: await leftMap(env, P), stockPerDay: P.stockPerDay });
+    }
+    // Tell IndexNow search engines (Bing, Yandex, Naver, Seznam) about every URL in the sitemap.
+    if (url.pathname === "/api/indexnow" && req.method === "GET") {
+      const sm = await (await env.ASSETS.fetch(new Request(url.origin + "/sitemap.xml"))).text();
+      const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+      const r = await fetch("https://api.indexnow.org/indexnow", {
+        method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList }),
+      });
+      return json({ submitted: urlList.length, status: r.status, body: (await r.text()).slice(0, 300) });
     }
     if (url.pathname === "/api/book") {
       if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
