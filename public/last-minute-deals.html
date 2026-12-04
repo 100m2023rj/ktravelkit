@@ -57,7 +57,7 @@
 <button class="chip on" data-f="all">All</button><button class="chip" data-f="tour">Tours</button><button class="chip" data-f="beauty">Hair &amp; beauty</button><button class="chip" data-f="hanbok">Hanbok rental</button><button class="chip" data-f="activity">Activities</button>
 </div>
 <div class="tours deals">
-<article class="tour deal" data-cat="tour" data-until="2026-12-04T18:00:00+09:00"><div class="meta"><span class="tag">Tours</span><span class="tag off">−36%</span><span class="tag left">2 cars left</span></div><h3>Private car + driver for the day (up to 8 people)</h3><p>Seoul, Nami Island or Seoraksan · Sat, Dec 5 · you pick the pickup time</p><p class="price"><s>₩220,000</s> <b>from ₩140,000</b></p><p class="cd"></p><div class="partner"><a href="p-seoul-private-car-charter.html" rel="noopener">Book this deal</a></div></article>
+<article class="tour deal" data-cat="tour" data-until="rolling"><div class="meta"><span class="tag">Tours</span><span class="tag off">−36%</span><span class="tag left">Book any day</span></div><h3>Private car + driver for the day (up to 8 people)</h3><p>Seoul, Nami Island, Seoraksan or Gangneung · Any day · you pick the date and pickup time</p><p class="price"><s>₩220,000</s> <b>from ₩140,000</b></p><p class="cd"></p><div class="partner"><a href="p-seoul-private-car-charter.html" rel="noopener">Book this deal</a></div></article>
 </div>
 <p class="empty" hidden><b>🔄 Updating with the latest deals.</b> We're adding deals as fast as we can, ones that will leave you 200% satisfied. New deals are often for the same or next day, so check back soon.</p>
 
@@ -75,8 +75,9 @@
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.deal')),empty=document.querySelector('.empty'),f='all';
 function fmt(ms){var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h>=24?Math.floor(h/24)+'d '+(h%24)+'h ':h+'h ')+m+'m';}
-function tick(){var now=Date.now(),shown=0;cards.forEach(function(c){var left=Date.parse(c.dataset.until)-now,ok=left>0&&(f==='all'||c.dataset.cat===f);
- c.hidden=!ok;if(left>0)c.querySelector('.cd').textContent='Book within '+fmt(left);if(ok)shown++;});empty.hidden=shown>0;}
+function until(c,now){if(c.dataset.until!=='rolling')return Date.parse(c.dataset.until);var k=new Date(now+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),18)-9*36e5;return t>now?t:t+864e5;}
+function tick(){var now=Date.now(),shown=0;cards.forEach(function(c){var left=until(c,now)-now,ok=left>0&&(f==='all'||c.dataset.cat===f);
+ c.hidden=!ok;if(left>0)c.querySelector('.cd').textContent=c.dataset.until==='rolling'?'Book within '+fmt(left)+' for a pickup tomorrow (or any later day)':'Book within '+fmt(left);if(ok)shown++;});empty.hidden=shown>0;}
 document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;tick();});});
 tick();setInterval(tick,30000);})();</script>
 <section class="body"><h2>FAQ</h2><details><summary>What is a last-minute deal?</summary><p>A tour, salon appointment, hanbok rental or activity starting soon that still has empty spots. Because the spot would otherwise go unsold, it is offered at a discount until the booking deadline.</p></details><details><summary>Can I get a refund on a last-minute deal?</summary><p>Often not. Many last-minute deals are non-refundable, so check the rules on the booking page and the weather before you pay.</p></details><details><summary>How often are new deals added?</summary><p>Daily. Deals disappear automatically when their booking deadline passes.</p></details></section>

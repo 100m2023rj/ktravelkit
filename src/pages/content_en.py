@@ -786,9 +786,9 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 # Expired deals (book_by in the past) hide themselves automatically.
 # cat: "tour" | "beauty" | "hanbok" | "activity"
 DEALS = [
-  {"cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island or Seoraksan",
-   "when": "Sat, Dec 5 · you pick the pickup time", "was": 220000, "now": 140000, "from": True, "left": 2, "unit": "cars",
-   "book_by": "2026-12-04T18:00:00+09:00", "url": "p-seoul-private-car-charter.html"},
+  {"cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island, Seoraksan or Gangneung",
+   "when": "Any day · you pick the date and pickup time", "was": 220000, "now": 140000, "from": True,
+   "book_by": "rolling", "url": "p-seoul-private-car-charter.html"},
   # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
   #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
   #  "book_by": "2026-12-03T09:00:00+09:00", "url": "https://..."},
@@ -799,7 +799,8 @@ def _deal(d):
     off = round(100 * (1 - d["now"] / d["was"])) if d.get("was") else 0
     return (f'<article class="tour deal" data-cat="{d["cat"]}" data-until="{d["book_by"]}">'
             f'<div class="meta"><span class="tag">{CAT_NAME[d["cat"]]}</span>' + (f'<span class="tag off">−{off}%</span>' if off else "") +
-            f'<span class="tag left">{d["left"]} {d.get("unit", "spots")} left</span></div><h3>{d["title"]}</h3>'
+            (f'<span class="tag left">{d["left"]} {d.get("unit", "spots")} left</span>' if d.get("left") else '<span class="tag left">Book any day</span>') +
+            f'</div><h3>{d["title"]}</h3>'
             f'<p>{d["where"]} · {d["when"]}</p><p class="price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "") +
             f'<b>{"from " if d.get("from") else ""}₩{d["now"]:,}</b></p><p class="cd"></p>'
             f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
@@ -831,8 +832,9 @@ LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental 
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.deal')),empty=document.querySelector('.empty'),f='all';
 function fmt(ms){var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return (h>=24?Math.floor(h/24)+'d '+(h%24)+'h ':h+'h ')+m+'m';}
-function tick(){var now=Date.now(),shown=0;cards.forEach(function(c){var left=Date.parse(c.dataset.until)-now,ok=left>0&&(f==='all'||c.dataset.cat===f);
- c.hidden=!ok;if(left>0)c.querySelector('.cd').textContent='Book within '+fmt(left);if(ok)shown++;});empty.hidden=shown>0;}
+function until(c,now){if(c.dataset.until!=='rolling')return Date.parse(c.dataset.until);var k=new Date(now+9*36e5),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),18)-9*36e5;return t>now?t:t+864e5;}
+function tick(){var now=Date.now(),shown=0;cards.forEach(function(c){var left=until(c,now)-now,ok=left>0&&(f==='all'||c.dataset.cat===f);
+ c.hidden=!ok;if(left>0)c.querySelector('.cd').textContent=c.dataset.until==='rolling'?'Book within '+fmt(left)+' for a pickup tomorrow (or any later day)':'Book within '+fmt(left);if(ok)shown++;});empty.hidden=shown>0;}
 document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;tick();});});
 tick();setInterval(tick,30000);})();</script>
 """

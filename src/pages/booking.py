@@ -42,7 +42,8 @@ PRODUCTS = [
         "addons": [{"name": "Incheon Airport pickup or drop-off", "price": 90000}],
         "mode": "slots", "open": "06:00", "close": "21:00", "slotMin": 30,
         # Deal dates from the "Deal details" sheet. Booking closes at 18:00 KST the day before.
-        "dates": ["2026-12-05"], "cutoff": "18:00", "leftByDate": {"2026-12-05": 2},
+        # All dates open; booking for a date closes at 18:00 KST the day before.
+        "cutoff": "18:00",
         "leadDays": 0, "horizonDays": 60, "maxPeople": 8, "perGroup": True, "unit": "car",
         "timeLabel": "Pickup time",
         "english": "English or Chinese driver",
@@ -145,7 +146,7 @@ def product_body(p, demo=False):
 <div class="bk-cal-top"><button type="button" id="bk-prev" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" id="bk-next" aria-label="Next month">›</button></div>
 <div class="bk-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
 <div id="bk-days" class="bk-days"></div>
-<p class="bk-legend">{'Deal dates are bookable until 18:00 Korea time the day before. Grey days are not available.' if p.get('cutoff') else 'Grey days are closed or fully booked.'}</p>
+<p class="bk-legend">{'Book any day up to 60 days ahead, until 18:00 Korea time the day before your trip. Grey days are not available.' if p.get('cutoff') else 'Grey days are closed or fully booked.'}</p>
 </div>
 <div id="bk-times-wrap">
 <h2>3. {_e(p.get('timeLabel','Pick a preferred time'))}</h2>
