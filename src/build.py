@@ -120,6 +120,8 @@ def build():
         print(lang, len(mod.PAGES), "pages")
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap) + "\n</urlset>\n")
+    # IndexNow key (Bing, Yandex, Naver, Seznam): https://www.indexnow.org/
+    with open(os.path.join(OUT, "cd183977b2674659b8e9ef535561d46f.txt"), "w", encoding="utf-8") as f: f.write("cd183977b2674659b8e9ef535561d46f")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 
