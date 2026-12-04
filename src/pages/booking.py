@@ -42,8 +42,9 @@ PRODUCTS = [
         "addons": [{"name": "Incheon Airport pickup or drop-off", "price": 90000}],
         "mode": "slots", "open": "06:00", "close": "21:00", "slotMin": 30,
         # Deal dates from the "Deal details" sheet. Booking closes at 18:00 KST the day before.
-        # All dates open; booking for a date closes at 18:00 KST the day before.
-        "cutoff": "18:00",
+        # All dates open. Each date starts with stockPerDay cars; at 18:00 KST the day before it drops to 0.
+        # When a booking is confirmed, lower that date here, e.g. "leftByDate": {"2026-12-10": 1}.
+        "cutoff": "18:00", "stockPerDay": 2, "leftByDate": {},
         "leadDays": 0, "horizonDays": 60, "maxPeople": 8, "perGroup": True, "unit": "car",
         "timeLabel": "Pickup time",
         "english": "English or Chinese driver",
@@ -92,7 +93,7 @@ def _won(n): return "₩{:,}".format(int(n))
 def _public(p):
     keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
             "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople",
-            "addons", "dates", "cutoff", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
+            "addons", "dates", "cutoff", "stockPerDay", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
     return {k: p[k] for k in keys if k in p}
 
 def products_json():

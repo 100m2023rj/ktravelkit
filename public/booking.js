@@ -37,10 +37,17 @@
       return nowKST() >= dl;
     }
 
+    // Cars left on a date: per-date override, else stockPerDay; 0 once the cutoff has passed.
+    function left(d) {
+      if (closed(d)) return 0;
+      var k = iso(d);
+      if (P.leftByDate && k in P.leftByDate) return P.leftByDate[k];
+      return P.stockPerDay == null ? null : P.stockPerDay;
+    }
     function openDay(d) {
       if (P.dates && P.dates.indexOf(iso(d)) < 0) return false;
       if (closed(d)) return false;
-      if (P.leftByDate && P.leftByDate[iso(d)] === 0) return false;
+      if (left(d) === 0) return false;
       if (d < first || d > last) return false;
       if ((P.closedDays || []).indexOf(d.getDay()) >= 0) return false;
       if ((P.blackout || []).indexOf(iso(d)) >= 0) return false;
@@ -88,7 +95,7 @@
       var wrap = $("#bk-times-wrap", root);
       if (P.mode === "date") { wrap.hidden = true; return; }
       var g = $("#bk-times", root); g.innerHTML = "";
-      var lft = P.leftByDate && st.date ? P.leftByDate[st.date] : null;
+      var lft = st.date ? left(fromIso(st.date)) : null;
       $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" + (lft ? " · " + lft + " " + (P.unit || "spot") + (lft > 1 ? "s" : "") + " left" : "") : "Pick a date first";
       if (!st.date) return;
       var now = nowKST(), isToday = st.date === iso(now);
