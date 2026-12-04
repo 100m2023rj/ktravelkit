@@ -1,11 +1,21 @@
 {
-  // Cloudflare Worker that serves the static site in ./public
+  // Cloudflare Worker that serves the static site in ./public plus the booking API (src/worker).
   // The name must match the Worker name in the Cloudflare dashboard.
   "name": "empty-frost-5792",
+  "main": "src/worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ktravelkit-bookings", "database_id": "b43e8a8e-a569-49d5-a440-479653c525a5" }
+  ],
+  "send_email": [
+    { "name": "MAILER", "destination_address": "100m2023rj@gmail.com" }
+  ],
+  "observability": { "enabled": true }
 }

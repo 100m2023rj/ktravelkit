@@ -1,0 +1,64 @@
+[
+ {
+  "slug": "seoul-private-car-charter",
+  "name": "Private car with driver: Seoul, Nami Island, Seoraksan or Gangneung",
+  "options": [
+   {
+    "name": "Seoul City · 4 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 4,
+    "price": 140000,
+    "was": 220000
+   },
+   {
+    "name": "Seoul City · 8 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 8,
+    "price": 170000,
+    "was": 250000
+   },
+   {
+    "name": "Seoul suburbs · 8 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 8,
+    "price": 299000,
+    "was": 379000
+   },
+   {
+    "name": "Nami Island & Alpaca World · 10 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 10,
+    "price": 311300,
+    "was": 391300
+   },
+   {
+    "name": "Seoraksan & Sokcho · 10 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 10,
+    "price": 360800,
+    "was": 440800
+   },
+   {
+    "name": "Gangneung · 10 hours",
+    "dur": "Up to 8 people · price per car",
+    "hours": 10,
+    "price": 380800,
+    "was": 460800
+   }
+  ],
+  "addons": [
+   {
+    "name": "Incheon Airport pickup or drop-off",
+    "price": 90000
+   }
+  ],
+  "mode": "slots",
+  "open": "06:00",
+  "close": "21:00",
+  "cutoff": "18:00",
+  "stockPerDay": 2,
+  "horizonDays": 60,
+  "maxPeople": 8,
+  "perGroup": true
+ }
+]

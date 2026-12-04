@@ -144,6 +144,13 @@
     $("#bk-plus", root).onclick = function () { st.n = Math.min(P.maxPeople || 6, st.n + 1); sum(); };
     $("#bk-go", root).addEventListener("click", function (e) { if (this.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#bk-hint", root).classList.add("shake"); setTimeout(function () { $("#bk-hint", root).classList.remove("shake"); }, 400); } });
     drawOpts(); drawCal(); drawTimes(); drawAddons(); sum();
+    if (P.stockPerDay) {
+      fetch("/api/stock?item=" + encodeURIComponent(P.slug), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d) return; P.leftByDate = d.left || {};
+        if (st.date && left(fromIso(st.date)) === 0) { st.date = null; st.time = null; }
+        drawCal(); drawTimes(); sum();
+      }).catch(function () {});
+    }
   }
 
   /* ---------- Request form ---------- */
@@ -176,9 +183,17 @@
         form.contact.required = ch !== "Email";
       };
     });
+    var live = P && P.stockPerDay;
+    if (live) {
+      $("h1", root).textContent = "Confirm your booking";
+      $(".lead", root).textContent = "Check the details and press Confirm booking. Your car is held right away, and we send the payment link on your messenger.";
+      $(".rq-submit", root).textContent = "Confirm booking";
+      $("#rq-send-note", root).textContent = "Nothing is charged now. We message you the payment link after you confirm.";
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
+      if (live) { sendLive(); return; }
       var id = "KTK-" + iso(nowKST()).replace(/-/g, "").slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       var lines = [
         "Request no.: " + id,
@@ -200,6 +215,37 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       location.href = "mailto:info@ktravelkit.com?subject=" + encodeURIComponent("[Booking request " + id + "] " + form.what.value) + "&body=" + encodeURIComponent(body);
     });
+    function sendLive() {
+      var btn = $(".rq-submit", root), err = $("#rq-err", root);
+      if (!form.contact.value && ch !== "Email") { form.contact.focus(); return; }
+      btn.disabled = true; btn.textContent = "Confirming…"; err.hidden = true;
+      var data = { item: P.slug, opt: +q.get("opt") || 0, add: q.get("add") || "", date: q.get("date") || "", time: q.get("time") || "",
+        people: +form.people.value || 1, name: form.name.value, email: form.email.value, channel: ch, contact: form.contact.value,
+        notes: form.notes.value, website: form.website.value };
+      fetch("/api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.d.ok) throw new Error(res.d.error || "Booking failed");
+          var done = $("#rq-done", root);
+          done.innerHTML = "";
+          done.appendChild(el("div", { class: "rq-check" }, "✓"));
+          done.appendChild(el("h2", null, "Booking received"));
+          var p1 = el("p"); p1.appendChild(document.createTextNode("Booking no. ")); p1.appendChild(el("b", null, res.d.id));
+          p1.appendChild(document.createTextNode(" · " + won(res.d.total) + ". Your car is held. We'll send the payment link on ")); p1.appendChild(el("b", null, ch)); p1.appendChild(document.createTextNode("."));
+          done.appendChild(p1);
+          var ol = el("ol", { class: "rq-steps" });
+          [["Booking held", "Your date is reserved now"], ["Payment link", "Sent on your messenger, usually within a few hours (10:00–20:00 KST)"], ["Driver details", "The day before: car plate and driver contact"], ["Enjoy your day", "Free cancellation up to 24 hours before"]]
+            .forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("small", null, x[1])); ol.appendChild(li); });
+          done.appendChild(ol);
+          done.appendChild(el("p", { class: "bk-sub" }, "Questions? Email info@ktravelkit.com with your booking number."));
+          form.hidden = true; $("#rq-item", root).classList.add("sent"); done.hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+        .catch(function (x) {
+          err.textContent = x.message + (/sold out|closed/.test(x.message) ? "" : " If it keeps failing, email info@ktravelkit.com.");
+          err.hidden = false; btn.disabled = false; btn.textContent = "Confirm booking";
+        });
+    }
     $("#rq-copy", root).onclick = function () {
       var t = $("#rq-copy-text", root); t.hidden = false; t.select();
       try { navigator.clipboard.writeText(t.value); this.textContent = "Copied — paste it into an email to info@ktravelkit.com"; } catch (err) { document.execCommand("copy"); }

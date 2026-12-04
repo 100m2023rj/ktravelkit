@@ -44,7 +44,8 @@ PRODUCTS = [
         # Deal dates from the "Deal details" sheet. Booking closes at 18:00 KST the day before.
         # All dates open. Each date starts with stockPerDay cars; at 18:00 KST the day before it drops to 0.
         # When a booking is confirmed, lower that date here, e.g. "leftByDate": {"2026-12-10": 1}.
-        "cutoff": "18:00", "stockPerDay": 2, "leftByDate": {},
+        # Live stock: bookings are recorded by the Worker (src/worker) in D1 and taken off automatically.
+        "cutoff": "18:00", "stockPerDay": 2,
         "leadDays": 0, "horizonDays": 60, "maxPeople": 8, "perGroup": True, "unit": "car",
         "timeLabel": "Pickup time",
         "english": "English or Chinese driver",
@@ -185,12 +186,14 @@ BOOK_BODY = """
 <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="As on your passport"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
 <fieldset><legend>Where should we confirm?</legend>
-<div class="rq-chs"><button type="button" class="rq-ch on" data-ch="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" class="rq-ch" data-ch="KakaoTalk" aria-pressed="false">KakaoTalk</button><button type="button" class="rq-ch" data-ch="Email" aria-pressed="false">Email</button></div></fieldset>
+<div class="rq-chs"><button type="button" class="rq-ch on" data-ch="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" class="rq-ch" data-ch="KakaoTalk" aria-pressed="false">KakaoTalk</button><button type="button" class="rq-ch" data-ch="LINE" aria-pressed="false">LINE</button><button type="button" class="rq-ch" data-ch="WeChat" aria-pressed="false">WeChat</button><button type="button" class="rq-ch" data-ch="Email" aria-pressed="false">Email</button></div></fieldset>
 <label><span id="rq-contact-label">WhatsApp number or ID</span><input type="text" name="contact" required placeholder="+1 555 000 0000"></label>
 <label>Anything we should know?<textarea name="notes" rows="3" placeholder="e.g. the style you want, hair length, allergies, budget"></textarea></label>
 <p class="bk-sub">Nothing is charged now. Free cancellation up to 24 hours before, unless the shop says otherwise.</p>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<p id="rq-err" class="rq-err" role="alert" hidden></p>
 <button type="submit" class="qp-btn rq-submit">Send booking request</button>
-<p class="bk-sub">Your email app opens with the request filled in; just press send.</p>
+<p class="bk-sub" id="rq-send-note">Your email app opens with the request filled in; just press send.</p>
 </form>
 <div id="rq-done" class="rq-done" hidden>
 <div class="rq-check">✓</div>
@@ -212,7 +215,16 @@ BOOK_BODY = """
 def book_body():
     return BOOK_BODY + products_json()
 
+def write_worker_products(path):
+    """Products with live stock, for the Worker's /api/book and /api/stock (prices are checked server-side)."""
+    keys = ["slug", "name", "options", "addons", "mode", "open", "close", "cutoff", "stockPerDay", "horizonDays", "maxPeople", "perGroup"]
+    live = [{k: p[k] for k in keys if k in p} for p in PRODUCTS if p.get("stockPerDay")]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(live, f, ensure_ascii=False, indent=1)
+
 def pages():
+    import os
+    write_worker_products(os.path.join(os.path.dirname(__file__), "..", "worker", "products.json"))
     out = []
     for p in PRODUCTS:
         o = min(p["options"], key=lambda x: x["price"])
