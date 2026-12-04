@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 3, 2026"
+CHECKED = "Last checked: December 4, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -141,6 +141,8 @@ EVENTS = [
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "About ₩1,000 / hour", "note": "Skates and helmet included. Half the tickets are sold online, half on site.", "link": "activities.html"},
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route.", "link": "winter.html"},
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
+  {"start": "2026-12-17", "end": "2026-12-31", "name": "Seoul Light DDP (winter)", "where": "Dongdaemun Design Plaza (DDP)", "type": "festival", "price": "Free", "note": "Media art projected on DDP's 222 m curved facade every evening, with a New Year countdown on Dec 31. Station: Dongdaemun History & Culture Park.", "link": "winter.html"},
+  {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
@@ -410,7 +412,7 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <h2>2. Money</h2>
 <ul>
 <li>Cards (Visa, Mastercard) work almost everywhere in cities, including taxis and convenience stores.</li>
-<li>Carry some cash for street food, traditional markets and topping up transit cards.</li>
+<li>Carry some cash for street food, traditional markets and topping up transit cards. <a href="money-in-korea.html">Cards, ATMs and where to exchange →</a></li>
 <li>Shopping? Many stores refund the 10% VAT on the spot for foreign visitors. See <a href="save-money.html">Save money</a> for the rules.</li>
 </ul>
 
@@ -849,7 +851,7 @@ TICKETS = head("Attraction tickets in Seoul", "Palaces, observation decks, theme
 <h2>The big ones</h2>
 <div class="scroll"><table><thead><tr><th>Attraction</th><th>What it is</th><th>Tip</th></tr></thead><tbody>
 <tr><td>Gyeongbokgung Palace</td><td>Seoul's grandest Joseon palace</td><td>Free entry in hanbok. Closed Tuesdays. The integrated palace ticket covers five palaces.</td></tr>
-<tr><td>N Seoul Tower</td><td>Observation deck on Namsan mountain</td><td>Go at sunset. The cable car queue is shorter on weekdays.</td></tr>
+<tr><td>N Seoul Tower</td><td>Observation deck on Namsan mountain</td><td><b>Closed January to March 2027 for renovation</b> (the restaurants at the base stay open). Visiting in December? Go at sunset; the cable car queue is shorter on weekdays.</td></tr>
 <tr><td>Seoul Sky (Lotte World Tower)</td><td>Korea's tallest observation deck</td><td>Combo tickets with Lotte World or the aquarium usually save money.</td></tr>
 <tr><td>Lotte World</td><td>Indoor and outdoor theme park in Jamsil</td><td>The indoor half makes it a good winter or rainy-day pick.</td></tr>
 <tr><td>Everland</td><td>Korea's biggest theme park, south of Seoul</td><td>Book a ticket with a shuttle bus. Getting there by public transport takes a while. <a href="everland-q-pass.html">Q-Pass guide &amp; questions →</a></td></tr>
@@ -1516,7 +1518,7 @@ PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only f
 <tr><td colspan="2"><b>Total at the gate</b></td><td class="num"><b>₩99,000</b></td></tr>
 <tr><td colspan="2"><b>48-hour pass</b></td><td class="num"><b>₩70,000</b></td></tr>
 </tbody></table></div>
-<p>Three sights already save about ₩29,000, and anything more you squeeze in is a bonus. If you won't go to a theme park or an observation deck, the pass rarely pays off: most palaces cost ₩3,000 or less and are free in hanbok.</p>
+<p>Three sights already save about ₩29,000, and anything more you squeeze in is a bonus. <b>Note:</b> N Seoul Tower closes for renovation from January to March 2027. In those months, swap it for Seoul Sky or another observation deck on the pass list. If you won't go to a theme park or an observation deck, the pass rarely pays off: most palaces cost ₩3,000 or less and are free in hanbok.</p>
 <h3>Where to buy</h3>
 <ul>
 <li><b>Online</b> (Klook, KKday, Trip.com and others) as a mobile pass or a card you collect in Korea. Online sellers are often a little cheaper than the counter.</li>
@@ -1648,3 +1650,63 @@ _s = [p["slug"] for p in PAGES].index("save-money") + 1
 PAGES.insert(_s, {"slug": "korea-passes", "title": "Korea Tourist Passes 2026–27: Discover Seoul Pass, Busan Pass, K-Tour Pass, Korail Pass & More | K-Travel Kit",
    "desc": "Six passes only foreign visitors can buy in Korea: prices, what's included, gate prices compared, where to buy and how to use each one. Checked December 2026.",
    "body": PASSES, "faq": PASSES_FAQ, "sources": PASSES_SRC})
+
+
+# ── Money guide: cash, cards, ATMs, exchange (added 2026-12-04) ──
+MONEY = head("Money in Korea: cards, cash, ATMs and exchange", "Your card works almost everywhere, but a little cash still matters. Here's how much to carry, where to get won for less, and the ATM and card traps to avoid.") + facts(
+    ("Cards", "Accepted almost everywhere", "Visa and Mastercard are safest"),
+    ("ATM fee", "About ₩3,600–4,000", "per withdrawal, plus your bank's fee"),
+    ("Cash for", "Markets & transit top-ups", "₩50,000–100,000 is plenty")) + """
+<section class="body">
+<h2>Card or cash?</h2>
+<p>Shops, cafés, restaurants, taxis and convenience stores take foreign cards, and many small places take only cards. Bring a Visa or Mastercard as your main card and a second card from another bank in case one is blocked. Tell your bank you're travelling.</p>
+<p>Cash is still handy for:</p>
+<ul>
+<li>street food and traditional market stalls,</li>
+<li>topping up a T-money transit card (most machines and convenience-store counters want won in cash),</li>
+<li>some small family restaurants and guesthouses.</li>
+</ul>
+<p>For most trips, ₩50,000 to ₩100,000 in cash at a time is enough.</p>
+
+<div class="note warn"><b>Always pay in won.</b> When a card terminal or ATM asks whether to charge you in your home currency, pick <b>KRW / won</b>. Paying in your own currency (called DCC) uses the shop's or ATM's exchange rate, which is usually worse than your bank's.</div>
+
+<h2 id="atm">Getting cash from an ATM</h2>
+<ul>
+<li><b>Look for "Global ATM" or "Global" on the machine.</b> Not every Korean ATM takes foreign cards. Bank branches, subway stations, airports and convenience stores (CU, GS25, 7-Eleven) usually have one.</li>
+<li><b>Choose English</b> on the first screen, then the foreign-card or withdrawal menu.</li>
+<li><b>Fees:</b> the ATM operator usually charges a flat fee of about ₩3,600–4,000 per withdrawal, and your own bank may add its own fee. Because the local fee is flat, take out larger amounts less often.</li>
+<li><b>Limits:</b> many machines cap a single withdrawal at around ₩1,000,000, and your card may have a lower daily limit.</li>
+<li>If one ATM refuses your card, try another bank's machine before you call your bank.</li>
+</ul>
+
+<h2 id="exchange">Exchanging cash</h2>
+<div class="scroll"><table><thead><tr><th>Where</th><th>Rate</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Airport bank counters</td><td>Usually the worst</td><td>A small amount to get you into the city</td></tr>
+<tr><td>Licensed money changers in Myeongdong, Hongdae, Itaewon and near Seoul Station</td><td>Usually the best for cash</td><td>Changing larger amounts of USD, JPY, EUR, CNY and other major currencies</td></tr>
+<tr><td>Banks in the city</td><td>Middle</td><td>If you're nearby; bring your passport</td></tr>
+<tr><td><a href="korea-passes.html#wowpass">WOWPASS</a> machines</td><td>Varies by machine</td><td>Changing cash straight onto a prepaid card you can pay with</td></tr>
+</tbody></table></div>
+<p>Compare the rate board for the currency you're selling, use shops with a licence displayed, bring your passport, and count your won at the counter. Skip anyone offering to change money on the street.</p>
+
+<h2>Travel money cards</h2>
+<p>Multi-currency cards from your home country (for example Wise, Revolut and similar cards) let you pay in won at close to the real exchange rate and often include some free ATM withdrawals each month. Check your card's own limits and fees before you fly. In Korea, <a href="korea-passes.html#wowpass">WOWPASS</a> is a prepaid card made for visitors that combines exchange, payments and a T-money transit card.</p>
+
+<h2>Transit cards and cash</h2>
+<p>A T-money card works on subways, buses and many taxis. Plan to top it up with cash at a station machine or convenience store: the official visitor guide says foreign cards can't be used for T-money purchases or top-ups, so keep a few ₩10,000 notes. Apple Wallet's T-money top-ups need a card issued in Korea. See <a href="before-you-go.html">Before you go</a> for transit passes.</p>
+
+<h2>Tax refunds and tipping</h2>
+<p>Shops with a Tax Free sign refund VAT to visitors on purchases of ₩15,000 or more, often instantly at the till; bring your passport. Tipping isn't expected anywhere. More ways to spend less: <a href="save-money.html">how to save money in Korea</a>.</p>
+</section>
+"""
+MONEY_FAQ = [
+  ("Can I use my foreign credit card in Korea?", "Yes. Visa and Mastercard are accepted in almost all shops, restaurants, cafés and taxis. Carry a second card from another bank as a backup, and always choose to pay in won (KRW)."),
+  ("Which ATMs in Korea accept foreign cards?", "Look for machines marked 'Global ATM'. They're in bank branches, subway stations, airports and most convenience stores. Expect a local fee of about ₩3,600–4,000 per withdrawal plus your own bank's fee."),
+  ("Where is the best place to exchange money in Seoul?", "Licensed money changers in Myeongdong, Hongdae and near Seoul Station usually beat the airport. Change only a small amount at the airport."),
+  ("How much cash should I carry in Korea?", "For most travellers ₩50,000–100,000 at a time is enough: for street food, market stalls and topping up a T-money card. Pay by card for everything else."),
+  ("Should I pay in my home currency or in won?", "In won. If a card terminal or ATM offers to charge you in your own currency, decline: its exchange rate is usually worse than your bank's."),
+]
+MONEY_SRC = [("Visit Korea: T-money card", "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663")]
+PAGES.insert([p["slug"] for p in PAGES].index("save-money")+1, {"slug": "money-in-korea",
+  "title": "Money in Korea 2026–27: Cards, Cash, Global ATMs & Where to Exchange | K-Travel Kit",
+  "desc": "How tourists pay in Korea: where cards work, how much cash to carry, Global ATM fees and limits, the best places to exchange money in Seoul, and T-money top-ups.",
+  "body": MONEY, "faq": MONEY_FAQ, "sources": MONEY_SRC})

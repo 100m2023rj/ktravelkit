@@ -14,6 +14,7 @@ FAQ50 = [
  ]),
  ("Money & payments", "💳", [
   ("Should I bring cash or use cards in Korea?", 'Cards work almost everywhere. Keep some cash for street food, market stalls and some small shops.'),
+  ("Which ATMs in Korea take foreign cards?", 'Machines marked "Global ATM", found in bank branches, subway stations, airports and most convenience stores. Expect a flat local fee of about ₩3,600–4,000 per withdrawal plus your own bank\'s fee, and always choose to be charged in won. <a href="money-in-korea.html#atm">Money guide</a>'),
   ("Where should I exchange money?", 'City money changers, for example in Myeongdong, usually give better rates than the banks at the airport. Exchange just a little at the airport if you need cash on arrival.'),
   ("What is WOWPASS?", 'A prepaid card for foreign visitors. It combines currency exchange, card payments and a built-in T-money transit card. Note that the transit balance is separate and is topped up with cash. <a href="korea-passes.html#wowpass">WOWPASS fees and how to use it</a>'),
   ("Do I need to tip in Korea?", 'No. Tipping isn\'t expected at restaurants, cafés, taxis, salons or spas. The price shown is what you pay.'),
@@ -40,6 +41,7 @@ FAQ50 = [
   ("How do I get to Nami Island?", 'Take the train to Gapyeong Station, a short taxi or shuttle to the ferry wharf, then the ferry. Or book a day tour that includes transport. <a href="tours.html">Day tours</a>'),
  ]),
  ("Theme parks & attractions", "🎢", [
+  ("Is N Seoul Tower open in 2027?", 'It closes for renovation from January to March 2027. The restaurants and cafés at the base stay open, and the love-lock fences are being removed. <a href="attraction-tickets.html">Attraction tickets</a>'),
   ("What is Everland's Q-Pass and how do I buy it?", 'Q-Pass is a paid fast-track for popular rides like Safari World and T Express. Buy it in the Everland app or from ticket resellers such as Klook. Prices vary by ride and package. <a href="everland-q-pass.html">Full Q-Pass guide &amp; inquiries →</a>'),
   ("What is Everland's Smart Queue?", 'A free ride reservation system in the Everland app. You book a boarding time instead of standing in line, and must arrive within your time slot or it is canceled. Download the app before you go.'),
   ("Is the Q-Pass worth it?", 'On busy weekends and holidays, often yes for the top rides. On weekdays, the free Smart Queue is usually enough. <a href="everland-q-pass.html">Ask us about your date →</a>'),
