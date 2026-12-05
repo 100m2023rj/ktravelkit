@@ -107,11 +107,13 @@ export default {
     if (url.pathname === "/api/indexnow" && req.method === "GET") {
       const sm = await (await env.ASSETS.fetch(new Request(url.origin + "/sitemap.xml"))).text();
       const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const r = await fetch("https://www.bing.com/indexnow", {
-        method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
-        body: JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList }),
-      });
-      return json({ submitted: urlList.length, status: r.status, body: (await r.text()).slice(0, 300) });
+      const body = JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList });
+      const out = {};
+      for (const ep of ["https://searchadvisor.naver.com/indexnow", "https://yandex.com/indexnow", "https://www.bing.com/indexnow"]) {
+        try { const r = await fetch(ep, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body }); out[ep] = r.status; }
+        catch (e) { out[ep] = String(e).slice(0, 80); }
+      }
+      return json({ submitted: urlList.length, results: out });
     }
     if (url.pathname === "/api/book") {
       if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
