@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 4, 2026"
+CHECKED = "Last checked: December 5, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -358,6 +358,7 @@ DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to
     ("Booking online", "Often cheaper", "than the ticket window")) + DISCLOSE + """
 <section class="body">
 <div class="hub">
+<a class="hub-card" href="ski-korea.html"><span>⛷️</span><b>Skiing</b><small>2026–27 opening dates, resorts near Seoul and ski buses</small></a>
 <a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>Nami Island, DMZ, ski days, and when a private tour is worth it</small></a>
 <a class="hub-card" href="activities.html"><span>⛷️</span><b>Activities</b><small>Ice fishing, cooking and K-pop classes, temple stays</small></a>
 <a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
@@ -506,6 +507,7 @@ WINTER = head("Korea in winter 2026–27", "December to February is cold, bright
 <h3>Ice festivals</h3>
 <p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go.</p>
 <h3>Skiing and snowboarding</h3>
+<p><a href="ski-korea.html">Full ski guide: 2026–27 opening dates, resorts near Seoul and shuttles →</a></p>
 <p>Resorts in Gangwon and Gyeonggi run from roughly December to early March, depending on snow. Day trips with shuttle, lift pass and rental bundled together are popular with first-timers. See <a href="tours.html">Tours</a>.</p>
 <h3>Warming up like a local</h3>
 <p>A <i>jjimjilbang</i> (Korean spa and sauna) is the classic winter refuge: hot pools, heated floors and snacks, often open late.</p>
@@ -557,7 +559,7 @@ WEAR = head("What to wear in Korea, month by month", "Korea has four strong seas
 <li>Hand warmers ("hot packs") — cheap at any convenience store</li>
 <li>Lip balm and moisturiser: winter air is very dry</li>
 </ul>
-<div class="note">Going skiing? You don't need to pack ski gear. Resorts and nearby rental shops rent jackets, pants and equipment, and many day tours include rental.</div>
+<div class="note">Going skiing? See our <a href="ski-korea.html">Korea ski guide</a>. You don't need to pack ski gear. Resorts and nearby rental shops rent jackets, pants and equipment, and many day tours include rental.</div>
 </section>
 """
 WEAR_FAQ = [
@@ -883,7 +885,7 @@ ACTIVITIES = head("Things to do in Korea: activities", "Ski days, ice fishing, c
 <section class="body">
 <h2>Winter favorites</h2>
 <ul>
-<li><b>Skiing and snowboarding.</b> Resorts in Gangwon-do and Gyeonggi-do are an easy day trip. Packages bundle a shuttle, lift pass and rental, and you don't need your own gear. See <a href="winter.html">Winter 2026–27</a>.</li>
+<li><b>Skiing and snowboarding.</b> Resorts in Gangwon-do and Gyeonggi-do are an easy day trip. <a href="ski-korea.html">Ski guide →</a> Packages bundle a shuttle, lift pass and rental, and you don't need your own gear. See <a href="winter.html">Winter 2026–27</a>.</li>
 <li><b>Ice fishing.</b> At the Hwacheon Sancheoneo Ice Festival (Jan 9–31, 2027) you fish through holes in a frozen river. Day tours from Seoul handle the transport.</li>
 <li><b>Ice skating.</b> The outdoor rink at Seoul Plaza opens in winter and is cheap.</li>
 </ul>
@@ -1712,3 +1714,63 @@ PAGES.insert([p["slug"] for p in PAGES].index("save-money")+1, {"slug": "money-i
   "title": "Money in Korea 2026–27: Cards, Cash, Global ATMs & Where to Exchange | K-Travel Kit",
   "desc": "How tourists pay in Korea: where cards work, how much cash to carry, Global ATM fees and limits, the best places to exchange money in Seoul, and T-money top-ups.",
   "body": MONEY, "faq": MONEY_FAQ, "sources": MONEY_SRC})
+
+
+# ── Ski guide (added 2026-12-05) ──
+SKI = head("Skiing in Korea 2026–27: resorts near Seoul, season dates and how to get there", "Which ski resort fits a day trip or an overnight stay, when the slopes open this season, how to get there without a car, and what to bring.") + facts(
+    ("Season", "Late Nov – early Mar", "varies by resort and weather"),
+    ("Closest to Seoul", "Konjiam, Jisan, Elysian Gangchon", "about 1–1.5 hours"),
+    ("Biggest", "Mona Yongpyong, High1", "best as an overnight trip")) + """
+<section class="body">
+<h2>2026–27 season: opening dates</h2>
+<p>An early cold spell let the big Gangwon resorts open in late November. Resorts nearer Seoul open through December. Dates below come from resort announcements reported in Korean media; snowmaking and weather can still change them, so check the resort's own site before you go.</p>
+<div class="scroll"><table><thead><tr><th>Resort</th><th>Where</th><th>From Seoul</th><th>2026–27 season</th></tr></thead><tbody>
+<tr><td>Mona Yongpyong</td><td>Pyeongchang, Gangwon</td><td>~2.5 h by bus, or KTX to Jinbu</td><td>Open since Nov 22</td></tr>
+<tr><td>High1</td><td>Jeongseon, Gangwon</td><td>~3–4 h</td><td>Open since Nov 24, planned until Mar 21, 2027</td></tr>
+<tr><td>Alpensia</td><td>Pyeongchang, Gangwon</td><td>~2.5 h by bus, or KTX to Pyeongchang</td><td>Planned from Nov 28</td></tr>
+<tr><td>Vivaldi Park</td><td>Hongcheon, Gangwon</td><td>~1.5–2 h</td><td>Late November, planned until Mar 1, 2027</td></tr>
+<tr><td>Elysian Gangchon</td><td>Chuncheon, Gangwon</td><td>~1–1.5 h (ITX train to Baegyang-ri)</td><td>Planned from Dec 4</td></tr>
+<tr><td>Oak Valley</td><td>Wonju, Gangwon</td><td>~1.5 h</td><td>Planned from Dec 11, until about Feb 20</td></tr>
+<tr><td>Konjiam</td><td>Gwangju, Gyeonggi</td><td>~1 h</td><td>Mid-December (target: second week)</td></tr>
+<tr><td>Jisan Forest</td><td>Icheon, Gyeonggi</td><td>~1 h</td><td>Not announced yet; usually early December</td></tr>
+</tbody></table></div>
+
+<h2>Day trip or overnight?</h2>
+<ul>
+<li><b>First time on skis, one free day:</b> pick a resort near Seoul (Konjiam, Jisan, Elysian Gangchon or Vivaldi Park). Less time on the bus means more time on the snow.</li>
+<li><b>You ski already and want long runs:</b> Mona Yongpyong or High1 have the most slopes. Go for at least one night.</li>
+<li><b>Mixed group with kids or non-skiers:</b> Vivaldi Park and Alpensia have sledding areas and indoor facilities nearby.</li>
+</ul>
+
+<h2>Getting there without a car</h2>
+<ul>
+<li><b>Ski shuttle buses</b> run daily in season from central Seoul (for example Hongdae, Myeongdong and Dongdaemun) to Yongpyong, Alpensia, High1 and other resorts. Some lines also run from Incheon Airport. Book a seat ahead online.</li>
+<li><b>Ski packages</b> bundle the shuttle with a lift pass, clothing and equipment rental, and optional lessons. They're the simplest option for a first ski day.</li>
+<li><b>Train:</b> the KTX reaches Jinbu (for Yongpyong) and Pyeongchang (for Alpensia) in about two hours from Seoul. Check how you'll get from the station to the slopes: some resort shuttles are for hotel guests only.</li>
+<li><b>Private car:</b> handy for a group of 4–8 with luggage and gear. See our <a href="p-seoul-private-car-charter.html">private car with driver</a>.</li>
+</ul>
+""" + tour("Ski or snowboard day trip from Seoul", ["Full day", "Beginners welcome", "Dec – early Mar"],
+    "Shuttle, lift pass, clothing and equipment rental in one booking, with optional lessons in English. Compare what each package includes before you book.", links=TOUR_LINKS["Ski"]) + """
+<h2>What to bring and what to rent</h2>
+<ul>
+<li><b>Rent:</b> skis or a board, boots, poles, helmets, and ski jackets and pants are easy to rent at the resort or nearby shops.</li>
+<li><b>Bring:</b> gloves, goggles, a hat or neck warmer and warm socks. For hygiene reasons many rental shops don't rent these; you can also buy them on site.</li>
+<li><b>Insurance:</b> check that your travel insurance covers skiing and snowboarding.</li>
+<li><b>Lift passes</b> are sold by the hour (for example 4 or 8 hours) as well as by the day. Online and package prices are usually below the window price.</li>
+</ul>
+<p>Other winter ideas: <a href="winter.html">Korea in winter</a>, <a href="tours.html">day tours from Seoul</a> and <a href="activities.html">things to do</a>.</p>
+</section>
+""" + DISCLOSE
+SKI_FAQ = [
+  ("When is ski season in Korea?", "Roughly late November to early March. In 2026–27, Mona Yongpyong and High1 opened in late November; resorts near Seoul open through December. Exact dates depend on the resort and the weather."),
+  ("What is the closest ski resort to Seoul?", "Konjiam and Jisan Forest in Gyeonggi Province are about an hour from Seoul. Elysian Gangchon and Vivaldi Park are about 1 to 2 hours away."),
+  ("Can I go skiing from Seoul as a day trip?", "Yes. Daily ski shuttle buses and ski packages leave central Seoul in the morning and come back in the evening, often with rental and lift pass included."),
+  ("Do I need to bring ski gear to Korea?", "No. You can rent equipment and ski clothing at the resorts. Bring your own gloves and goggles, because many shops don't rent them."),
+  ("Can beginners take ski lessons in English?", "Yes, at the main resorts and through many ski packages, but book ahead because English-speaking instructors are limited."),
+]
+SKI_SRC = [("Gukje News: 2026–27 ski resort opening dates (Korean)", "https://www.gukjenews.com/news/articleView.html?idxno=3758269"),
+           ("Wikitree: 2026–27 ski season schedule (Korean)", "https://www.wikitree.co.kr/articles/1176293")]
+PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "ski-korea",
+  "title": "Skiing in Korea 2026–27: Ski Resorts Near Seoul, Season Dates & Shuttles | K-Travel Kit",
+  "desc": "Korea ski season 2026–27: opening dates for Yongpyong, High1, Vivaldi Park, Konjiam and more, day trip vs overnight, ski buses from Seoul, rental and what to bring.",
+  "body": SKI, "faq": SKI_FAQ, "sources": SKI_SRC})
