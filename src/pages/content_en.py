@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 5, 2026"
+CHECKED = "Last checked: December 6, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -435,6 +435,7 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 <tr><td>Taxi from the rank</td><td>About 1 hour</td><td>Late arrivals, small groups</td></tr>
 <tr><td>Pre-booked private transfer</td><td>About 1 hour, door to door</td><td>Families, lots of luggage, late-night flights</td></tr>
 </tbody></table></div>
+<p><a href="incheon-airport-to-seoul.html">Full airport guide: late-night buses after the last train, taxi night rates and which terminal you land at →</a></p>
 <p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name. For example, Welcome Pickups lists Incheon to central Seoul from about €98 (more at night), for up to 3 people in a sedan.</p>
 """ + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
 
@@ -1774,3 +1775,71 @@ PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "ski-kor
   "title": "Skiing in Korea 2026–27: Ski Resorts Near Seoul, Season Dates & Shuttles | K-Travel Kit",
   "desc": "Korea ski season 2026–27: opening dates for Yongpyong, High1, Vivaldi Park, Konjiam and more, day trip vs overnight, ski buses from Seoul, rental and what to bring.",
   "body": SKI, "faq": SKI_FAQ, "sources": SKI_SRC})
+
+
+# ── Incheon Airport to Seoul guide (added 2026-12-06) ──
+AIRPORT = head("Incheon Airport to Seoul: train, bus, taxi and late-night options (2026–27)", "How to get from Incheon Airport (ICN) into Seoul at any hour: which terminal you'll land at, AREX train vs airport bus vs taxi, and what still runs after midnight.") + facts(
+    ("Fastest", "AREX Express", "43–51 min, ₩13,000"),
+    ("Cheapest", "AREX all-stop", "about ₩4,750–5,350"),
+    ("After midnight", "Night buses N6000–N6703", "₩17,000–18,000")) + """
+<section class="body">
+<h2>Which terminal?</h2>
+<p>Incheon has two passenger terminals about 20 minutes apart by the free shuttle. <b>Terminal 2</b> serves Korean Air, Asiana Airlines (since January 2026), Jin Air and the other SkyTeam airlines. Most other airlines use <b>Terminal 1</b>. Your ticket or the airline's app shows your terminal; check it again before you fly home.</p>
+
+<h2>Your options at a glance</h2>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Time to central Seoul</th><th>Adult fare</th><th>Best for</th></tr></thead><tbody>
+<tr><td>AREX Express train</td><td>43 min (T1) / 51 min (T2), non-stop to Seoul Station</td><td>₩13,000</td><td>Daytime arrivals, hotels near Seoul Station</td></tr>
+<tr><td>AREX all-stop train</td><td>About 1 hour, via Gimpo Airport and Hongik Univ.</td><td>About ₩4,750 (T1) / ₩5,350 (T2) with T-money</td><td>Budget, Hongdae hotels</td></tr>
+<tr><td>Airport limousine bus</td><td>60–90 min depending on traffic</td><td>₩17,000–18,000</td><td>Big suitcases, hotels near a bus stop</td></tr>
+<tr><td>Late-night bus</td><td>70–90 min</td><td>₩17,000–18,000</td><td>Arrivals after the last train</td></tr>
+<tr><td>Taxi</td><td>About 1 hour</td><td>Meter plus tolls; more at night</td><td>Late arrivals, 2–4 people</td></tr>
+<tr><td>Private transfer</td><td>About 1 hour, door to door</td><td>Fixed price</td><td>Families, groups, lots of luggage</td></tr>
+</tbody></table></div>
+
+<h2 id="late-night">Landing late: what still runs after midnight</h2>
+<p>AREX trains stop around midnight, so check the last train before you land. After that, four late-night airport buses run to Seoul:</p>
+<div class="scroll"><table><thead><tr><th>Bus</th><th>Main stops in Seoul</th><th>Adult fare</th></tr></thead><tbody>
+<tr><td>N6000</td><td>Gangnam Express Bus Terminal (via Songjeong and Yeomchang)</td><td>₩17,000</td></tr>
+<tr><td>N6002</td><td>Hongdae, Gwanghwamun, Heunginjimun (Dongdaemun), Cheongnyangni</td><td>₩17,000</td></tr>
+<tr><td>N6701</td><td>Mapo, Seoul Station, Euljiro, Dongdaemun Design Plaza (DDP)</td><td>₩18,000</td></tr>
+<tr><td>N6703</td><td>COEX, Lotte World (Jamsil), Gangbyeon, Gwangnaru</td><td>₩18,000</td></tr>
+</tbody></table></div>
+<ul>
+<li>Buy tickets at the bus ticket booths or machines in arrivals. For N6701 and N6703 you can also reserve a seat in the <b>Tmoney GO</b> app, which is worth doing because seats can sell out.</li>
+<li>Night buses run only a few times a night, so check the departure times for your terminal on the airport's website before you fly.</li>
+</ul>
+
+<h2 id="taxi">Taxis and night rates</h2>
+<ul>
+<li>Use the official taxi rank outside arrivals. Regular taxis are the cheapest; deluxe (black) and large taxis cost more.</li>
+<li>Seoul taxis add a night surcharge: <b>20% from 22:00 to 23:00 and 02:00 to 04:00, and 40% from 23:00 to 02:00</b>.</li>
+<li>Expressway tolls are added to the meter and paid by the passenger.</li>
+<li>Apps such as K.Ride or Uber let you pay with a foreign card. See <a href="tips.html">local tips</a>.</li>
+</ul>
+
+<h2>Private transfer</h2>
+<p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name, which helps most after a late landing or with kids and luggage.</p>
+""" + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
+<p>Travelling as a group of up to 8? Our <a href="p-seoul-private-car-charter.html">private car with driver</a> can add an Incheon Airport pickup or drop-off to a day of sightseeing.</p>
+
+<h2>Before you leave the airport</h2>
+<ul>
+<li><b>Get connected:</b> pick up your SIM or switch on your eSIM. See <a href="before-you-go.html">Before you go</a>.</li>
+<li><b>Get a transit card:</b> buy a T-money card at a convenience store or the station and top it up with cash. Compare passes in <a href="korea-passes.html">Korea tourist passes</a>.</li>
+<li><b>Cash:</b> exchange only a little at the airport. See <a href="money-in-korea.html">Money in Korea</a>.</li>
+</ul>
+</section>
+""" + DISCLOSE
+AIRPORT_FAQ = [
+  ("What is the fastest way from Incheon Airport to Seoul?", "The AREX Express train: 43 minutes from Terminal 1 or 51 minutes from Terminal 2, non-stop to Seoul Station, for ₩13,000."),
+  ("How do I get from Incheon Airport to Seoul after midnight?", "Take a late-night airport bus (N6000, N6002, N6701 or N6703, ₩17,000–18,000) or a taxi. AREX trains stop around midnight."),
+  ("How much is a taxi from Incheon Airport to Seoul at night?", "You pay the meter plus expressway tolls. Seoul taxis add 20% from 22:00 to 23:00 and 02:00 to 04:00, and 40% from 23:00 to 02:00."),
+  ("Which terminal does Asiana use at Incheon?", "Terminal 2, together with Korean Air and Jin Air, since January 2026. Check your ticket, because terminals can change."),
+  ("Can I reserve a seat on the Incheon night bus?", "Yes for N6701 and N6703, in the Tmoney GO app. Other routes sell tickets at the booths and machines in arrivals."),
+]
+AIRPORT_SRC = [("Incheon Airport: late-night buses to Seoul", "https://www.airport.kr/ap_en/1507/subview.do"),
+               ("Seoul Metropolitan Government: taxi fares", "https://news.seoul.go.kr/traffic/archives/1659")]
+PAGES.insert([p["slug"] for p in PAGES].index("before-you-go")+1, {"slug": "incheon-airport-to-seoul",
+  "title": "Incheon Airport to Seoul 2026–27: AREX, Bus, Taxi & Late-Night Options | K-Travel Kit",
+  "desc": "Getting from Incheon Airport to Seoul: AREX express vs all-stop, airport limousine buses, late-night buses N6000–N6703 (₩17,000–18,000), taxi night surcharges and T1 vs T2.",
+  "body": AIRPORT, "faq": AIRPORT_FAQ, "sources": AIRPORT_SRC})
