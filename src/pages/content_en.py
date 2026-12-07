@@ -1158,6 +1158,10 @@ def _home_events():
     return out + "</div>"
 
 HOME = """<div class="home">
+<aside class="home-ad" aria-label="Advertisement">
+<div class="ad" data-slot="home-side"></div>
+<a class="ad-house" href="contact.html"><span class="hk">Advertise here</span><b>Reach travelers planning a Korea trip</b><span>Tours, beauty, food and stays: list your business on K-Travel Kit.</span><span class="ad-go">Contact us →</span></a>
+</aside>
 <section class="hcard hc-dests">
 """ + _band("Seoul · Busan · Jeju", "Where are you going?", "Compare all three →", "destinations.html", "h1") + """
 <div class="hc-body"><p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
