@@ -308,7 +308,7 @@ def _feed():
 
 def _dcards(items):
     return '<div class="dest-grid">' + "".join(
-        f'<a class="dest-card" href="{h}" style="--c1:{c1};--c2:{c2}"><b>{t}</b><small>{d}</small></a>' for h, t, d, c1, c2 in items) + "</div>\n"
+        f'<a class="dest-card" href="{h}" style="--c1:{c1};--c2:{c2}"><img src="img/{h[:-5]}.jpg" alt="" loading="lazy" decoding="async"><span class="dc-t"><b>{t}</b><small>{d}</small></span></a>' for h, t, d, c1, c2 in items) + "</div>\n"
 
 DEST_CARDS = [
     ("seoul.html", "Seoul", "Palaces, food alleys, K-beauty and nightlife in the capital", "#1f3b73", "#c8102e"),
@@ -316,10 +316,16 @@ DEST_CARDS = [
     ("jeju.html", "Jeju", "Volcanic island: Hallasan, sunrise peak, coastal trails and tangerines", "#1f6b3a", "#f29b30"),
 ]
 
-HOME = """<div class="snow" aria-hidden="true">""" + "".join(f'<i style="--x:{(i*37)%100}%;--d:{6+(i*7)%9}s;--s:{4+(i*3)%6}px;--o:{0.35+((i*13)%50)/100}"></i>' for i in range(28)) + """</div>
-<section class="tagline"><h1>Best-value Korea, <span>picked by locals.</span></h1>
-<p>Great food, experiences and beauty at local prices, with prices shown up front and no tourist traps.</p></section>
-<section class="dests"><div class="sec-head"><h2 class="section-title">🗺️ Destinations</h2><a href="destinations.html">Compare →</a></div>
+HOME = """<section class="hx">
+<img class="hx-img" src="img/hero.jpg" alt="Hanok rooftops in Bukchon, Seoul, with N Seoul Tower in the distance" fetchpriority="high">
+<div class="hx-in"><h1>Best-value Korea, picked by locals.</h1>
+<p>Seoul, Busan and Jeju: what to see, what it really costs, and how to book it. Prices up front, no tourist traps.</p>
+<form class="hx-search" action="index.html" role="search"><input type="search" name="q" placeholder="Search food, tickets, spa, K-ETA" aria-label="Search the site" autocomplete="off"><button type="submit">Search</button></form>
+</div></section>
+<nav class="quick" aria-label="Start here">
+<a href="e-arrival-card.html" style="--l:#0052a4">e-Arrival Card</a><a href="k-eta-2027.html" style="--l:#00a84d">K-ETA</a><a href="incheon-airport-to-seoul.html" style="--l:#ef7c1c">Airport to Seoul</a><a href="money-in-korea.html" style="--l:#996cac">Money</a><a href="before-you-go.html" style="--l:#00a5de">eSIM &amp; apps</a><a href="korea-passes.html" style="--l:#cd7c2f">Passes</a><a href="emergency.html" style="--l:#d0362c">Emergency</a>
+</nav>
+<section class="dests"><div class="sec-head"><h2 class="section-title">Where to go</h2><a href="destinations.html">Compare all three</a></div>
 """ + _dcards(DEST_CARDS) + """</section>
 <section id="cats">
 """ + _main3() + """
@@ -328,7 +334,7 @@ HOME = """<div class="snow" aria-hidden="true">""" + "".join(f'<i style="--x:{(i
 <a class="lm-hero" href="last-minute-deals.html">
 <span class="lm-ic">⏰</span>
 <span class="lm-txt"><em>Big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
-<span class="lm-go">See deals →</span>
+<span class="lm-go">See deals</span>
 </a>
 <section class="fly">
 <h2 class="section-title">✈️ Before you fly</h2>
@@ -361,7 +367,8 @@ var alias={kfood:'eat food restaurant korean bbq',do:'tour day trip dmz nami act
 function key(el){var a=el.matches('a')?el:el.querySelector('a');return a.getAttribute('href').replace('.html','');}
 function f(v){v=(v||'').trim().toLowerCase();var n=0;t.forEach(function(el){var k=key(el);var txt=(el.textContent+' '+(alias[k]||'')).toLowerCase();var ok=!v||txt.indexOf(v)>-1;el.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)document.getElementById('cats').scrollIntoView();}
 var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('.hsearch input');if(q){inp.value=q;f(q);}
-inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
+inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});
+var hx=document.querySelector('.hx-search');if(hx){var hi=hx.querySelector('input');if(q)hi.value=q;hx.addEventListener('submit',function(e){e.preventDefault();inp.value=hi.value;f(hi.value)});}})();</script>
 """
 
 DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + booking.cards("do") + booking.ask_box("Hanbok rental", "Want us to book a class, hanbok or ticket?") + facts(

@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """K-Travel Kit static site generator.
 English lives at the site root; Chinese and Japanese will go in /zh-hant/, /zh-hans/, /ja/ later.
@@ -56,15 +57,14 @@ def head(p, lang):
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{a}style.css">
 <!-- AdSense: paste Google's <script async src="https://pagead2.googlesyndication.com/..."> here after approval -->
 <!-- Search Console / Naver verification meta tags go here -->
 {ld}</head>
 <body class="holiday">
-<a class="holiday-strip" href="whats-on.html"><span>🎄 Happy holidays from Korea</span><span class="hs-more">Christmas markets, light festivals &amp; winter deals →</span></a>
+<a class="holiday-strip" href="whats-on.html"><span>Winter in Korea</span><span class="hs-more">Christmas markets, light festivals &amp; winter deals →</span></a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
 <a class="city" href="index.html#cats">Korea ▾</a>
@@ -73,11 +73,11 @@ def head(p, lang):
 <nav class="topnav">{nav}</nav>
 </div></header>
 <nav class="tabbar" aria-label="Main">
-<a href="index.html"{' aria-current="page"' if p["slug"]=="index" else ""}><span>🏠</span>Home</a>
-<a href="destinations.html"{' aria-current="page"' if p["slug"] in ("destinations","seoul","busan","jeju","seoul-neighborhoods") else ""}><span>🗺️</span>Places</a>
-<a href="interests.html"{' aria-current="page"' if p["slug"]=="interests" else ""}><span>🎟️</span>Interests</a>
-<a href="plan-a-trip.html"{' aria-current="page"' if p["slug"]=="plan-a-trip" else ""}><span>🧳</span>Plan</a>
-<a href="emergency.html" class="sos"{' aria-current="page"' if p["slug"]=="emergency" else ""}><span>🆘</span>SOS</a>
+<a href="index.html"{' aria-current="page"' if p["slug"]=="index" else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="destinations.html"{' aria-current="page"' if p["slug"] in ("destinations","seoul","busan","jeju","seoul-neighborhoods") else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Places</a>
+<a href="interests.html"{' aria-current="page"' if p["slug"]=="interests" else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Interests</a>
+<a href="plan-a-trip.html"{' aria-current="page"' if p["slug"]=="plan-a-trip" else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>Plan</a>
+<a href="emergency.html" class="sos"{' aria-current="page"' if p["slug"]=="emergency" else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>SOS</a>
 </nav>
 <main class="wrap">
 """
@@ -94,6 +94,10 @@ def foot(lang):
 </div></footer>
 <script src="{c['asset']}fx.js" defer></script>
 """
+
+_EMO = re.compile("[\U0001F000-\U0001FAFF\u2600-\u2712\u2714-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F\u200D]+ ?")
+def noemoji(h):
+    return _EMO.sub("", h)
 
 def build():
     sitemap = []
@@ -112,7 +116,7 @@ def build():
                          '<a href="contact.html">More ways to reach us</a></div></section>\n')
             if p.get("sources"):
                 body += '<section class="sources body"><b>Official sources</b><ul>' + "".join(f'<li><a href="{u}" rel="noopener">{t}</a></li>' for t, u in p["sources"]) + "</ul></section>\n"
-            html = head(p, lang) + body + foot(lang) + "</body>\n</html>\n"
+            html = noemoji(head(p, lang) + body + foot(lang) + "</body>\n</html>\n")
             with open(os.path.join(outdir, p["slug"] + ".html"), "w", encoding="utf-8") as f:
                 f.write(html)
             if p["slug"] != "404" and not p.get("noindex"):
