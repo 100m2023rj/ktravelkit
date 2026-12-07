@@ -23,5 +23,7 @@
     // Customer emails (booking vouchers). Needs Workers Paid + ktravelkit.com onboarded to Email Sending.
     { "name": "SENDER" }
   ],
+  // PayPal: "sandbox" = test keys/test money. Delete this line (or set "live") when the Live keys are in.
+  "vars": { "PAYPAL_ENV": "sandbox" },
   "observability": { "enabled": true }
 }
