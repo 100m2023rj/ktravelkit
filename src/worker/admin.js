@@ -38,7 +38,7 @@ async function putContent(env, key, value) {
 
 // ---------- validation ----------
 const SLUG = /^[a-z0-9][a-z0-9-]{1,59}$/, DATE = /^\d{4}-\d{2}-\d{2}$/, HM = /^\d{2}:\d{2}$/;
-const int = (x, lo = 0, hi = 1e9) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+const int = (x, lo = 0, hi = 1e9) => { if (x === null || x === undefined || x === "") return null; const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
 const str = (x, max = 2000) => String(x ?? "").trim().slice(0, max);
 function checkProducts(list) {
   if (!Array.isArray(list)) throw "상품 목록 형식이 잘못됐어요";
@@ -48,18 +48,23 @@ function checkProducts(list) {
     if (!SLUG.test(slug)) throw `${i + 1}번째 상품의 주소(slug)는 영어 소문자·숫자·-만 쓸 수 있어요`;
     if (seen.has(slug)) throw `주소 "${slug}"가 두 번 쓰였어요`; seen.add(slug);
     if (!str(p.name)) throw `${slug}: 상품 이름을 입력하세요`;
-    const options = (p.options || []).map((o) => ({ name: str(o.name, 120), dur: str(o.dur, 120), hours: int(o.hours, 0, 24) || 0, price: int(o.price), ...(int(o.was) ? { was: int(o.was) } : {}) }))
-      .filter((o) => o.name);
+    const types = (p.types || []).map((t) => ({ name: str(t.name, 40), note: str(t.note, 60) })).filter((t) => t.name).slice(0, 6);
+    const options = (p.options || []).map((o) => {
+      const base = { name: str(o.name, 120), dur: str(o.dur, 120), hours: int(o.hours, 0, 24) || 0, price: int(o.price), ...(int(o.was) ? { was: int(o.was) } : {}) };
+      if (types.length > 1) { base.prices = types.map((_, i) => int((o.prices || [])[i] ?? (i ? null : o.price))); base.price = base.prices[0]; }
+      return base;
+    }).filter((o) => o.name);
+    if (types.length > 1 && options.some((o) => o.prices.some((x) => x == null))) throw `${slug}: 가격 종류마다 금액을 모두 입력하세요`;
     if (!options.length || options.some((o) => o.price == null)) throw `${slug}: 옵션과 가격을 하나 이상 입력하세요`;
     const out = {
       slug, cat: ["do", "glow", "eat"].includes(p.cat) ? p.cat : "do", sub: str(p.sub, 80), name: str(p.name, 160), partner: str(p.partner, 120),
       area: str(p.area, 120), station: str(p.station, 120), badge: str(p.badge, 40), tint: str(p.tint, 20) || "#eef2f5", photo: str(p.photo, 500),
       photo_credit: str(p.photo_credit, 500), english: str(p.english, 60) || "English OK", about: str(p.about, 3000),
       good: (p.good || []).map((g) => str(g, 300)).filter(Boolean), details: (p.details || []).map((u) => str(u, 500)).filter(Boolean),
-      options, addons: (p.addons || []).map((a) => ({ name: str(a.name, 120), price: int(a.price) })).filter((a) => a.name && a.price != null),
+      types: types.length > 1 ? types : [], options, addons: (p.addons || []).map((a) => ({ name: str(a.name, 120), price: int(a.price) })).filter((a) => a.name && a.price != null),
       mode: p.mode === "date" ? "date" : "slots", open: HM.test(p.open) ? p.open : "09:00", close: HM.test(p.close) ? p.close : "18:00",
       slotMin: int(p.slotMin, 5, 240) || 60, lastStartBeforeClose: int(p.lastStartBeforeClose, 0, 1440) || 0, leadDays: int(p.leadDays, 0, 365) || 0, horizonDays: int(p.horizonDays, 1, 730) || 60,
-      maxPeople: int(p.maxPeople, 1, 500) || 6, perGroup: !!p.perGroup, unit: str(p.unit, 20), timeLabel: str(p.timeLabel, 80), pay: str(p.pay, 200),
+      maxPeople: int(p.maxPeople, 1, 500) || 6, perGroup: types.length > 1 ? false : !!p.perGroup, unit: str(p.unit, 20), timeLabel: str(p.timeLabel, 80), pay: str(p.pay, 200),
       weekdays: (p.weekdays || []).map((d) => int(d, 0, 6)).filter((d) => d != null),
       startDate: DATE.test(p.startDate) ? p.startDate : "", endDate: DATE.test(p.endDate) ? p.endDate : "",
       closedDates: (p.closedDates || []).filter((d) => DATE.test(d)),

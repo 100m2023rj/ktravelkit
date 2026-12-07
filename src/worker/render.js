@@ -10,7 +10,7 @@ const CITY = { seoul: "Seoul", busan: "Busan", jeju: "Jeju" };
 
 const PUBLIC_KEYS = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose", "slots",
   "closedDays", "blackout", "closedDates", "weekdays", "startDate", "endDate", "leadDays", "horizonDays", "maxPeople", "addons", "dates",
-  "cutoff", "cutoffDays", "stockPerDay", "perGroup", "unit", "timeLabel", "pay"];
+  "cutoff", "cutoffDays", "stockPerDay", "perGroup", "unit", "timeLabel", "pay", "types"];
 export function publicProduct(p) { const o = {}; for (const k of PUBLIC_KEYS) if (p[k] !== undefined && p[k] !== null && p[k] !== "") o[k] = p[k]; return o; }
 export const jsonScript = (id, data) => `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 

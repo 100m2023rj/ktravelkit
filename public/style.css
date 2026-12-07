@@ -909,3 +909,9 @@ body.holiday .body .ch-chips a,.ch-chips a{background:rgba(255,255,255,.16);colo
 body.pg-seoul .page-head,body.pg-busan .page-head,body.pg-jeju .page-head{background:none;border:0;box-shadow:none;border-radius:0;padding:22px 0 0;margin-top:6px;color:#1d1416}
 body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{display:none}
 body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head h1{color:#1d1416;font-size:clamp(32px,4.6vw,52px)}
+/* ticket types (Adult / Child) on product pages */
+.bk-people:has(.bk-types){display:block}
+.bk-types{display:grid;gap:8px;margin-top:8px}
+.bk-type{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--rule,#e4e7eb);border-radius:14px;background:#fff}
+.bk-type b{display:block}
+.bk-type small{color:var(--mute,#5d6672);font-size:14px}

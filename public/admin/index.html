@@ -122,6 +122,7 @@ function migrate(p) {
   if (!p.closedDates && p.blackout) p.closedDates = p.blackout.slice();
   if (p.cutoffDays == null && p.cutoff) p.cutoffDays = 1;
   if (p._saved === undefined) p._saved = !!p.slug;
+  p.types = p.types || [];
   p.weekdays = p.weekdays || [0, 1, 2, 3, 4, 5, 6]; p.closedDates = p.closedDates || []; p.details = p.details || []; p.good = p.good || []; p.addons = p.addons || [];
   return p;
 }
@@ -161,6 +162,7 @@ function productList(onPick) {
     return '<button data-i="' + i + '" class="' + (i === sel ? "on" : "") + '"><b>' + esc(p.name || "(이름 없음)") + '</b><small>' + esc(p.slug) + (p.hidden ? " · 숨김" : "") + '</small></button>';
   }).join("") + '</div>';
 }
+function TY(p) { return p.types && p.types.length > 1; }
 function field(label, key, val, type, hint) {
   return '<label>' + label + (type === "textarea" ? '<textarea data-k="' + key + '">' + esc(val) + '</textarea>' : '<input data-k="' + key + '" type="' + (type || "text") + '" value="' + esc(val) + '">') + (hint ? '<span class="hint">' + hint + '</span>' : "") + '</label>';
 }
@@ -181,10 +183,16 @@ function drawProducts(v) {
   h += '<div class="card"><h2>가격</h2><div class="grid">'
     + '<label class="inline"><input type="checkbox" data-k="perGroup"' + (p.perGroup ? " checked" : "") + '> 그룹·차량당 가격 (체크 안 하면 1인당)</label>'
     + field("단위", "unit", p.unit, "text", "예: car, ticket (비우면 단위 없음)") + field("1회 최대 인원", "maxPeople", p.maxPeople, "number") + '</div>'
-    + '<h3>옵션</h3><table><tr><th>옵션 이름</th><th>설명</th><th>소요(시간)</th><th>판매가</th><th>정가(선택)</th><th></th></tr>'
+    + '<h3>가격 종류</h3><p class="hint">성인·어린이처럼 사람마다 가격이 다르면 2개 이상 넣으세요. 1개 이하면 옵션마다 가격 하나만 써요. 종류가 있으면 손님이 종류별로 인원을 골라요.</p>'
+    + '<table><tr><th>이름 (영어)</th><th>설명 (예: 13세 이상)</th><th></th></tr>' + p.types.map(function (t, i) {
+      return '<tr data-ty="' + i + '"><td><input data-tk="name" value="' + esc(t.name) + '"></td><td><input data-tk="note" value="' + esc(t.note) + '"></td><td><button class="btn sm danger" data-tdel>✕</button></td></tr>';
+    }).join("") + '</table><p><button class="btn sm" id="addT">+ 가격 종류</button> ' + (p.types.length ? "" : '<button class="btn sm" id="addAC">성인 / 어린이로 시작</button>') + '</p>'
+    + '<h3>옵션</h3><table><tr><th>옵션 이름</th><th>설명</th><th>소요(시간)</th>' + (TY(p) ? p.types.map(function (t) { return '<th>' + esc(t.name || "?") + ' 가격</th>'; }).join("") : '<th>판매가</th>') + '<th>정가(선택)</th><th></th></tr>'
     + p.options.map(function (o, i) {
       return '<tr data-o="' + i + '"><td><input data-ok="name" value="' + esc(o.name) + '"></td><td><input data-ok="dur" value="' + esc(o.dur) + '"></td><td><input data-ok="hours" type="number" min="0" style="width:70px" value="' + esc(o.hours || "") + '"></td>'
-        + '<td><input data-ok="price" type="number" min="0" style="width:110px" value="' + esc(o.price) + '"></td><td><input data-ok="was" type="number" min="0" style="width:110px" value="' + esc(o.was || "") + '"></td>'
+        + (TY(p) ? p.types.map(function (t, k) { return '<td><input data-tp="' + k + '" type="number" min="0" style="width:100px" value="' + esc(o.prices && o.prices[k] != null ? o.prices[k] : (k ? "" : o.price)) + '"></td>'; }).join("")
+          : '<td><input data-ok="price" type="number" min="0" style="width:110px" value="' + esc(o.price) + '"></td>')
+        + '<td><input data-ok="was" type="number" min="0" style="width:110px" value="' + esc(o.was || "") + '"></td>'
         + '<td class="row"><button class="btn sm" data-mv="-1">↑</button><button class="btn sm" data-mv="1">↓</button><button class="btn sm danger" data-del>✕</button></td></tr>';
     }).join("") + '</table><p><button class="btn sm" id="addO">+ 옵션 추가</button> <span class="hint">사이트 최저가: ' + won(lo && lo.price) + '</span></p>'
     + '<h3>추가 옵션</h3><table><tr><th>이름</th><th>추가 금액</th><th></th></tr>' + p.addons.map(function (a, i) {
@@ -214,6 +222,7 @@ function drawProducts(v) {
   v.querySelectorAll("[data-o]").forEach(function (tr) {
     var i = +tr.dataset.o;
     tr.querySelectorAll("[data-ok]").forEach(function (inp) { inp.oninput = function () { var k = inp.dataset.ok; p.options[i][k] = k === "name" || k === "dur" ? inp.value : (inp.value === "" ? (k === "was" ? undefined : 0) : +inp.value); markDirty("products"); }; });
+    tr.querySelectorAll("[data-tp]").forEach(function (inp) { inp.oninput = function () { var o = p.options[i], k = +inp.dataset.tp; o.prices = o.prices || p.types.map(function (_, j) { return j ? null : o.price; }); o.prices[k] = inp.value === "" ? null : +inp.value; o.price = o.prices[0]; markDirty("products"); }; });
     tr.querySelector("[data-del]").onclick = function () { if (p.options.length < 2) return toast("옵션은 하나 이상 있어야 해요", true); p.options.splice(i, 1); markDirty("products"); draw(); };
     tr.querySelectorAll("[data-mv]").forEach(function (b) { b.onclick = function () { var j = i + +b.dataset.mv; if (j < 0 || j >= p.options.length) return; var t = p.options[i]; p.options[i] = p.options[j]; p.options[j] = t; markDirty("products"); draw(); }; });
   });
@@ -222,6 +231,13 @@ function drawProducts(v) {
     tr.querySelectorAll("[data-ak]").forEach(function (inp) { inp.oninput = function () { p.addons[i][inp.dataset.ak] = inp.dataset.ak === "price" ? +inp.value : inp.value; markDirty("products"); }; });
     tr.querySelector("[data-adel]").onclick = function () { p.addons.splice(i, 1); markDirty("products"); draw(); };
   });
+  v.querySelectorAll("[data-ty]").forEach(function (tr) {
+    var i = +tr.dataset.ty;
+    tr.querySelectorAll("[data-tk]").forEach(function (inp) { inp.oninput = function () { p.types[i][inp.dataset.tk] = inp.value; markDirty("products"); }; inp.onchange = function () { draw(); }; });
+    tr.querySelector("[data-tdel]").onclick = function () { p.types.splice(i, 1); p.options.forEach(function (o) { if (o.prices) { o.prices.splice(i, 1); o.price = o.prices[0]; if (p.types.length < 2) delete o.prices; } }); markDirty("products"); draw(); };
+  });
+  $("#addT", v).onclick = function () { p.types.push({ name: p.types.length ? "Child" : "Adult", note: "" }); p.options.forEach(function (o) { if (TY(p)) { o.prices = o.prices || [o.price]; while (o.prices.length < p.types.length) o.prices.push(null); } }); markDirty("products"); draw(); };
+  var ac = $("#addAC", v); if (ac) ac.onclick = function () { p.types = [{ name: "Adult", note: "13+" }, { name: "Child", note: "3–12" }]; p.perGroup = false; p.options.forEach(function (o) { o.prices = [o.price, null]; }); markDirty("products"); draw(); toast("옵션마다 어린이 가격을 넣으세요"); };
   $("#addO", v).onclick = function () { p.options.push({ name: "New option", dur: "", hours: 0, price: 0 }); markDirty("products"); draw(); };
   $("#addA", v).onclick = function () { p.addons.push({ name: "Add-on", price: 0 }); markDirty("products"); draw(); };
   $("#upPhoto", v).onchange = function () { var f = this.files[0]; if (!f) return; toast("올리는 중…"); upload(f).then(function (u) { p.photo = u; markDirty("products"); draw(); toast("올렸어요. 저장을 누르면 반영돼요."); }).catch(function (e) { toast(e.message, true); }); };

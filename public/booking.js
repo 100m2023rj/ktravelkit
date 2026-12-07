@@ -25,6 +25,15 @@
   function productPage(root) {
     var P = JSON.parse($("#ktk-product").textContent);
     var st = { opt: 0, date: null, time: null, n: 1, add: [] };
+    // Ticket types (e.g. Adult / Child): each option then has one price per type in o.prices.
+    var T = P.types && P.types.length > 1 ? P.types : null;
+    if (T) st.counts = T.map(function (_, i) { return i ? 0 : 1; });
+    function tprice(o, i) { return (o.prices && o.prices[i] != null) ? o.prices[i] : o.price; }
+    function base(o) {
+      if (T) { var t = 0; st.counts.forEach(function (n, i) { t += n * tprice(o, i); }); return t; }
+      return P.perGroup ? o.price : o.price * st.n;
+    }
+    function countsText() { return st.counts.map(function (n, i) { return n ? n + " " + T[i].name : ""; }).filter(Boolean).join(", "); }
     var today = nowKST(); today.setHours(0, 0, 0, 0);
     var first = new Date(today.getTime()); first.setDate(first.getDate() + (P.leadDays || 0));
     var last = new Date(today.getTime()); last.setDate(last.getDate() + (P.horizonDays || 60));
@@ -74,7 +83,8 @@
         b.appendChild(l);
         var pr = el("span", { class: "bk-opt-p" });
         if (o.was) pr.appendChild(el("s", null, won(o.was)));
-        pr.appendChild(document.createTextNode(won(o.price)));
+        if (T) pr.appendChild(document.createTextNode(T.map(function (t, k) { return t.name + " " + won(tprice(o, k)); }).join(" · ")));
+        else pr.appendChild(document.createTextNode(won(o.price)));
         b.appendChild(pr);
         b.onclick = function () { st.opt = i; if (st.time && slots(st.date).indexOf(st.time) < 0) st.time = null; drawOpts(); drawTimes(); sum(); };
         box.appendChild(b);
@@ -112,7 +122,7 @@
       });
     }
     function drawAddons() {
-      var box = $("#bk-addons", root); if (!box || !P.addons) return; box.innerHTML = "";
+      var box = $("#bk-addons", root); if (!box || !P.addons || !P.addons.length) return; box.innerHTML = "";
       box.appendChild(el("h2", null, "Add-ons"));
       P.addons.forEach(function (a, i) {
         var on = st.add.indexOf(i) >= 0;
@@ -126,17 +136,17 @@
     function addTotal() { var t = 0; st.add.forEach(function (i) { t += P.addons[i].price; }); return t; }
     function sum() {
       var o = P.options[st.opt];
-      $("#bk-n", root).textContent = st.n;
-      $("#bk-total", root).textContent = won((P.perGroup ? o.price : o.price * st.n) + addTotal()) + (P.unit ? " / " + P.unit : "");
-      var bits = [o.name + (P.perGroup ? " · " + st.n + (st.n > 1 ? " people" : " person") : "")];
+      if (T) { drawTypes(); } else $("#bk-n", root).textContent = st.n;
+      $("#bk-total", root).textContent = won(base(o) + addTotal()) + (P.unit && !T ? " / " + P.unit : "");
+      var bits = [o.name + (T ? " · " + countsText() : P.perGroup ? " · " + st.n + (st.n > 1 ? " people" : " person") : "")];
       st.add.forEach(function (i) { bits.push("+ " + P.addons[i].name); });
       if (st.date) bits.push(nice(st.date)); if (st.time) bits.push(st.time);
       $("#bk-sum", root).textContent = bits.join(" · ");
-      var ready = st.date && (P.mode === "date" || st.time);
+      var ready = st.date && (P.mode === "date" || st.time) && st.n > 0;
       var go = $("#bk-go", root);
       go.setAttribute("aria-disabled", ready ? "false" : "true");
       go.classList.toggle("off", !ready);
-      var q = "item=" + encodeURIComponent(P.slug) + "&opt=" + st.opt + "&n=" + st.n;
+      var q = "item=" + encodeURIComponent(P.slug) + "&opt=" + st.opt + "&n=" + st.n + (T ? "&c=" + st.counts.join(".") : "");
       if (st.add.length) q += "&add=" + st.add.join(".");
       if (st.date) q += "&date=" + st.date; if (st.time) q += "&time=" + encodeURIComponent(st.time);
       go.href = "book.html?" + q;
@@ -144,8 +154,29 @@
     }
     $("#bk-prev", root).onclick = function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); drawCal(); };
     $("#bk-next", root).onclick = function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); drawCal(); };
-    $("#bk-minus", root).onclick = function () { st.n = Math.max(1, st.n - 1); sum(); };
-    $("#bk-plus", root).onclick = function () { st.n = Math.min(P.maxPeople || 6, st.n + 1); sum(); };
+    function drawTypes() {
+      var box = $(".bk-people", root), o = P.options[st.opt];
+      st.n = st.counts.reduce(function (a, b) { return a + b; }, 0);
+      box.innerHTML = "";
+      var head = el("div"); head.appendChild(el("h2", null, "Tickets")); head.appendChild(el("p", { class: "bk-sub" }, "Up to " + (P.maxPeople || 20) + " tickets per booking"));
+      box.appendChild(head);
+      var list = el("div", { class: "bk-types" });
+      T.forEach(function (t, i) {
+        var row = el("div", { class: "bk-type" }), l = el("div");
+        l.appendChild(el("b", null, t.name)); l.appendChild(el("small", null, (t.note ? t.note + " · " : "") + won(tprice(o, i))));
+        var stp = el("div", { class: "bk-step" });
+        var mi = el("button", { type: "button", "aria-label": "Fewer " + t.name }, "−"), pl = el("button", { type: "button", "aria-label": "More " + t.name }, "+");
+        mi.onclick = function () { st.counts[i] = Math.max(0, st.counts[i] - 1); sum(); };
+        pl.onclick = function () { if (st.n >= (P.maxPeople || 20)) return; st.counts[i]++; sum(); };
+        stp.appendChild(mi); stp.appendChild(el("b", null, String(st.counts[i]))); stp.appendChild(pl);
+        row.appendChild(l); row.appendChild(stp); list.appendChild(row);
+      });
+      box.appendChild(list);
+    }
+    if (!T) {
+      $("#bk-minus", root).onclick = function () { st.n = Math.max(1, st.n - 1); sum(); };
+      $("#bk-plus", root).onclick = function () { st.n = Math.min(P.maxPeople || 6, st.n + 1); sum(); };
+    }
     $("#bk-go", root).addEventListener("click", function (e) { if (this.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#bk-hint", root).classList.add("shake"); setTimeout(function () { $("#bk-hint", root).classList.remove("shake"); }, 400); } });
     drawOpts(); drawCal(); drawTimes(); drawAddons(); sum();
     if (P.stockPerDay) {
@@ -164,15 +195,19 @@
     var form = $("#rq-form", root), ch = "WhatsApp";
     if (P) {
       var o = P.options[+q.get("opt") || 0] || P.options[0], n = Math.max(1, +q.get("n") || 1);
+      var TT = P.types && P.types.length > 1 ? P.types : null, cnt = TT ? (q.get("c") || "1").split(".").map(function (x) { return Math.max(0, parseInt(x, 10) || 0); }) : null;
+      if (TT) n = Math.max(1, cnt.reduce(function (a, b) { return a + b; }, 0));
+      var who = TT ? cnt.map(function (k, i) { return k && TT[i] ? k + " " + TT[i].name : ""; }).filter(Boolean).join(", ") : "";
       $("#rq-item", root).hidden = false;
       $("#rq-item-name", root).textContent = o.name;
       $("#rq-item-where", root).textContent = P.partner + " · " + P.area;
       if (P.timeLabel) { var tl = form.time.closest("label"); if (tl && tl.firstChild) tl.firstChild.nodeValue = P.timeLabel + " (KST)"; }
-      $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" : "") + " · " + n + (n > 1 ? " people" : " person");
+      $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" : "") + " · " + (who || n + (n > 1 ? " people" : " person"));
       var adds = (q.get("add") || "").split(".").filter(function (x) { return x !== "" && P.addons && P.addons[+x]; }).map(function (x) { return P.addons[+x]; });
       var at = 0; adds.forEach(function (a) { at += a.price; });
       if (adds.length) $("#rq-item-name", root).textContent = o.name + " + " + adds.map(function (a) { return a.name; }).join(", ");
-      $("#rq-item-price", root).textContent = won((P.perGroup ? o.price : o.price * n) + at) + (P.unit ? " per " + P.unit : "") + " · " + (P.pay || "pay at the shop");
+      var bt = TT ? cnt.reduce(function (t, k, i) { return t + k * ((o.prices && o.prices[i] != null) ? o.prices[i] : o.price); }, 0) : (P.perGroup ? o.price : o.price * n);
+      $("#rq-item-price", root).textContent = won(bt + at) + (P.unit ? " per " + P.unit : "") + " · " + (P.pay || "pay at the shop");
       $("#rq-what-wrap", root).hidden = true;
       var wv = P.name + " — " + o.name + (adds.length ? " + " + adds.map(function (a) { return a.name + " (+" + won(a.price) + ")"; }).join(", ") : ""); form.what.appendChild(el("option", null, wv)); form.what.value = wv; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
     } else {
@@ -190,7 +225,7 @@
     var live = P && P.stockPerDay;
     if (live) {
       $("h1", root).textContent = "Confirm your booking";
-      $(".lead", root).textContent = "Check the details and press Confirm booking. Your car is held right away, and we send the payment link on your messenger.";
+      $(".lead", root).textContent = "Check the details and press Confirm booking. Your " + (P.unit === "car" ? "car" : "spot") + " is held right away, and we send the payment link on your messenger.";
       $(".rq-submit", root).textContent = "Confirm booking";
       $("#rq-send-note", root).textContent = "Nothing is charged now. We message you the payment link after you confirm.";
     }
@@ -224,7 +259,7 @@
       if (!form.contact.value && ch !== "Email") { form.contact.focus(); return; }
       btn.disabled = true; btn.textContent = "Confirming…"; err.hidden = true;
       var data = { item: P.slug, opt: +q.get("opt") || 0, add: q.get("add") || "", date: q.get("date") || "", time: q.get("time") || "",
-        people: +form.people.value || 1, name: form.name.value, email: form.email.value, channel: ch, contact: form.contact.value,
+        people: +form.people.value || 1, counts: q.get("c") || "", name: form.name.value, email: form.email.value, channel: ch, contact: form.contact.value,
         notes: form.notes.value, website: form.website.value };
       fetch("/api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
@@ -235,10 +270,10 @@
           done.appendChild(el("div", { class: "rq-check" }, "✓"));
           done.appendChild(el("h2", null, "Booking received"));
           var p1 = el("p"); p1.appendChild(document.createTextNode("Booking no. ")); p1.appendChild(el("b", null, res.d.id));
-          p1.appendChild(document.createTextNode(" · " + won(res.d.total) + ". Your car is held. We'll send the payment link on ")); p1.appendChild(el("b", null, ch)); p1.appendChild(document.createTextNode("."));
+          p1.appendChild(document.createTextNode(" · " + won(res.d.total) + ". Your " + (P.unit === "car" ? "car" : "spot") + " is held. We'll send the payment link on ")); p1.appendChild(el("b", null, ch)); p1.appendChild(document.createTextNode("."));
           done.appendChild(p1);
           var ol = el("ol", { class: "rq-steps" });
-          [["Booking held", "Your date is reserved now"], ["Payment link", "Sent on your messenger, usually within a few hours (10:00–20:00 KST)"], ["Driver details", "The day before: car plate and driver contact"], ["Enjoy your day", "Free cancellation up to 24 hours before"]]
+          [["Booking held", "Your date is reserved now"], ["Payment link", "Sent on your messenger, usually within a few hours (10:00–20:00 KST)"], P.unit === "car" ? ["Driver details", "The day before: car plate and driver contact"] : ["Your tickets", "We send your confirmation and how to use it before your date"], ["Enjoy your day", "Questions? Reply on your messenger any time"]]
             .forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("small", null, x[1])); ol.appendChild(li); });
           done.appendChild(ol);
           done.appendChild(el("p", { class: "bk-sub" }, "Questions? Email info@ktravelkit.com with your booking number."));

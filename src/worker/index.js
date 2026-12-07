@@ -83,22 +83,33 @@ async function book(req, env) {
       if (t < oh * 60 + om || t > ch * 60 + cm - (o.hours || 0) * 60) return json({ error: "That time is outside service hours" }, 400);
     }
   }
-  const people = Math.max(1, Math.min(P.maxPeople || 8, parseInt(f.people, 10) || 1));
+  const types = P.types && P.types.length > 1 ? P.types : null;
+  let people, counts = null, base;
+  if (types) {
+    counts = types.map((_, i) => Math.max(0, parseInt(String(f.counts || "").split(".")[i], 10) || 0));
+    people = counts.reduce((a, b) => a + b, 0);
+    if (people < 1 || people > (P.maxPeople || 20)) return json({ error: `Choose between 1 and ${P.maxPeople || 20} tickets` }, 400);
+    base = counts.reduce((sum, n, i) => sum + n * ((o.prices || [])[i] ?? o.price), 0);
+  } else {
+    people = Math.max(1, Math.min(P.maxPeople || 8, parseInt(f.people, 10) || 1));
+    base = P.perGroup ? o.price : o.price * people;
+  }
   const adds = String(f.add || "").split(".").filter((x) => x !== "" && P.addons?.[+x]).map((x) => P.addons[+x]);
-  const total = (P.perGroup ? o.price : o.price * people) + adds.reduce((s, a) => s + a.price, 0);
+  const total = base + adds.reduce((s, a) => s + a.price, 0);
+  const who = types ? counts.map((n, i) => (n ? `${n} ${types[i].name}` : "")).filter(Boolean).join(", ") : "";
   const name = clean(f.name, 80), email = clean(f.email, 120);
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter your name and a valid email" }, 400);
 
-  // Take one unit of stock atomically: the update only happens while booked < capacity.
-  const cap = P.stockPerDay;
+  // Take stock atomically: one unit per booking for group prices (a car), else one per person (tickets).
+  const cap = P.stockPerDay, units = P.perGroup ? 1 : people;
   await env.DB.prepare("INSERT OR IGNORE INTO stock (item, date, booked) VALUES (?, ?, 0)").bind(P.slug, date).run();
-  const r = await env.DB.prepare("UPDATE stock SET booked = booked + 1 WHERE item = ? AND date = ? AND booked < COALESCE(cap, ?)").bind(P.slug, date, cap).run();
-  if (!r.meta.changes) return json({ error: `Sorry, ${date} just sold out. Please pick another date.`, code: "soldout" }, 409);
+  const r = await env.DB.prepare("UPDATE stock SET booked = booked + ? WHERE item = ? AND date = ? AND booked + ? <= COALESCE(cap, ?)").bind(units, P.slug, date, units, cap).run();
+  if (!r.meta.changes) return json({ error: units > 1 ? `Sorry, there aren't ${units} spots left on ${date}. Try fewer people or another date.` : `Sorry, ${date} just sold out. Please pick another date.`, code: "soldout" }, 409);
 
   const today = kstToday();
   const id = "KTK-" + today.replace(/-/g, "").slice(2) + "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
   const b = {
-    id, option: o.name, addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
+    id, option: o.name + (who ? ` (${who})` : ""), addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
     name, email, channel: clean(f.channel, 20) || "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
   };
   await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?, 'pending', ?)")
