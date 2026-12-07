@@ -108,3 +108,4 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 제휴 업체(A): 자판기카페·서울스카이·Trazy 추가 = 29행.
 - 방문자(12/6 KST, 봇 제외): 페이지뷰 2·방문 2(독일1·미국1), 둘 다 홈 직접 유입. 구글 0. 예약 0건.
 - 다음 점검: #9 seoultourism.org.
+- 2026-12-07 (사용자 요청) 구글 Search Console 색인 요청 시작, 매일 10개. 현황: 색인 생성됨 32, 미생성 26(리디렉션 18·대체 표준 8 — 정상, .html/www 중복). 오늘 요청 10개: before-you-go, faq, korea-passes(미등록 '발견됨-색인 안 됨'이었음), p-seoul-private-car-charter, last-minute-deals, attraction-tickets, whats-on, winter, activities, do. 이미 등록 확인: incheon-airport-to-seoul, ski-korea, money-in-korea. 일일 점검 5-1단계에 추가.
