@@ -896,13 +896,3 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{width:min(220px,40%)}
 body.pg-seoul .city-hub,body.pg-busan .city-hub,body.pg-jeju .city-hub{margin-top:14px}
 body.pg-seoul .page-head .checked,body.pg-busan .page-head .checked,body.pg-jeju .page-head .checked{display:none}
-/* city title banner: the city photo instead of stars + gold silhouette */
-body.pg-seoul .page-head,body.pg-busan .page-head,body.pg-jeju .page-head{border:0;box-shadow:none;border-radius:24px;min-height:clamp(120px,16vw,200px);display:flex;flex-direction:column;justify-content:flex-end;
- background:linear-gradient(90deg,rgba(20,8,10,.62) 0%,rgba(20,8,10,.28) 45%,rgba(20,8,10,0) 75%),var(--city-photo) center/cover no-repeat}
-body.pg-seoul{--city-photo:url(img/seoul.jpg)}body.pg-busan{--city-photo:url(img/busan.jpg)}body.pg-jeju{--city-photo:url(img/jeju.jpg)}
-body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{display:none}
-body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
-/* calmer deals band on city pages */
-.city-deals .hc-band{padding:18px 22px}
-.city-deals .hc-band h2{font-size:clamp(22px,2.4vw,28px)}
-.city-deals .hc-band::after{display:none}
