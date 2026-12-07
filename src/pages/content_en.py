@@ -617,7 +617,7 @@ TOUR_LINKS = {
   "Suwon": {"Klook": "https://klook.tpx.lu/ON4fSeyB", "KKday": "https://kkday.tpx.lu/3v9bYArx", "GetYourGuide": _gyg("Suwon Hwaseong Fortress tour")},
 }
 
-TOURS = head("The best day tours from Seoul this winter", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
+TOURS = head("Seoul Winter Day Trips", "Where to go in a day, what to book ahead, and when a private tour is worth paying for.") + DISCLOSE + """
 <section class="body">
 <p class="lead-link">Spontaneous? See today's <a href="last-minute-deals.html">last-minute deals</a>: discounted tours, salons, hanbok rental and activities.</p>
 <h2>Winter day trips</h2>
