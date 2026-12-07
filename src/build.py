@@ -12,8 +12,8 @@ sys.path.insert(0, SRC)
 
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
-             nav=[("kfood", "Eat"), ("do", "Do"), ("glow", "Glow"), ("whats-on", "What's on"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
-             foot=[("faq", "FAQ"), ("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclosure")],
+             nav=[("destinations", "Destinations"), ("interests", "Interests"), ("plan-a-trip", "Plan a trip"), ("whats-on", "What's on"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
+             foot=[("destinations", "Destinations"), ("seoul", "Seoul"), ("busan", "Busan"), ("jeju", "Jeju"), ("faq", "FAQ"), ("about", "About"), ("contact", "Contact"), ("privacy", "Privacy"), ("disclaimer", "Disclosure")],
              fine="K-Travel Kit is an independent guide and is not affiliated with the Korean government. Rules and prices change, so always confirm on the official sites linked on each page. Some links are affiliate links; see our disclosure."),
 }
 LIVE = ["en"]   # languages to publish; add "ja", "zh-hant", "zh-hans" when ready
@@ -74,9 +74,9 @@ def head(p, lang):
 </div></header>
 <nav class="tabbar" aria-label="Main">
 <a href="index.html"{' aria-current="page"' if p["slug"]=="index" else ""}><span>🏠</span>Home</a>
-<a href="kfood.html"{' aria-current="page"' if p["slug"]=="kfood" else ""}><span>🍜</span>Eat</a>
-<a href="do.html"{' aria-current="page"' if p["slug"]=="do" else ""}><span>🎟️</span>Do</a>
-<a href="glow.html"{' aria-current="page"' if p["slug"]=="glow" else ""}><span>✨</span>Glow</a>
+<a href="destinations.html"{' aria-current="page"' if p["slug"] in ("destinations","seoul","busan","jeju","seoul-neighborhoods") else ""}><span>🗺️</span>Places</a>
+<a href="interests.html"{' aria-current="page"' if p["slug"]=="interests" else ""}><span>🎟️</span>Interests</a>
+<a href="plan-a-trip.html"{' aria-current="page"' if p["slug"]=="plan-a-trip" else ""}><span>🧳</span>Plan</a>
 <a href="emergency.html" class="sos"{' aria-current="page"' if p["slug"]=="emergency" else ""}><span>🆘</span>SOS</a>
 </nav>
 <main class="wrap">

@@ -306,9 +306,21 @@ def _feed():
         f'<a class="feed-item" href="{sl}.html"><span class="thumb">{ic}</span><span class="ft"><b>{t}</b><small>{m}</small></span></a>'
         for sl, ic, t, m in FEED) + "</div>"
 
+def _dcards(items):
+    return '<div class="dest-grid">' + "".join(
+        f'<a class="dest-card" href="{h}" style="--c1:{c1};--c2:{c2}"><b>{t}</b><small>{d}</small></a>' for h, t, d, c1, c2 in items) + "</div>\n"
+
+DEST_CARDS = [
+    ("seoul.html", "Seoul", "Palaces, food alleys, K-beauty and nightlife in the capital", "#1f3b73", "#c8102e"),
+    ("busan.html", "Busan", "Beaches, seafood markets and hillside villages on the south coast", "#0b5a7a", "#2bb3c0"),
+    ("jeju.html", "Jeju", "Volcanic island: Hallasan, sunrise peak, coastal trails and tangerines", "#1f6b3a", "#f29b30"),
+]
+
 HOME = """<div class="snow" aria-hidden="true">""" + "".join(f'<i style="--x:{(i*37)%100}%;--d:{6+(i*7)%9}s;--s:{4+(i*3)%6}px;--o:{0.35+((i*13)%50)/100}"></i>' for i in range(28)) + """</div>
 <section class="tagline"><h1>Best-value Korea, <span>picked by locals.</span></h1>
 <p>Great food, experiences and beauty at local prices, with prices shown up front and no tourist traps.</p></section>
+<section class="dests"><div class="sec-head"><h2 class="section-title">🗺️ Destinations</h2><a href="destinations.html">Compare →</a></div>
+""" + _dcards(DEST_CARDS) + """</section>
 <section id="cats">
 """ + _main3() + """
 <p class="no-match" hidden>No category matches. Try "food", "tour", "spa" or "visa".</p>
@@ -1854,3 +1866,341 @@ PAGES.insert([p["slug"] for p in PAGES].index("before-you-go")+1, {"slug": "inch
   "title": "Incheon Airport to Seoul 2026–27: AREX, Bus, Taxi & Late-Night Options | K-Travel Kit",
   "desc": "Getting from Incheon Airport to Seoul: AREX express vs all-stop, airport limousine buses, late-night buses N6000–N6703 (₩17,000–18,000), taxi night surcharges and T1 vs T2.",
   "body": AIRPORT, "faq": AIRPORT_FAQ, "sources": AIRPORT_SRC})
+
+
+# ══ Destinations / Interests / Plan a trip (site structure modelled on country guides, added 2026-12-07) ══
+def _toc(items):
+    return '<nav class="toc"><b>On this page</b>' + "".join(f'<a href="#{a}">{t}</a>' for a, t in items) + "</nav>\n"
+
+def _sights(rows):
+    return '<div class="sights">' + "".join(
+        f'<div class="sight" id="{sid}"><h3>{name}</h3><p class="sight-meta">{meta}</p><p>{desc}</p></div>' for sid, name, meta, desc in rows) + "</div>\n"
+
+
+DESTINATIONS = head("Korea destinations: Seoul, Busan and Jeju", "Where to go in Korea and how the three most-visited places differ. Each destination guide covers the top sights, where to stay, how to get there and how to get around.") + facts(
+    ("Seoul → Busan", "About 2.5 h", "by KTX train"),
+    ("Seoul → Jeju", "About 1 h", "by plane"),
+    ("First trip", "5–7 days", "Seoul + Busan or Jeju")) + """
+<section class="body">
+""" + _dcards(DEST_CARDS) + """
+<h2>Which one first?</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Seoul</th><th>Busan</th><th>Jeju</th></tr></thead><tbody>
+<tr><td>Best for</td><td>First trips, food, shopping, K-culture, history</td><td>Beaches, seafood, city views, a slower pace</td><td>Nature, hiking, coastal drives, couples and families</td></tr>
+<tr><td>Days</td><td>3–5</td><td>2–3</td><td>3–4</td></tr>
+<tr><td>Getting around</td><td>Subway and buses; no car needed</td><td>Subway and buses; taxis for the east coast</td><td>Rental car is easiest; buses are slow but cheap</td></tr>
+<tr><td>Winter</td><td>Cold and dry, festivals and lights</td><td>Milder, sunny, quiet beaches</td><td>Mildest; snow on Hallasan</td></tr>
+</tbody></table></div>
+
+<h2>Sample routes</h2>
+<ul>
+<li><b>5 days:</b> 3 nights in Seoul, then the KTX to Busan for 2 nights. Fly home from Busan (Gimhae) or take the train back.</li>
+<li><b>7 days:</b> 4 nights in Seoul, then fly to Jeju for 3 nights. Domestic flights leave Seoul's Gimpo Airport all day.</li>
+<li><b>10 days:</b> Seoul (4) → KTX to Busan (3) → fly Busan to Jeju (3).</li>
+</ul>
+<p>Before you book anything, check the <a href="plan-a-trip.html">trip planning guide</a>: entry rules, money, passes and transport.</p>
+</section>
+"""
+
+# ── Seoul ──
+SEOUL_SIGHTS = [
+    ("gyeongbokgung", "Gyeongbokgung Palace", "Jongno · Gyeongbokgung Station (Line 3) · closed Tuesdays",
+     "The largest of Seoul's five Joseon-dynasty palaces, with the throne hall, a lotus-pond pavilion and the changing of the guard at the main gate. Entry is free if you wear hanbok, so many visitors rent one nearby. The National Folk Museum is inside the grounds."),
+    ("changdeokgung", "Changdeokgung Palace and Secret Garden", "Jongno · Anguk Station (Line 3) · closed Mondays",
+     "A UNESCO World Heritage palace that follows the hills instead of a grid. The Secret Garden behind it can only be visited on a timed guided tour, so book or arrive early."),
+    ("bukchon", "Bukchon Hanok Village", "Jongno · Anguk Station · visiting hours in the core lanes 10:00–17:00",
+     "Lanes of traditional tiled-roof houses between Gyeongbokgung and Changdeokgung. People live here: the busiest lanes are a 'red zone' where tourists may only visit from 10:00 to 17:00, and fines apply outside those hours. Keep quiet and don't open gates."),
+    ("insadong", "Insadong and Ikseon-dong", "Jongno · Anguk or Jongno 3-ga Station",
+     "Tea houses, craft and antique shops in Insadong, and cafes in the small hanok lanes of Ikseon-dong next door. Good for souvenirs that aren't made for tourists only."),
+    ("myeongdong", "Myeongdong", "Jung-gu · Myeongdong Station (Line 4)",
+     "Cosmetics shops, street-food stalls from late afternoon, money changers and Myeongdong Cathedral. Busy and central, so many first-time visitors stay here."),
+    ("namsan", "Namsan and N Seoul Tower", "Jung-gu · cable car or Namsan buses",
+     "Walking trails and city views on the hill in the middle of Seoul. The tower's observatory closes for renovation from January to March 2027; the trails and the restaurants at the base stay open."),
+    ("gwangjang", "Gwangjang Market", "Jongno · Jongno 5-ga Station (Line 1)",
+     "One of Seoul's oldest covered markets, known for mung-bean pancakes (bindaetteok), mayak gimbap and raw beef. Go hungry and bring some cash."),
+    ("ddp", "Dongdaemun Design Plaza (DDP)", "Jung-gu · Dongdaemun History &amp; Culture Park Station",
+     "The curved silver building by Zaha Hadid hosts exhibitions, night markets and seasonal light shows on its facade. Late-night fashion malls surround it."),
+    ("hongdae", "Hongdae and Yeonnam-dong", "Mapo · Hongik Univ. Station (Line 2, AREX)",
+     "The university area for street performers, live music, clubs and cheap eats. Yeonnam-dong's Gyeongui Line Forest Park is quieter, with cafes along an old railway line."),
+    ("seongsu", "Seongsu-dong", "Seongdong · Seongsu Station (Line 2)",
+     "Old factories turned into cafes, design stores and brand pop-ups. Shops change quickly, so check what's on before you go."),
+    ("gangnam", "Gangnam, COEX and Lotte World Tower", "Gangnam / Songpa · Samseong and Jamsil stations",
+     "The southern business districts: COEX Mall and the Starfield Library, the Lotte World Tower observatory (Seoul Sky) and the Lotte World theme park in Jamsil."),
+    ("hanriver", "Han River parks", "Yeouido, Banpo and Ttukseom",
+     "Picnics, bike rental and night views along the river. Banpo Bridge's rainbow fountain runs in the warmer months; in winter, go for the city lights and The Hyundai Seoul mall in Yeouido."),
+]
+SEOUL = head("Seoul travel guide", "Korea's capital in one guide: the sights worth your time, which neighbourhood to stay in, how to get in from the airport and around the city, and the best day trips.") + facts(
+    ("Stay", "3–5 days", "for a first visit"),
+    ("From Incheon Airport", "43–60 min", "by AREX train"),
+    ("Getting around", "Subway + buses", "T-money or Climate Card")) + _toc([
+    ("sights", "Top sights"), ("areas", "Where to stay"), ("getting-there", "Getting there"), ("getting-around", "Getting around"),
+    ("day-trips", "Day trips"), ("more", "Eat, shop and save")]) + """
+<section class="body">
+<p>Seoul mixes 600-year-old palaces with some of the busiest shopping streets in Asia. Most sights sit north of the Han River in the old centre (Jongno and Jung-gu); the newer business and shopping districts are south of it. The subway reaches almost everything, signed in English.</p>
+<h2 id="sights">Top sights</h2>
+""" + _sights(SEOUL_SIGHTS) + """
+<p>Tickets for palaces, towers and theme parks: <a href="attraction-tickets.html">attraction tickets</a> and <a href="korea-passes.html#seoul">Discover Seoul Pass</a>.</p>
+
+<h2 id="areas">Where to stay</h2>
+<div class="scroll"><table><thead><tr><th>Area</th><th>Good for</th><th>Keep in mind</th></tr></thead><tbody>
+<tr><td>Myeongdong / City Hall</td><td>First visits: central, airport buses, shopping</td><td>Crowded; quiet at night</td></tr>
+<tr><td>Jongno / Insadong</td><td>Palaces and old Seoul within walking distance</td><td>Fewer late-night options</td></tr>
+<tr><td>Hongdae</td><td>Nightlife, budget stays, direct AREX train to the airport</td><td>Noisy at weekends</td></tr>
+<tr><td>Seoul Station</td><td>Early trains and AREX Express, KTX day trips</td><td>Less atmosphere</td></tr>
+<tr><td>Gangnam / Jamsil</td><td>Business trips, COEX, Lotte World</td><td>Far from the palaces</td></tr>
+</tbody></table></div>
+<p>More on neighbourhoods: <a href="seoul-neighborhoods.html">Seoul areas compared</a>.</p>
+
+<h2 id="getting-there">Getting there</h2>
+<ul>
+<li><b>From Incheon Airport:</b> AREX train, airport buses or a taxi. See <a href="incheon-airport-to-seoul.html">Incheon Airport to Seoul</a>.</li>
+<li><b>From Busan:</b> KTX from Busan Station to Seoul Station in about 2.5 hours.</li>
+<li><b>From Jeju:</b> about an hour's flight to Gimpo Airport, which is on subway lines 5 and 9 and the AREX.</li>
+</ul>
+
+<h2 id="getting-around">Getting around</h2>
+<p>Use a T-money card or the Climate Card for the subway and buses; transfers within 30 minutes are free or cheap. Taxis are plentiful and work with K.Ride or Uber. Details: <a href="before-you-go.html#transfers">transport and transfer rules</a> and <a href="korea-passes.html">passes</a>.</p>
+
+<h2 id="day-trips">Day trips from Seoul</h2>
+<ul>
+<li><b>DMZ:</b> only on an organised tour; bring your passport.</li>
+<li><b>Nami Island and Petite France:</b> about 1.5 hours east, by ITX train or shuttle bus.</li>
+<li><b>Suwon Hwaseong Fortress:</b> a UNESCO-listed fortress wall you can walk around, about an hour south by subway.</li>
+<li><b>Ski resorts:</b> December to early March. See the <a href="ski-korea.html">ski guide</a>.</li>
+<li><b>Everland theme park:</b> see <a href="everland-q-pass.html">Everland Q-Pass</a>.</li>
+</ul>
+<p>Compare tours: <a href="tours.html">day tours from Seoul</a>. Travelling as a group? Our <a href="p-seoul-private-car-charter.html">private car with driver</a> covers Seoul, Nami Island and Seoraksan.</p>
+
+<h2 id="more">Eat, shop and save</h2>
+<div class="hub">
+<a class="hub-card" href="kfood.html"><span>🍜</span><b>Food</b><small>What to eat and how to order</small></a>
+<a class="hub-card" href="kbeauty.html"><span>🛍️</span><b>Shopping</b><small>Olive Young, tax refunds, markets</small></a>
+<a class="hub-card" href="glow.html"><span>✨</span><b>Beauty</b><small>Hair salons, spas, skin clinics</small></a>
+<a class="hub-card" href="hanbok-rental.html"><span>👘</span><b>Hanbok</b><small>Rent one near Gyeongbokgung</small></a>
+<a class="hub-card" href="whats-on.html"><span>📅</span><b>What's on</b><small>Festivals and events this season</small></a>
+<a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Deals</b><small>Last-minute discounts</small></a>
+</div>
+</section>
+"""
+SEOUL_FAQ = [
+  ("How many days do I need in Seoul?", "Three to five days covers the palaces, a market, a couple of neighbourhoods and one day trip. Add a day for shopping or a ski trip in winter."),
+  ("Which area of Seoul is best to stay in?", "Myeongdong or the City Hall area for a first visit, Jongno/Insadong for palaces, and Hongdae for nightlife and the direct airport train."),
+  ("Can I visit Bukchon Hanok Village in the evening?", "Not the core lanes. Tourists may visit the red zone only from 10:00 to 17:00, and fines apply outside those hours. People live in these houses."),
+  ("Is Gyeongbokgung free with hanbok?", "Yes. Visitors wearing hanbok get free entry to Seoul's main palaces. Gyeongbokgung is closed on Tuesdays."),
+]
+SEOUL_SRC = [("Visit Seoul (official tourism site)", "https://english.visitseoul.net/"),
+             ("Seoul Metropolitan Government: Bukchon visiting hours", "https://tchinese.seoul.go.kr/?p=171726"),
+             ("Royal Palaces and Tombs (Korea Heritage Service)", "https://royal.khs.go.kr/")]
+
+SEOUL_AREAS = head("Where to stay in Seoul: neighbourhoods compared", "Seoul is big, and where you sleep decides how much time you spend on the subway. Here's what each area is like, who it suits and how far it is from the sights and the airport.") + """
+<section class="body">
+<h2>Myeongdong and City Hall</h2>
+<p>The most central base. Airport buses stop here, the palaces are 10–15 minutes away and the streets fill with food stalls and cosmetics shops every evening. It's crowded by day and quiet late at night. Good for first trips and short stays.</p>
+<h2>Jongno, Insadong and Ikseon-dong</h2>
+<p>Old Seoul: walk to Gyeongbokgung, Changdeokgung and Bukchon, with tea houses and hanok guesthouses in the side lanes. Fewer bars and late-night places. Good for history lovers and anyone who likes to walk.</p>
+<h2>Hongdae, Yeonnam and Mapo</h2>
+<p>Young, loud and good value: street music, clubs, cheap food and lots of guesthouses. Hongik Univ. Station is on the AREX line, so the airport is one train away. Good for nightlife and budget travellers; light sleepers should pick a side street.</p>
+<h2>Seoul Station and Yongsan</h2>
+<p>Practical rather than pretty. Handy if you take the AREX Express, early KTX trains to Busan or several day trips. Yongsan also has a big electronics market.</p>
+<h2>Itaewon and Hannam</h2>
+<p>International restaurants, bars and the Leeum museum, on Line 6. Lively at night and close to Namsan.</p>
+<h2>Seongsu</h2>
+<p>Cafes, design shops and pop-ups in old factory buildings, on Line 2. More hotels open every year; good for a second visit.</p>
+<h2>Gangnam, COEX and Jamsil</h2>
+<p>Wide streets, business hotels, COEX Mall, Lotte World and Seoul Sky. About 30–40 minutes from the palaces by subway. Good for business trips and families heading to Lotte World.</p>
+<p>Back to the <a href="seoul.html">Seoul guide</a>.</p>
+</section>
+"""
+
+# ── Busan ──
+BUSAN_SIGHTS = [
+    ("haeundae", "Haeundae Beach", "Haeundae · Haeundae Station (Line 2)",
+     "Korea's best-known city beach, lined with hotels and seafood restaurants. In winter it hosts light displays and the polar-bear swim in January. Haeundae Blueline Park's beach train and sky capsules run along the old coastal railway towards Songjeong."),
+    ("gwangalli", "Gwangalli Beach and Gwangan Bridge", "Suyeong · Gwangan or Geumnyeonsan Station (Line 2)",
+     "A smaller beach facing the Gwangan suspension bridge, which is lit up every night. Bars and cafes line the waterfront; regular drone shows are held over the beach."),
+    ("gamcheon", "Gamcheon Culture Village", "Saha · bus from Toseong Station (Line 1)",
+     "Brightly painted houses stacked up a hillside, with murals, small galleries and viewpoints. It's a residential area, so keep noise down. Take a minibus up and walk down."),
+    ("jagalchi", "Jagalchi Fish Market and Nampo-dong", "Jung-gu · Jagalchi Station (Line 1)",
+     "Korea's biggest seafood market: pick fish downstairs and have it prepared upstairs. Nampo-dong next door has BIFF Square street food, Gukje Market and Yongdusan Park with Busan Tower."),
+    ("haedong", "Haedong Yonggungsa Temple", "Gijang · bus from Haeundae",
+     "A Buddhist temple built on rocks right by the sea, unusual in Korea where most temples are in the mountains. Go early in the morning to avoid tour groups."),
+    ("taejongdae", "Taejongdae", "Yeongdo · bus from Nampo",
+     "Cliffs, a lighthouse and pine forest at the tip of Yeongdo island, with a small road train around the park. Combine with Huinnyeoul Culture Village's cliffside lanes on the same island."),
+    ("songdo", "Songdo Beach and cable car", "Seo-gu · bus from Nampo",
+     "Busan's first public beach, with a glass-floored cable car over the bay and a skywalk."),
+    ("cheongsapo", "Cheongsapo and Dalmaji-gil", "Haeundae",
+     "A fishing village with clam-grill restaurants and a skywalk, joined to Haeundae by the Blueline Park track and the Dalmaji hill road with cafes and sea views."),
+]
+BUSAN = head("Busan travel guide", "Korea's second city and biggest port: beaches, seafood markets, hillside villages and seaside temples, plus how to get there from Seoul and how to get around.") + facts(
+    ("From Seoul", "About 2.5 h", "by KTX train"),
+    ("Stay", "2–3 days", "beaches + old town"),
+    ("Winter", "Mild and sunny", "often above 5°C by day")) + _toc([
+    ("sights", "Top sights"), ("areas", "Where to stay"), ("getting-there", "Getting there"), ("getting-around", "Getting around"), ("more", "Passes and tips")]) + """
+<section class="body">
+<p>Busan stretches along the south-east coast between mountains and sea. Think of it as two halves: the beach districts in the east (Haeundae and Gwangalli) and the old port in the west (Nampo-dong, Jagalchi and Gamcheon). Subway Line 2 links the beaches; Line 1 runs to the old town and Busan Station.</p>
+<h2 id="sights">Top sights</h2>
+""" + _sights(BUSAN_SIGHTS) + """
+<h2 id="areas">Where to stay</h2>
+<ul>
+<li><b>Haeundae:</b> beach hotels, restaurants and Blueline Park. Best for most visitors.</li>
+<li><b>Gwangalli:</b> bridge views at night and a younger cafe-and-bar scene.</li>
+<li><b>Nampo-dong / Jungang:</b> markets, street food and easy trips to Gamcheon and Taejongdae.</li>
+<li><b>Busan Station:</b> handy for one night before an early KTX.</li>
+</ul>
+<h2 id="getting-there">Getting there</h2>
+<ul>
+<li><b>KTX from Seoul:</b> Seoul Station (or Suseo, by SRT) to Busan Station in about 2.5 hours. See <a href="before-you-go.html">trains and the Korail Pass</a>.</li>
+<li><b>By air:</b> Gimhae International Airport has flights from Seoul Gimpo, Jeju and many Asian cities. The light rail and buses connect it to the subway.</li>
+<li><b>By ferry:</b> ferries run between Busan and Fukuoka and other Japanese ports.</li>
+</ul>
+<h2 id="getting-around">Getting around</h2>
+<p>Busan's subway and buses take T-money cards. Distances are bigger than they look on a map: Haeundae to Nampo-dong is about 50 minutes by subway. Taxis are useful for Haedong Yonggungsa and Taejongdae.</p>
+<h2 id="more">Passes and tips</h2>
+<ul>
+<li>The <a href="korea-passes.html#busan">Visit Busan Pass</a> covers many paid sights, including Busan X the Sky and the Songdo cable car.</li>
+<li>Seafood at Jagalchi: ask for the price per kilogram before you choose, and the separate fee for preparing it upstairs.</li>
+<li>Seasonal events are on <a href="whats-on.html">What's on</a>.</li>
+</ul>
+</section>
+"""
+BUSAN_FAQ = [
+  ("How do I get from Seoul to Busan?", "The KTX train from Seoul Station to Busan Station takes about 2.5 hours. Flights from Gimpo to Gimhae take about an hour, plus airport time."),
+  ("Where should I stay in Busan?", "Haeundae for the beach and most hotels, Gwangalli for bridge views and bars, Nampo-dong for markets and the old town."),
+  ("How many days do I need in Busan?", "Two to three days: one for the beaches and Blueline Park, one for Nampo-dong, Jagalchi and Gamcheon, and an optional one for Haedong Yonggungsa and Taejongdae."),
+]
+BUSAN_SRC = [("Visit Busan (official tourism site)", "https://www.visitbusan.net/index.do?menuCd=DOM_000000000000000&lang_cd=en"),
+             ("Korail (KTX tickets)", "https://www.letskorail.com/")]
+
+# ── Jeju ──
+JEJU_SIGHTS = [
+    ("hallasan", "Hallasan", "Central Jeju · trails from Seongpanak, Gwaneumsa, Eorimok and Yeongsil",
+     "South Korea's highest mountain (1,947 m), a dormant volcano with a crater lake. The two summit trails, Seongpanak and Gwaneumsa, need a free online reservation and close early in the day; Eorimok and Yeongsil are shorter, need no booking and stop below the summit. In winter, bring crampons."),
+    ("seongsan", "Seongsan Ilchulbong (Sunrise Peak)", "East coast · Seongsan",
+     "A crater rising straight out of the sea, part of Jeju's UNESCO World Natural Heritage site. A 20–30 minute stair climb leads to the crater rim; go at sunrise if you can. Haenyeo (women divers) often perform nearby."),
+    ("udo", "Udo Island", "East coast · ferry from Seongsan Port, about 15 min",
+     "A small island with white-sand and coral beaches, peanut ice cream and coastal cycling. Ferries can stop in strong wind, so check before you go."),
+    ("olle", "Jeju Olle Trails", "Around the island",
+     "A network of walking trails that circle the coast in stages. Route 7 near Seogwipo is a favourite for its cliffs and sea views."),
+    ("hyeopjae", "Hyeopjae and Geumneung beaches", "West coast · Hallim",
+     "Clear, shallow turquoise water with views of Biyangdo island. Hallim Park next door has gardens and lava caves."),
+    ("jungmun", "Jungmun and Seogwipo", "South coast",
+     "The resort area with big hotels, Jusangjeolli basalt columns and Cheonjeyeon waterfalls. In Seogwipo town, Jeongbang Falls drops straight into the sea and Cheonjiyeon is lit at night."),
+    ("osulloc", "O'sulloc Tea Museum and green tea fields", "South-west · Andeok",
+     "Tea fields with a museum, cafe and shop. Combine with Jeju's art museums and Camellia Hill nearby."),
+    ("dongmun", "Dongmun Market and Jeju City", "Jeju City",
+     "The island's main market for tangerines, black pork, seafood and a night market. Jeju City has most budget hotels and is close to the airport."),
+]
+JEJU = head("Jeju Island travel guide", "Korea's volcanic island: Hallasan, Sunrise Peak, beaches and coastal trails, plus entry rules for direct flights, how to get there and whether you need a car.") + facts(
+    ("From Seoul", "About 1 h", "flight from Gimpo"),
+    ("Stay", "3–4 days", "Jeju City + Seogwipo"),
+    ("Getting around", "Rental car", "or express buses")) + _toc([
+    ("sights", "Top sights"), ("areas", "Where to stay"), ("getting-there", "Getting there and entry"), ("getting-around", "Getting around"), ("more", "Tips")]) + """
+<section class="body">
+<p>Jeju is a volcanic island off Korea's south coast, roughly 70 km wide, with Hallasan in the middle. The north side has Jeju City and the airport; the south side has Seogwipo and the Jungmun resort area. Lava fields, crater hills (oreum), beaches and tangerine farms are spread all over, so plan your days by area.</p>
+<h2 id="sights">Top sights</h2>
+""" + _sights(JEJU_SIGHTS) + """
+<h2 id="areas">Where to stay</h2>
+<ul>
+<li><b>Jeju City:</b> close to the airport, Dongmun Market and budget hotels. Good for the first and last night.</li>
+<li><b>Seogwipo / Jungmun:</b> resort hotels, waterfalls and the south coast. Good for 2–3 nights in the middle.</li>
+<li><b>East (Seongsan, Gujwa):</b> sunrise peak, Udo and quiet guesthouses.</li>
+<li><b>West (Aewol, Hallim):</b> beaches, sunset cafes and Hyeopjae.</li>
+</ul>
+<h2 id="getting-there">Getting there and entry rules</h2>
+<ul>
+<li><b>Flights:</b> Seoul Gimpo to Jeju is one of the world's busiest routes, about an hour, with many daily flights. There are also flights from Busan and from cities in Asia.</li>
+<li><b>Visa-free entry:</b> travellers from countries that normally need a visa for Korea can stay on Jeju for up to 30 days without one, if they fly in directly from abroad without stopping elsewhere in Korea. They must stay on Jeju.</li>
+<li><b>K-ETA:</b> nationals of K-ETA countries follow the usual K-ETA rules for Jeju too. Check <a href="k-eta-2027.html">K-ETA 2027</a>.</li>
+<li><b>By ferry:</b> ferries run from Mokpo, Wando and other southern ports, taking several hours.</li>
+</ul>
+<h2 id="getting-around">Getting around</h2>
+<ul>
+<li><b>Rental car:</b> the easiest way to see the island. You need your licence and a valid International Driving Permit; book ahead in peak seasons. Rental counters are in a shuttle-linked area near the airport.</li>
+<li><b>Buses:</b> express buses link the airport and Jeju City with Seogwipo and Jungmun in about an hour; local buses reach most sights but can be slow. T-money cards work.</li>
+<li><b>Taxi or private driver:</b> good for a day if you don't drive. Ask the price for a full-day taxi tour before you start.</li>
+</ul>
+<h2 id="more">Tips</h2>
+<ul>
+<li>Weather changes fast and wind can stop ferries to Udo; keep one flexible day.</li>
+<li>Try black pork (heuk-dwaeji), abalone porridge and Jeju tangerines (in season from late autumn to winter).</li>
+<li>Camellias bloom from December, canola flowers from March.</li>
+</ul>
+</section>
+"""
+JEJU_FAQ = [
+  ("Do I need a reservation to hike Hallasan?", "Yes for the summit trails, Seongpanak and Gwaneumsa: book a free slot on the Hallasan reservation website. Eorimok and Yeongsil trails need no booking but don't reach the summit."),
+  ("Can I visit Jeju without a visa?", "Travellers from visa-required countries can stay on Jeju for up to 30 days without a visa if they fly in directly from abroad and stay on Jeju. Others follow the normal entry rules, including K-ETA where required."),
+  ("Do I need a car in Jeju?", "It's the easiest option, with an International Driving Permit. Without one, use express buses between Jeju City and Seogwipo, and taxis or tours for the rest."),
+  ("How many days do I need in Jeju?", "Three to four days: one for the east (Sunrise Peak, Udo), one for the south (waterfalls, Jungmun), one for the west (beaches) and Hallasan if you hike."),
+]
+JEJU_SRC = [("Visit Jeju (official tourism site)", "https://www.visitjeju.net/en"),
+            ("Ministry of Foreign Affairs: visa-free entry to Jeju", "https://www.mofa.go.kr/my-en/brd/m_1914/view.do?seq=761555"),
+            ("Hallasan National Park trail reservation", "https://visithalla.jeju.go.kr/")]
+
+# ── Interests and Plan a trip hubs ──
+INTERESTS = head("Things to do in Korea by interest", "Pick what you love: food, beauty, shopping, history, skiing, theme parks or day trips. Each guide covers Seoul, Busan and Jeju where it applies.") + """
+<section class="body">
+<div class="hub">
+<a class="hub-card" href="kfood.html"><span>🍜</span><b>Food</b><small>What to eat, how to book and order</small></a>
+<a class="hub-card" href="glow.html"><span>✨</span><b>Beauty</b><small>Hair salons, spas, skin clinics</small></a>
+<a class="hub-card" href="kbeauty.html"><span>🛍️</span><b>Shopping</b><small>Olive Young, markets, tax refunds</small></a>
+<a class="hub-card" href="attraction-tickets.html"><span>🏯</span><b>Palaces and sights</b><small>Tickets for palaces, towers, theme parks</small></a>
+<a class="hub-card" href="hanbok-rental.html"><span>👘</span><b>Hanbok</b><small>Rent one and enter palaces free</small></a>
+<a class="hub-card" href="ski-korea.html"><span>⛷️</span><b>Skiing</b><small>Resorts near Seoul, season dates</small></a>
+<a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>DMZ, Nami Island, ski days</small></a>
+<a class="hub-card" href="activities.html"><span>🎨</span><b>Activities</b><small>Classes, temple stays, ice fishing</small></a>
+<a class="hub-card" href="everland-q-pass.html"><span>🎢</span><b>Theme parks</b><small>Everland and Lotte World</small></a>
+<a class="hub-card" href="massage-spa.html"><span>♨️</span><b>Spas and jjimjilbang</b><small>Korean bathhouses explained</small></a>
+<a class="hub-card" href="winter.html"><span>❄️</span><b>Winter in Korea</b><small>Festivals, lights and snow</small></a>
+<a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Discounted spots starting soon</small></a>
+</div>
+<p>Looking for a place rather than a theme? See <a href="destinations.html">destinations</a>: <a href="seoul.html">Seoul</a>, <a href="busan.html">Busan</a> and <a href="jeju.html">Jeju</a>.</p>
+</section>
+"""
+PLAN = head("Plan a trip to Korea", "Everything to sort out before and during your trip: entry rules, arrival, money, transport, passes, what to pack and who to call for help.") + """
+<section class="body">
+<h2>Before you go</h2>
+<div class="hub">
+<a class="hub-card" href="k-eta-2027.html"><span>🛂</span><b>K-ETA</b><small>Who needs it and the 2027 exemption</small></a>
+<a class="hub-card" href="e-arrival-card.html"><span>📝</span><b>e-Arrival card</b><small>Fill it in before you land</small></a>
+<a class="hub-card" href="before-you-go.html"><span>🧳</span><b>Checklist</b><small>eSIM, apps, trains and transit</small></a>
+<a class="hub-card" href="what-to-wear.html"><span>🧥</span><b>What to wear</b><small>Month by month</small></a>
+</div>
+<h2>Arriving and getting around</h2>
+<div class="hub">
+<a class="hub-card" href="incheon-airport-to-seoul.html"><span>✈️</span><b>Airport to Seoul</b><small>AREX, buses, late-night options</small></a>
+<a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
+<a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
+<a class="hub-card" href="p-seoul-private-car-charter.html"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
+</div>
+<h2>Money and practical help</h2>
+<div class="hub">
+<a class="hub-card" href="money-in-korea.html"><span>💵</span><b>Money</b><small>Cards, ATMs, exchange</small></a>
+<a class="hub-card" href="save-money.html"><span>💰</span><b>Save money</b><small>How to spend less</small></a>
+<a class="hub-card" href="tips.html"><span>💡</span><b>Local tips</b><small>Taxis, maps, etiquette</small></a>
+<a class="hub-card" href="faq.html"><span>❓</span><b>FAQ</b><small>Quick answers</small></a>
+<a class="hub-card" href="emergency.html"><span>🆘</span><b>Emergency</b><small>112, 119, 1330 and hospitals</small></a>
+</div>
+</section>
+"""
+
+_after = [p["slug"] for p in PAGES].index("index") + 1
+for _p in reversed([
+  {"slug": "destinations", "title": "Korea Destinations: Seoul, Busan & Jeju Compared, Routes for 5–10 Days | K-Travel Kit",
+   "desc": "Where to go in Korea: Seoul, Busan and Jeju compared, how long to stay, how to travel between them, and sample 5, 7 and 10-day routes.", "body": DESTINATIONS},
+  {"slug": "seoul", "title": "Seoul Travel Guide 2026–27: Top Sights, Where to Stay, Getting Around & Day Trips | K-Travel Kit",
+   "desc": "Seoul guide: Gyeongbokgung, Bukchon (visiting hours), Myeongdong, Hongdae, Seongsu and more, best areas to stay, airport transfer, transit and day trips.",
+   "body": SEOUL, "faq": SEOUL_FAQ, "sources": SEOUL_SRC},
+  {"slug": "seoul-neighborhoods", "title": "Where to Stay in Seoul: Myeongdong vs Hongdae vs Gangnam & More | K-Travel Kit",
+   "desc": "Seoul neighbourhoods compared for where to stay: Myeongdong, Jongno, Hongdae, Seoul Station, Itaewon, Seongsu and Gangnam, and who each suits.", "body": SEOUL_AREAS},
+  {"slug": "busan", "title": "Busan Travel Guide 2026–27: Beaches, Gamcheon, Jagalchi & KTX from Seoul | K-Travel Kit",
+   "desc": "Busan guide: Haeundae, Gwangalli, Gamcheon Culture Village, Jagalchi Market, Haedong Yonggungsa, where to stay, KTX from Seoul and getting around.",
+   "body": BUSAN, "faq": BUSAN_FAQ, "sources": BUSAN_SRC},
+  {"slug": "jeju", "title": "Jeju Island Travel Guide 2026–27: Hallasan, Sunrise Peak, Udo & Visa-Free Entry | K-Travel Kit",
+   "desc": "Jeju guide: Hallasan reservations, Seongsan Ilchulbong, Udo, Olle trails, beaches, where to stay, visa-free entry for direct flights, rental car or bus.",
+   "body": JEJU, "faq": JEJU_FAQ, "sources": JEJU_SRC},
+  {"slug": "interests", "title": "Things to Do in Korea by Interest: Food, Beauty, Shopping, Skiing & More | K-Travel Kit",
+   "desc": "Korea travel guides by interest: food, K-beauty, shopping, palaces, hanbok, skiing, day tours, theme parks, spas and winter festivals.", "body": INTERESTS},
+  {"slug": "plan-a-trip", "title": "Plan a Trip to Korea: Entry Rules, Airport, Money, Transport & Passes | K-Travel Kit",
+   "desc": "Korea trip planning in one place: K-ETA, e-arrival card, Incheon Airport transfers, transit cards, passes, money, what to wear and emergency help.", "body": PLAN},
+]):
+    PAGES.insert(_after, _p)
