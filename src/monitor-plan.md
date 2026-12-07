@@ -109,3 +109,6 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 방문자(12/6 KST, 봇 제외): 페이지뷰 2·방문 2(독일1·미국1), 둘 다 홈 직접 유입. 구글 0. 예약 0건.
 - 다음 점검: #9 seoultourism.org.
 - 2026-12-07 (사용자 요청) 구글 Search Console 색인 요청 시작, 매일 10개. 현황: 색인 생성됨 32, 미생성 26(리디렉션 18·대체 표준 8 — 정상, .html/www 중복). 오늘 요청 10개: before-you-go, faq, korea-passes(미등록 '발견됨-색인 안 됨'이었음), p-seoul-private-car-charter, last-minute-deals, attraction-tickets, whats-on, winter, activities, do. 이미 등록 확인: incheon-airport-to-seoul, ski-korea, money-in-korea. 일일 점검 5-1단계에 추가.
+- 2026-12-07 (사용자 요청) 사이트 구조 개편: japan-guide식 Destinations / Interests / Plan a trip. 신규 7페이지: destinations, seoul, seoul-neighborhoods, busan, jeju, interests, plan-a-trip. 상단 메뉴·모바일 탭바(Home/Places/Interests/Plan/SOS)·하단 링크·홈 상단 목적지 카드. IndexNow 41개 제출(네이버 200·얀덱스 202). 구글 색인 요청 11번째로 seoul 성공, 12번째(busan)에서 '할당량 초과' → 하루 한도 약 10~11개 확인.
+- 내일(12/8) 구글 색인 요청 우선순위: busan, jeju, destinations, seoul-neighborhoods, interests, plan-a-trip, index(홈 개편), 그다음 오늘 고친 페이지.
+- 다음 확장 후보(목적지 하위 페이지): 서울 5대 궁궐, 서울 시장, 부산 해운대 상세, 제주 동/서/남부, 제주 렌터카, 경주·강릉·전주 등 목적지 추가.
