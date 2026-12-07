@@ -905,3 +905,19 @@ body.pg-seoul .page-head .checked,body.pg-busan .page-head .checked,body.pg-jeju
 .ch-head:hover span{background:var(--gold,#F6C453);color:#8A0E1A}
 body.holiday .body .ch-chips a,.ch-chips a{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 .ch-chips a:hover{background:#fff!important;color:#C8172B!important}
+/* city pages: plain text title (no red box) */
+body.pg-seoul .page-head,body.pg-busan .page-head,body.pg-jeju .page-head{background:none;border:0;box-shadow:none;border-radius:0;padding:22px 0 0;margin-top:6px;color:#1d1416}
+body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{display:none}
+body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head h1{color:#1d1416;font-size:clamp(32px,4.6vw,52px)}
+/* Eat / Do / Glow: three light tints so they are easy to tell apart */
+.ch{background:var(--ch-bg);border:2px solid var(--ch-line);box-shadow:none}
+.ch-eat{--ch-bg:#FFECE9;--ch-line:#F5B9B1;--ch-ink:#C8172B}
+.ch-do{--ch-bg:#E7F5EC;--ch-line:#A9D8BA;--ch-ink:#1F7A4D}
+.ch-glow{--ch-bg:#FFF4D9;--ch-line:#F1D38A;--ch-ink:#A2620A}
+.ch-head{color:#2a2522}
+.ch-head b{color:var(--ch-ink)}
+.ch-head small{color:#5f5a55}
+.ch-head span{background:var(--ch-ink);color:#fff}
+.ch-head:hover span{background:#fff;color:var(--ch-ink)}
+body.holiday .body .ch-chips a,.ch-chips a{background:#fff;color:var(--ch-ink);border:1.5px solid var(--ch-line)}
+.ch-chips a:hover{background:var(--ch-ink)!important;color:#fff!important;border-color:var(--ch-ink)}
