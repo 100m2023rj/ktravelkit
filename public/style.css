@@ -815,3 +815,56 @@ body.holiday .foot .logo b{color:var(--gold)}
 body.holiday .page-head .checked{border-color:rgba(251,243,230,.5);background:rgba(251,243,230,.1);color:var(--cream)}
 @media(max-width:600px){body.holiday .holiday-strip{padding:12px 10px}body.holiday .holiday-strip span:first-child{font-size:min(4.6vw,20px);gap:8px}body.holiday .holiday-strip span:first-child::before,body.holiday .holiday-strip span:first-child::after{width:7px;height:7px}}
 body.holiday .page-head::after,body.holiday .hc-band::after{opacity:.16}
+
+/* ===== Holiday theme v5: Christmas red is the base, a little tree green as the accent. Overrides v4. ===== */
+body.holiday{--wine:#D62B35;--wine-2:#D62B35;--pine:#1F7A4D;--gold:#F6C453;--cream:#FFF8F2;--wine-soft:#FDECEC;
+ --serif:"Bricolage Grotesque",Poppins,"Pretendard Variable",system-ui,sans-serif;background:var(--cream)}
+body.holiday h1,body.holiday h2,body.holiday h3,body.holiday .hc-band h1,body.holiday .hc-band h2,body.holiday .hd-t b,body.holiday .he-t b,body.holiday .fact b,body.holiday .hub-card b,body.holiday .card b{font-family:var(--serif);font-weight:800;letter-spacing:-.02em}
+/* top strip: red, bold white greeting, green dots, white "See deals" pill, green ribbon line */
+body.holiday .holiday-strip{background:var(--wine);color:#fff;border-bottom:0;box-shadow:inset 0 -5px 0 var(--pine);padding:14px 16px 17px}
+body.holiday .holiday-strip span:first-child{font-family:var(--serif);font-style:normal;font-weight:800;color:#fff;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em}
+body.holiday .holiday-strip span:first-child::before,body.holiday .holiday-strip span:first-child::after{background:var(--pine);box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+body.holiday .holiday-strip .hs-more{background:#fff;color:var(--wine);border:0;border-radius:999px;padding:7px 16px;font-weight:700}
+body.holiday .holiday-strip:hover .hs-more{background:var(--pine);color:#fff}
+body.holiday .top{border-bottom:4px solid var(--wine)}
+/* section bands + page titles: red, white text, white landmark watermark, green ribbon along the bottom */
+body.holiday .hc-band,body.holiday .page-head{background:var(--wine);color:#fff;box-shadow:inset 0 -7px 0 var(--pine)}
+body.holiday .page-head{padding-bottom:clamp(40px,5vw,62px)}
+body.holiday .page-head::after,body.holiday .hc-band::after{filter:brightness(0) invert(1);opacity:.2}
+body.holiday .page-head h1,body.holiday .hc-band h1,body.holiday .hc-band h2{color:#fff}
+body.holiday .page-head p{color:#FFE7E5}
+body.holiday .page-head a{color:#fff}
+body.holiday .hk{color:#fff;display:inline-flex;align-items:center;gap:8px}
+body.holiday .hk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 2px #fff}
+body.holiday .hc-pill{background:#fff;color:var(--wine)}
+body.holiday .hc-pill:hover{background:var(--pine);color:#fff}
+body.holiday .page-head .checked{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff}
+/* cards */
+body.holiday .hcard,body.holiday .promo,body.holiday .city-deals{border:3px solid var(--wine)}
+body.holiday .hd-card{border:3px solid var(--wine)}
+body.holiday .hd-deal{background:var(--pine);color:#fff}
+body.holiday .hd-go{color:var(--wine)}
+body.holiday .hw-chips span{background:#EEF7F1;border-color:var(--pine);color:var(--pine)}
+body.holiday .hf-grid a{background:#fff;border:2px solid var(--wine)}
+body.holiday .hf-grid a:hover{background:var(--wine);color:#fff}
+body.holiday .hf-ck{background:var(--pine)}
+body.holiday .he{border:2px solid #F3D9D6}
+body.holiday .he:hover{border-color:var(--wine)}
+body.holiday .he-d{background:var(--wine)}
+body.holiday .he .ev-now{background:var(--pine);color:#fff}
+/* content */
+body.holiday .body h2::after{background:linear-gradient(90deg,var(--wine) 0 60%,var(--pine) 60%)}
+body.holiday .fact{border:2px solid var(--wine)}
+body.holiday .fact b{color:var(--wine)}
+body.holiday .card,body.holiday .hub-card,body.holiday .tour,body.holiday .sight{border:2px solid #F3D9D6}
+body.holiday .card:hover,body.holiday .hub-card:hover,body.holiday .tour:hover{border-color:var(--wine)}
+body.holiday .partner a{background:var(--wine);color:#fff}
+body.holiday .partner a:hover{background:var(--pine)}
+body.holiday .chip{border-color:var(--pine);color:var(--pine)}
+body.holiday .chip:hover,body.holiday .chip[aria-pressed=true]{background:var(--pine);color:#fff}
+body.holiday .note{background:#EEF7F1;border:2px solid var(--pine)}
+body.holiday .foot{background:var(--wine);box-shadow:inset 0 5px 0 var(--pine)}
+body.holiday .foot .logo b{color:#fff}
+body.holiday .foot nav a{color:#fff}
+body.holiday .foot .fine{color:#FFE1DE}
+@media(max-width:600px){body.holiday .holiday-strip span:first-child::before,body.holiday .holiday-strip span:first-child::after{box-shadow:0 0 0 2px #fff}}
