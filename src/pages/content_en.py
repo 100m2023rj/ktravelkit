@@ -1129,6 +1129,18 @@ def _videos():
 f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');f.className='hv-frame';b.replaceWith(f);});});</script>\n""")
 
 DEST_SHORT = {"seoul": "Palaces, food alleys, K-beauty & nightlife", "busan": "Beaches, seafood markets & hillside villages", "jeju": "Volcano island, sunrise peak & coastal trails"}
+def _side_deals():
+    # Right-hand column on the home page: last-minute deals until real ads go in the "home-side" slot.
+    items = ""
+    for d in DEALS[:3]:
+        off = round(100 * (1 - d["now"] / d["was"])) if d.get("was") else 0
+        items += (f'<a class="sd" href="{d["url"]}">' + (f'<span class="sd-off">−{off}%</span>' if off else "")
+                  + f'<b>{d["title"]}</b><small>{d["where"]}</small>'
+                  + '<span class="sd-price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "")
+                  + f'<em>{"from " if d.get("from") else ""}₩{d["now"]:,}</em></span><span class="sd-go">Book this deal →</span></a>')
+    return ('<div class="side-deals"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span><h2>Last-minute deals</h2></div></div>'
+            f'<div class="sd-list">{items}</div><a class="sd-all" href="last-minute-deals.html">See all deals →</a></div>')
+
 def _home_dests():
     out = '<div class="hd-grid">'
     for h, t, d, c1, c2 in DEST_CARDS:
@@ -1160,7 +1172,7 @@ def _home_events():
 HOME = """<div class="home">
 <aside class="home-ad" aria-label="Advertisement">
 <div class="ad" data-slot="home-side"></div>
-<a class="ad-house" href="contact.html"><span class="hk">Advertise here</span><b>Reach travelers planning a Korea trip</b><span>Tours, beauty, food and stays: list your business on K-Travel Kit.</span><span class="ad-go">Contact us →</span></a>
+""" + _side_deals() + """
 </aside>
 <section class="hcard hc-dests">
 """ + _band("Seoul · Busan · Jeju", "Where are you going?", "Compare all three →", "destinations.html", "h1") + """
