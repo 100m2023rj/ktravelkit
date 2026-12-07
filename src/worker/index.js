@@ -10,6 +10,7 @@ import DEALS from "./deals.json";
 import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
 import { adminApi, getContent } from "./admin.js";
 import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe, provider, paypal, usdRate, toUsd, createPaypalOrder } from "./pay.js";
+import { VOUCHER_DEFAULT, checkVoucher, voucherPdf, voucherEmail } from "./voucher.js";
 import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
@@ -21,7 +22,7 @@ const PHOTO_SLOTS = [
   { key: "img/busan.jpg", label: "부산 카드 사진" },
   { key: "img/jeju.jpg", label: "제주 카드 사진" },
 ];
-const DEFAULTS = { products: PRODUCTS, deals: DEALS, photos: {}, photoSlots: PHOTO_SLOTS };
+const DEFAULTS = { products: PRODUCTS, deals: DEALS, photos: {}, voucher: VOUCHER_DEFAULT, photoSlots: PHOTO_SLOTS };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -61,6 +62,62 @@ async function notify(env, b, P) {
     "Content-Transfer-Encoding: base64", "", body,
   ].join("\r\n");
   await env.MAILER.send(new EmailMessage(FROM, OWNER, raw));
+}
+
+// ---------- booking confirmation voucher (PDF by email) ----------
+async function voucherParts(env) {
+  const T = checkVoucher((await getContent(env, "voucher")) || {});
+  let logo = null;
+  if (T.logo) { const v = await env.MEDIA.get("m:" + T.logo.slice(7), "arrayBuffer"); if (v) logo = new Uint8Array(v); }
+  return { T, logo };
+}
+async function voucherFor(env, id, T0) {
+  const row = await env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(id).first();
+  if (!row) return null;
+  const S = await site(env), P = S.products.find((p) => p.slug === row.item) || { name: row.item };
+  const { T, logo } = await voucherParts(env);
+  return { row, P, T: T0 || T, bytes: voucherPdf(T0 || T, row, P, logo), id: row.id };
+}
+const SAMPLE = { id: "KTK-261224-AB12", option_name: "Sample option (2 Adult, 1 Child)", addons: "", date: "2026-12-24", time: "10:00", people: 3, total: 150000,
+  name: "Jane Smith", email: "jane@example.com", channel: "WhatsApp", contact: "+1 555 000 0000", notes: "", status: "paid", pay_status: "paid PayPal", pay_amount: "USD 112.50" };
+async function voucherPreview(env, T, slug) {
+  const S = await site(env), P = S.products.find((p) => p.slug === slug) || S.products.find((p) => p.stockPerDay != null) || S.products[0];
+  const o = (P.options || [])[0];
+  const { logo } = await voucherParts(env);
+  let lg = logo;
+  if (T.logo) { const v = await env.MEDIA.get("m:" + T.logo.slice(7), "arrayBuffer"); lg = v ? new Uint8Array(v) : null; }
+  return voucherPdf(T, { ...SAMPLE, item: P.slug, option_name: o ? o.name + " (2 Adult, 1 Child)" : SAMPLE.option_name, total: o ? o.price * 3 : SAMPLE.total }, P, lg);
+}
+const SEND_ERR = {
+  E_RECIPIENT_PLAN_RESTRICTED: "손님 메일로 보내려면 Cloudflare Workers 유료 플랜(Workers Paid)이 필요해요",
+  E_RECIPIENT_NOT_ALLOWED: "ktravelkit.com이 아직 Cloudflare 메일 발송(Email Sending)에 등록되지 않았어요",
+  E_SENDER_DOMAIN_NOT_AVAILABLE: "ktravelkit.com이 아직 Cloudflare 메일 발송(Email Sending)에 등록되지 않았어요",
+  E_EMAIL_SENDING_NOT_READY: "메일 발송 설정이 아직 진행 중이에요. 잠시 뒤 다시 보내 주세요",
+};
+async function sendVoucher(env, id) {
+  const at = new Date().toISOString();
+  try {
+    if (!env.SENDER) throw new Error("메일 발송 연결(SENDER)이 없어요");
+    const v = await voucherFor(env, id); if (!v) throw new Error("예약을 찾을 수 없어요");
+    const m = voucherEmail(v.T, v.row, v.P);
+    await env.SENDER.send({
+      from: { email: FROM, name: v.T.company }, to: v.row.email, replyTo: "info@ktravelkit.com", subject: m.subject, text: m.text, html: m.html,
+      ...(v.T.bccOwner ? { bcc: OWNER } : {}),
+      attachments: [{ content: v.bytes, filename: `${v.T.title.replace(/[^A-Za-z0-9 ]/g, "").replace(/ +/g, "-") || "Voucher"}-${v.id}.pdf`, type: "application/pdf", disposition: "attachment" }],
+    });
+    await env.DB.prepare("UPDATE bookings SET voucher_at = ?, voucher_err = NULL WHERE id = ?").bind(at, id).run();
+    return { ok: true, at };
+  } catch (e) {
+    const code = String((e && (e.code || e.message)) || e), key = Object.keys(SEND_ERR).find((k) => code.includes(k));
+    const error = key ? SEND_ERR[key] : "보내지 못했어요: " + code.slice(0, 160);
+    console.error("voucher", id, code);
+    await env.DB.prepare("UPDATE bookings SET voucher_err = ? WHERE id = ?").bind(error, id).run().catch(() => {});
+    return { ok: false, error };
+  }
+}
+async function autoVoucher(env, id) {
+  const { T } = await voucherParts(env).catch(() => ({ T: VOUCHER_DEFAULT }));
+  if (T.auto) await sendVoucher(env, id);
 }
 
 async function book(req, env, origin) {
@@ -176,6 +233,7 @@ async function paypalCapture(req, env) {
     email: row.email, channel: row.channel, contact: row.contact, notes: row.notes, paid: "PayPal " + (row.pay_amount || ""),
     left: st && P.stockPerDay != null ? Math.max(0, (st.cap ?? P.stockPerDay) - st.booked) : null };
   try { await notify(env, b, P); } catch (e) { console.error("email failed", e); }
+  await autoVoucher(env, row.id);
   return json({ ok: true, id: row.id, total: row.total, usd: (row.pay_amount || "").replace("USD ", "") });
 }
 
@@ -198,6 +256,7 @@ async function stripeWebhook(req, env) {
       email: row.email, channel: row.channel, contact: row.contact, notes: (late ? "[CHECK STOCK: paid after the hold ran out] " : "") + (row.notes || ""), paid: true,
       left: st && P.stockPerDay != null ? Math.max(0, (st.cap ?? P.stockPerDay) - st.booked) : null };
     try { await notify(env, b, P); } catch (e) { console.error("email failed", e); }
+    await autoVoucher(env, id);
   }
   if (ev.type === "checkout.session.expired" || ev.type === "checkout.session.async_payment_failed") await release(env, id);
   return json({ ok: true });
@@ -253,7 +312,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname;
     if (path.startsWith("/api/admin/")) {
-      try { return await adminApi(req, env, url, DEFAULTS); } catch (e) { console.error(e); return json({ error: "서버 오류: " + String(e).slice(0, 200) }, 500); }
+      try { return await adminApi(req, env, url, DEFAULTS, { preview: voucherPreview, pdfFor: (e, id) => voucherFor(e, id), send: sendVoucher }); } catch (e) { console.error(e); return json({ error: "서버 오류: " + String(e).slice(0, 200) }, 500); }
     }
     if (path.startsWith("/media/")) return media(env, path.slice(7).replace(/[^a-z0-9-]/g, ""));
     if (path === "/api/stock" && req.method === "GET") {

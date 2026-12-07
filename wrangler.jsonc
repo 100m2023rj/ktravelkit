@@ -19,7 +19,9 @@
     { "binding": "DB", "database_name": "ktravelkit-bookings", "database_id": "b43e8a8e-a569-49d5-a440-479653c525a5" }
   ],
   "send_email": [
-    { "name": "MAILER", "destination_address": "100m2023rj@gmail.com" }
+    { "name": "MAILER", "destination_address": "100m2023rj@gmail.com" },
+    // Customer emails (booking vouchers). Needs Workers Paid + ktravelkit.com onboarded to Email Sending.
+    { "name": "SENDER" }
   ],
   "observability": { "enabled": true }
 }

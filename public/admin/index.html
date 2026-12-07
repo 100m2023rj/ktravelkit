@@ -63,6 +63,10 @@ td input{padding:7px 8px}
 .cal .sold{background:#fde8e6}
 .cal .custom{border-color:#C8172B}
 .deal{border:1px solid #eadfd8;border-radius:14px;padding:14px;margin-bottom:12px;background:#fffdfb}
+.vlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.vprev{position:sticky;top:70px}
+.vprev iframe{width:100%;height:78vh;border:1px solid #eadfd8;border-radius:12px;background:#fff}
+@media(max-width:900px){.vlay{grid-template-columns:1fr}.vprev{position:static}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1b1a;color:#fff;padding:12px 18px;border-radius:12px;z-index:20;max-width:90vw}
 .toast.err{background:#C8172B}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eadfd8;padding:10px 0;z-index:6}
@@ -81,7 +85,7 @@ td input{padding:7px 8px}
 </div>
 <div id="app" hidden>
 <header><div class="wrap"><b>K-Travel Kit 관리자</b>
-<nav class="tabs" id="tabs"><button data-t="products" class="on">상품·가격</button><button data-t="rules">재고·마감</button><button data-t="deals">막판 할인</button><button data-t="photos">사진</button><button data-t="bookings">예약 내역</button></nav>
+<nav class="tabs" id="tabs"><button data-t="products" class="on">상품·가격</button><button data-t="rules">재고·마감</button><button data-t="deals">막판 할인</button><button data-t="photos">사진</button><button data-t="voucher">바우처</button><button data-t="bookings">예약 내역</button></nav>
 <div class="right"><a href="/" target="_blank" style="color:#fff">사이트 보기 ↗</a><button class="link" id="logout">로그아웃</button></div></div></header>
 <main class="wrap" id="view"></main>
 <div class="savebar"><div class="wrap"><span id="dirtyNote" class="hint">저장하면 사이트에 바로 반영돼요.</span><button class="btn pri" id="saveBtn" style="margin-left:auto">저장</button></div></div>
@@ -143,6 +147,7 @@ function draw() {
   if (tab === "deals") drawDeals(v);
   if (tab === "photos") drawPhotos(v);
   if (tab === "bookings") drawBookings(v);
+  if (tab === "voucher") drawVoucher(v);
 }
 $("#saveBtn").onclick = function () {
   var keys = Object.keys(dirty); if (!keys.length) { toast("바뀐 내용이 없어요"); return; }
@@ -179,11 +184,14 @@ function drawProducts(v) {
     + '<label class="inline"><input type="checkbox" data-k="hidden"' + (p.hidden ? " checked" : "") + '> 사이트에서 숨기기</label></div>'
     + '<h3>소개</h3>' + field("", "about", p.about, "textarea")
     + '<h3>알아두세요 (한 줄에 하나씩)</h3><label><textarea data-k="goodText" style="min-height:140px">' + esc(p.good.join("\n")) + '</textarea></label>'
-    + field("결제 안내", "pay", p.pay) + '</div>';
+    + field("결제 안내", "pay", p.pay)
+    + '<h3>바우처에 들어갈 안내 (영어)</h3><p class="hint">예약 확정 PDF에만 나와요. 사이트에는 안 보여요.</p>'
+    + field("만나는 곳·찾아가는 법", "voucherMeet", p.voucherMeet, "textarea", "예: Your driver waits at arrivals exit with a sign showing your name.")
+    + field("준비물·주의사항", "voucherNote", p.voucherNote, "textarea", "예: Send your flight number on WhatsApp the day before.") + '</div>';
   h += '<div class="card"><h2>가격</h2><div class="grid">'
     + '<label class="inline"><input type="checkbox" data-k="perGroup"' + (p.perGroup ? " checked" : "") + '> 그룹·차량당 가격 (체크 안 하면 1인당)</label>'
     + field("단위", "unit", p.unit, "text", "예: car, ticket (비우면 단위 없음)") + field("1회 최대 인원", "maxPeople", p.maxPeople, "number")
-    + '<label class="inline"><input type="checkbox" data-k="payNow"' + (p.payNow !== false ? " checked" : "") + '> 예약할 때 바로 카드 결제 (Stripe 연결 시, 하루 기본 재고가 있는 상품만)</label></div>'
+    + '<label class="inline"><input type="checkbox" data-k="payNow"' + (p.payNow !== false ? " checked" : "") + '> 예약할 때 바로 카드 결제 (PayPal 연결 시, 하루 기본 재고가 있는 상품만)</label></div>'
     + '<h3>가격 종류</h3><p class="hint">성인·어린이처럼 사람마다 가격이 다르면 2개 이상 넣으세요. 1개 이하면 옵션마다 가격 하나만 써요. 종류가 있으면 손님이 종류별로 인원을 골라요.</p>'
     + '<table><tr><th>이름 (영어)</th><th>설명 (예: 13세 이상)</th><th></th></tr>' + p.types.map(function (t, i) {
       return '<tr data-ty="' + i + '"><td><input data-tk="name" value="' + esc(t.name) + '"></td><td><input data-tk="note" value="' + esc(t.note) + '"></td><td><button class="btn sm danger" data-tdel>✕</button></td></tr>';
@@ -418,11 +426,82 @@ function drawBookings(v) {
   v.innerHTML = '<h2>예약 내역</h2><p class="hint">최근 200건</p><div class="card" id="bk">불러오는 중…</div>';
   api("/bookings").then(function (r) {
     if (!r.rows.length) { $("#bk", v).textContent = "아직 예약이 없어요."; return; }
-    $("#bk", v).innerHTML = '<div style="overflow-x:auto"><table><tr><th>예약번호</th><th>이용일</th><th>상품·옵션</th><th>인원</th><th>금액</th><th>손님</th><th>연락</th><th>상태</th><th>접수</th></tr>' + r.rows.map(function (b) {
+    $("#bk", v).innerHTML = '<div style="overflow-x:auto"><table><tr><th>예약번호</th><th>이용일</th><th>상품·옵션</th><th>인원</th><th>금액</th><th>손님</th><th>연락</th><th>상태</th><th>바우처</th><th>접수</th></tr>' + r.rows.map(function (b) {
       return '<tr><td>' + esc(b.id) + '</td><td>' + esc(b.date) + ' ' + esc(b.time || "") + '</td><td>' + esc(b.item) + '<br><small>' + esc(b.option_name) + (b.addons ? " + " + esc(b.addons) : "") + '</small></td><td>' + esc(b.people) + '</td><td>' + won(b.total)
-        + '</td><td>' + esc(b.name) + '<br><small>' + esc(b.email) + '</small></td><td>' + esc(b.channel) + '<br><small>' + esc(b.contact) + '</small></td><td>' + esc({ paid: "결제 완료", awaiting_payment: "결제 중", expired: "결제 안 됨", pending: "확인 필요" }[b.status] || b.status) + (b.pay_amount ? '<br><small>' + esc(b.pay_amount) + '</small>' : '') + '</td><td><small>' + esc((b.created_at || "").replace("T", " ").slice(0, 16)) + '</small></td></tr>';
+        + '</td><td>' + esc(b.name) + '<br><small>' + esc(b.email) + '</small></td><td>' + esc(b.channel) + '<br><small>' + esc(b.contact) + '</small></td><td>' + esc({ paid: "결제 완료", awaiting_payment: "결제 중", expired: "결제 안 됨", pending: "확인 필요", confirmed: "확정" }[b.status] || b.status) + (b.pay_amount ? '<br><small>' + esc(b.pay_amount) + '</small>' : '') + '</td><td>' + vcell(b) + '</td><td><small>' + esc((b.created_at || "").replace("T", " ").slice(0, 16)) + '</small></td></tr>';
     }).join("") + '</table></div>';
+    $("#bk", v).querySelectorAll("[data-vsend]").forEach(function (btn) { btn.onclick = function () {
+      var id = btn.dataset.vsend, pend = btn.dataset.pend;
+      if (!confirm(pend ? id + " 예약을 확정하고 손님에게 바우처를 보낼까요?" : id + " 바우처를 손님 이메일로 보낼까요?")) return;
+      btn.disabled = true; btn.textContent = "보내는 중…";
+      api("/voucher/send", { method: "POST", body: { id: id } }).then(function () { toast("바우처를 보냈어요"); }).catch(function (e) { toast(e.message, true); }).then(function () { drawBookings(v); });
+    }; });
   }).catch(function (e) { $("#bk", v).textContent = e.message; });
+}
+function vcell(b) {
+  if (b.status === "awaiting_payment" || b.status === "expired") return '<small class="hint">-</small>';
+  var st = b.voucher_at ? '<small style="color:#1d7a3a">보냄 ' + esc(new Date(Date.parse(b.voucher_at) + 9 * 3600e3).toISOString().replace("T", " ").slice(5, 16)) + '</small>' : (b.voucher_err ? '<small style="color:#C8172B">' + esc(b.voucher_err) + '</small>' : '<small class="hint">안 보냄</small>');
+  var pend = b.status === "pending";
+  return st + '<div class="row" style="margin-top:4px"><a class="btn sm" target="_blank" href="/api/admin/voucher/pdf?id=' + encodeURIComponent(b.id) + '">PDF</a>'
+    + '<button class="btn sm' + (pend ? ' pri' : '') + '" data-vsend="' + esc(b.id) + '"' + (pend ? ' data-pend="1"' : '') + '>' + (pend ? '확정 + 보내기' : (b.voucher_at ? '다시 보내기' : '보내기')) + '</button></div>';
+}
+
+/* ---------- voucher ---------- */
+var prevTimer = null, prevUrl = null, prevItem = "";
+function drawVoucher(v) {
+  var T = D.voucher;
+  var tf = function (label, key, type, hint) { return field(label, key, T[key], type, hint).replace(/data-k=/g, "data-vk="); };
+  var shows = [["lead", "대표 예약자 이름"], ["email", "이메일"], ["contact", "연락처(메신저)"], ["guests", "인원"], ["payment", "결제 금액·방법"], ["place", "장소(업체·지역·역)"]];
+  v.innerHTML = '<h2>예약 확정 바우처</h2><p class="hint">예약이 결제되면(또는 예약 내역에서 ‘확정 + 보내기’를 누르면) 손님 이메일로 이 PDF가 가요. 손님이 읽는 글이라 영어로 쓰세요. 오른쪽 미리보기는 샘플 예약이에요.</p>'
+    + '<div class="vlay"><div>'
+    + '<div class="card"><label class="inline"><input type="checkbox" data-vk="auto"' + (T.auto ? " checked" : "") + '> 결제가 끝나면 자동으로 보내기</label>'
+    + '<label class="inline" style="margin-top:8px"><input type="checkbox" data-vk="bccOwner"' + (T.bccOwner ? " checked" : "") + '> 나도 숨은참조로 한 부 받기</label></div>'
+    + '<div class="card"><h3 style="margin-top:0">머리글</h3><div class="grid">' + tf("회사 이름", "company") + tf("한 줄 소개", "tagline") + tf("문서 제목", "title", "text", "예: Booking Confirmation, E-Voucher")
+    + '<label>대표 색<input type="color" data-vk="color" value="' + esc(T.color) + '" style="height:42px;padding:4px"></label></div>'
+    + tf("연락처 줄", "contact", "text", "머리글 오른쪽에 작게 나와요")
+    + '<h3>로고</h3><div class="thumbs">' + (T.logo ? '<div class="thumb"><img src="' + esc(T.logo) + '" alt="" style="object-fit:contain;background:#fff"><div class="row"><button class="btn sm danger" id="vDelLogo">삭제</button></div></div>' : "") + '</div>'
+    + '<p><label class="btn sm" style="display:inline-block">' + (T.logo ? "로고 바꾸기" : "로고 올리기") + '<input type="file" accept="image/*" id="vLogo" hidden></label> <span class="hint">PNG도 돼요 (흰 바탕으로 바꿔서 넣어요)</span></p></div>'
+    + '<div class="card"><h3 style="margin-top:0">바우처에 보일 항목</h3><div class="days">' + shows.map(function (x) { return '<label><input type="checkbox" data-vs="' + x[0] + '"' + (T.show[x[0]] ? " checked" : "") + '> ' + x[1] + '</label>'; }).join("") + '</div>'
+    + '<p class="hint">예약번호·상품·옵션·날짜·시간은 항상 나와요. 상품별 ‘만나는 곳’, ‘준비물’은 상품·가격 탭에서 써요.</p></div>'
+    + '<div class="card"><h3 style="margin-top:0">안내 문구</h3>' + tf("이용 방법", "howTo", "textarea") + tf("취소 규정", "policy", "textarea") + tf("도움이 필요할 때", "help", "textarea") + tf("맨 아래 인사말", "footer") + '</div>'
+    + '<div class="card"><h3 style="margin-top:0">이메일</h3>' + tf("제목", "subject") + tf("본문", "message", "textarea", "{name} 이름, {id} 예약번호, {product} 상품, {option} 옵션, {date} 날짜, {time} 시간, {total} 금액이 자동으로 바뀌어요")
+    + '</div></div>'
+    + '<div class="vprev"><div class="row" style="margin-bottom:8px"><b>미리보기</b><select id="vItem" style="width:auto;margin-left:auto"><option value="">상품 고르기</option>' + D.products.filter(function (p) { return p.slug; }).map(function (p) { return '<option value="' + esc(p.slug) + '">' + esc(p.name) + '</option>'; }).join("") + '</select></div><iframe id="vFrame" title="바우처 미리보기"></iframe></div></div>';
+  $("#vItem", v).value = prevItem;
+  v.querySelectorAll("[data-vk]").forEach(function (inp) {
+    inp.oninput = inp.onchange = function () { var k = inp.dataset.vk; T[k] = inp.type === "checkbox" ? inp.checked : inp.value; markDirty("voucher"); preview(); };
+  });
+  v.querySelectorAll("[data-vs]").forEach(function (inp) { inp.onchange = function () { T.show[inp.dataset.vs] = inp.checked; markDirty("voucher"); preview(); }; });
+  $("#vItem", v).onchange = function () { prevItem = this.value; preview(); };
+  var dl = $("#vDelLogo", v); if (dl) dl.onclick = function () { T.logo = ""; markDirty("voucher"); draw(); };
+  $("#vLogo", v).onchange = function () {
+    var f = this.files[0]; if (!f) return; toast("올리는 중…");
+    toJpeg(f).then(upload).then(function (u) { T.logo = u; markDirty("voucher"); draw(); toast("올렸어요. 저장을 누르면 반영돼요."); }).catch(function (e) { toast(e.message, true); });
+  };
+  preview(true);
+}
+// The PDF can only hold JPEG pictures, so logos are turned into a JPEG on a white background here.
+function toJpeg(file) {
+  return new Promise(function (ok, no) {
+    var img = new Image(), u = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(function (b) { b ? ok(new File([b], "logo.jpg", { type: "image/jpeg" })) : no(new Error("이미지를 바꾸지 못했어요")); }, "image/jpeg", 0.92);
+    };
+    img.onerror = function () { no(new Error("이미지를 열 수 없어요")); }; img.src = u;
+  });
+}
+function preview(now) {
+  clearTimeout(prevTimer);
+  prevTimer = setTimeout(function () {
+    fetch("/api/admin/voucher/preview", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ template: D.voucher, item: prevItem }) })
+      .then(function (r) { if (!r.ok) throw new Error("미리보기를 만들지 못했어요"); return r.blob(); })
+      .then(function (b) { var f = $("#vFrame"); if (!f) return; if (prevUrl) URL.revokeObjectURL(prevUrl); prevUrl = URL.createObjectURL(b); f.src = prevUrl + "#toolbar=0&view=FitH"; })
+      .catch(function (e) { toast(e.message, true); });
+  }, now ? 0 : 600);
 }
 
 load().catch(function () { showLogin(); });

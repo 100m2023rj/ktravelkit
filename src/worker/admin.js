@@ -1,5 +1,6 @@
 // /api/admin/*: the owner's editor. One password (Worker secret ADMIN_PASSWORD), a signed cookie for 7 days.
 import { kstToday, addDays } from "./rules.js";
+import { checkVoucher } from "./voucher.js";
 
 const COOKIE = "ktk_admin";
 const WEEK = 7 * 86400;
@@ -71,6 +72,7 @@ function checkProducts(list) {
       cutoffDays: p.cutoffDays === "" || p.cutoffDays == null ? null : int(p.cutoffDays, 0, 60), cutoff: HM.test(p.cutoff) ? p.cutoff : "18:00",
       stockPerDay: p.stockPerDay === "" || p.stockPerDay == null ? null : int(p.stockPerDay, 0, 100000),
       hidden: !!p.hidden, payNow: p.payNow !== false,
+      voucherMeet: str(p.voucherMeet, 400), voucherNote: str(p.voucherNote, 800),
     };
     if (out.cutoffDays == null) delete out.cutoffDays;
     if (p.slots && p.slots.length) out.slots = p.slots.filter((t) => HM.test(t));
@@ -92,10 +94,10 @@ function checkPhotos(map) {
   for (const [k, v] of Object.entries(map || {})) if (/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(k) && /^\/media\/[a-z0-9-]+$/.test(v)) out[k] = v;
   return out;
 }
-const CHECK = { products: checkProducts, deals: checkDeals, photos: checkPhotos };
+const CHECK = { products: checkProducts, deals: checkDeals, photos: checkPhotos, voucher: checkVoucher };
 
 // ---------- routes ----------
-export async function adminApi(req, env, url, defaults) {
+export async function adminApi(req, env, url, defaults, V = {}) {
   const path = url.pathname.slice("/api/admin".length);
   if (path === "/login" && req.method === "POST") {
     if (!env.ADMIN_PASSWORD) return json({ error: "아직 비밀번호가 없어요. Cloudflare에서 ADMIN_PASSWORD를 먼저 추가하세요." }, 503);
@@ -121,7 +123,7 @@ export async function adminApi(req, env, url, defaults) {
     out.photoSlots = defaults.photoSlots;
     return json(out);
   }
-  const m = path.match(/^\/data\/(products|deals|photos)$/);
+  const m = path.match(/^\/data\/(products|deals|photos|voucher)$/);
   if (m && req.method === "PUT") {
     let v; try { v = CHECK[m[1]](await req.json()); } catch (e) { return json({ error: typeof e === "string" ? e : "저장할 수 없는 형식이에요" }, 400); }
     return json({ ok: true, saved: await putContent(env, m[1], v), value: v });
@@ -148,8 +150,27 @@ export async function adminApi(req, env, url, defaults) {
     return json({ ok: true });
   }
   if (path === "/bookings" && req.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, pay_status, pay_amount, created_at FROM bookings ORDER BY created_at DESC LIMIT 200").all();
+    const { results } = await env.DB.prepare("SELECT id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, pay_status, pay_amount, voucher_at, voucher_err, created_at FROM bookings ORDER BY created_at DESC LIMIT 200").all();
     return json({ rows: results });
+  }
+  // vouchers
+  const pdf = (bytes, name) => new Response(bytes, { headers: { "content-type": "application/pdf", "content-disposition": `inline; filename="${name}.pdf"`, "cache-control": "no-store" } });
+  if (path === "/voucher/preview" && req.method === "POST") {
+    let f = {}; try { f = await req.json(); } catch {}
+    return pdf(await V.preview(env, checkVoucher(f.template), String(f.item || "")), "voucher-preview");
+  }
+  if (path === "/voucher/pdf" && req.method === "GET") {
+    const r = await V.pdfFor(env, url.searchParams.get("id") || "");
+    return r ? pdf(r.bytes, r.id) : json({ error: "예약을 찾을 수 없어요" }, 404);
+  }
+  if (path === "/voucher/send" && req.method === "POST") {
+    let f = {}; try { f = await req.json(); } catch {}
+    const row = await env.DB.prepare("SELECT status FROM bookings WHERE id = ?").bind(String(f.id || "")).first();
+    if (!row) return json({ error: "예약을 찾을 수 없어요" }, 404);
+    if (row.status === "awaiting_payment" || row.status === "expired") return json({ error: "결제가 끝나지 않은 예약이에요" }, 400);
+    if (row.status === "pending") await env.DB.prepare("UPDATE bookings SET status = 'confirmed' WHERE id = ?").bind(String(f.id)).run();
+    const r = await V.send(env, String(f.id));
+    return r.ok ? json({ ok: true, at: r.at }) : json({ error: r.error }, 502);
   }
   return json({ error: "Not found" }, 404);
 }

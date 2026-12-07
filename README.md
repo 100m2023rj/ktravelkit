@@ -21,6 +21,13 @@ Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
   When nothing is saved, the defaults built from `src/pages/booking.py` / `content_en.py` (src/worker/products.json, deals.json) are used.
 - Local test: `node --experimental-sqlite` harness (D1 → sqlite, KV → Map, ASSETS → ./public).
 
+## Booking confirmation voucher (PDF by email)
+- Designed in /admin → 바우처 (content key `voucher`, live PDF preview). Per-product text: 상품·가격 → 바우처에 들어갈 안내 (`voucherMeet`, `voucherNote`).
+- Sent automatically when a booking is paid (PayPal/Stripe) if "자동으로 보내기" is on; pay-later bookings: 예약 내역 → 확정 + 보내기. Admin can download the PDF or resend.
+- PDF is drawn by src/worker/pdf.js (Helvetica, JPEG logo; logos are converted to JPEG in the admin). English/Latin text only.
+- Sent with the `SENDER` send_email binding. Needs **Workers Paid** (customer addresses) and **ktravelkit.com onboarded to Email Sending**. Until then the send fails and the reason shows in 예약 내역.
+- D1: `voucher_at`, `voucher_err` columns (applied).
+
 ## Online payment (PayPal Checkout, used first)
 - Worker secrets: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` (PayPal Developer → Apps & Credentials → your app, Live). Optional variable `PAYPAL_ENV = "sandbox"` for testing with sandbox keys.
 - If both PayPal and Stripe keys exist, PayPal is used. Without any keys, bookings work as before (no payment).
