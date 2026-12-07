@@ -1601,11 +1601,7 @@ def _pass_nav():
              ("korail", "Korail Pass"), ("climate", "Climate Card"), ("wowpass", "WOWPASS")]
     return '<div class="partner">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in items) + "</div>\n"
 
-PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy, with what each one gets you, what those places normally cost, where to buy it and how to use it, so you can do the maths before you pay.") + facts(
-    ("Seoul attractions", "from ₩49,000", "Discover Seoul Pass"),
-    ("Busan attractions", "from ₩45,000", "Visit Busan Pass"),
-    ("Busan by train, 40% off", "₩15,000", "K-Tour Pass, ends Dec 31"),
-    ("Seoul subway & bus", "₩5,000/day", "Climate Card")) + """
+PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy, with what each one gets you, what those places normally cost, where to buy it and how to use it, so you can do the maths before you pay.") + """
 <section class="body">
 """ + _pass_nav() + """
 <h2>Which pass fits your trip?</h2>
@@ -1752,6 +1748,37 @@ PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy,
 </div>
 </section>
 """
+# Passes page: tabs instead of one long scroll. "Compare" first, then one tab per pass.
+PASS_TABS = [("compare", "Compare all", "Which one fits?", ""),
+             ("seoul", "Discover Seoul Pass", "Seoul sights", "from ₩49,000"),
+             ("busan", "Visit Busan Pass", "Busan sights", "from ₩45,000"),
+             ("ktour", "K-Tour Pass", "Seoul → Busan train", "₩15,000"),
+             ("korail", "Korail Pass", "KTX across Korea", "from ₩131,000"),
+             ("climate", "Climate Card", "Seoul subway & bus", "₩5,000/day"),
+             ("wowpass", "WOWPASS", "Pay & ride card", "₩5,000 card")]
+def _pass_tabs(html):
+    a = html.index('<h2>Which pass fits your trip?</h2>'); b = html.index('<h2>Keep reading</h2>')
+    mid = html[a:b]
+    parts = mid.split('<h2 id="')
+    panels = f'<div class="pt-panel" id="p-compare" role="tabpanel">{parts[0]}</div>\n'
+    for part in parts[1:]:
+        pid = part[:part.index('"')]
+        panels += (f'<div class="pt-panel" id="p-{pid}" role="tabpanel"><h2 id="{part}'
+                   '<a class="pt-back" href="#compare">← Compare all passes</a></div>\n')
+    bar = ('<div class="pt-bar" role="tablist" aria-label="Choose a pass">' + "".join(
+        f'<a class="pt-tab" role="tab" href="#{i}" data-t="{i}"><b>{n}</b><small>{d}</small>' + (f'<em>{pr}</em>' if pr else '') + '</a>'
+        for i, n, d, pr in PASS_TABS) + '</div>\n')
+    js = """<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.pt-tab')),panels=[].slice.call(document.querySelectorAll('.pt-panel'));if(!tabs.length)return;
+function show(id,scroll){panels.forEach(function(p){p.hidden=p.id!=='p-'+id});tabs.forEach(function(t){var on=t.dataset.t===id;t.setAttribute('aria-selected',on);if(on&&t.scrollIntoView)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-12;});
+if(scroll)setTimeout(function(){document.querySelector('.pt-bar').scrollIntoView({block:'start'})},30);}
+function go(id,scroll){show(id,scroll);history.replaceState(null,'','#'+id);}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(document.getElementById('p-'+id))a.addEventListener('click',function(e){e.preventDefault();go(id,!a.classList.contains('pt-tab'));});});
+var h=location.hash.slice(1);show(document.getElementById('p-'+h)?h:'compare',!!h);})();</script>"""
+    nav = _pass_nav()
+    html = html[:a] + bar + panels + js + "\n" + html[b:]
+    return html.replace(nav, "", 1)
+PASSES = _pass_tabs(PASSES)
+
 PASSES_FAQ = [
   ("Can Koreans buy these passes?", "No. The Discover Seoul Pass, Visit Busan Pass, K-Tour Pass, Korail Pass and WOWPASS are for foreign visitors, and sellers may ask for your passport. The Climate Card short-term pass is open to anyone."),
   ("When does a timed pass start counting?", "At your first use, not at purchase. The Discover Seoul Pass and Visit Busan Pass start at the first attraction (for Seoul, an AREX ride also counts). The Climate Card is different: it starts the moment you load it."),
