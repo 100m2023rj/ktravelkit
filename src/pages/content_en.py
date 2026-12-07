@@ -785,6 +785,12 @@ def _deal(d):
             f'<b>{"from " if d.get("from") else ""}₩{d["now"]:,}</b></p><p class="cd"></p>'
             f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
 
+# Christmas promo banner (made in Canva). Wide image on desktop, 4:5 image on phones.
+PROMO = ('<a class="promo" href="last-minute-deals.html"><picture>'
+         '<source media="(max-width:640px)" srcset="img/promo-mobile.jpg" width="800" height="1000">'
+         '<img src="img/promo-wide.jpg" width="1584" height="396" loading="lazy" decoding="async" '
+         'alt="Christmas Sale: Big Discounts. Last-minute deals in Seoul, Busan and Jeju. See deals"></picture></a>\n')
+
 # Deals by city: each deal has "city" (seoul / busan / jeju). Shown as a badge on the home city cards
 # and at the top of each city page.
 def deal_count(city):
@@ -1154,6 +1160,7 @@ HOME = """<div class="home">
 <div class="hc-body"><p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
 """ + _home_dests() + """</div>
 </section>
+""" + PROMO + """
 
 <section class="hcard hc-who">
 """ + _band("Who picks what's here", "Checked by a licensed Korea tour guide", "About us →", "about.html") + """
@@ -2248,7 +2255,7 @@ PLAN = head("Plan a trip to Korea", "Everything to sort out before and during yo
 """
 
 for _v, _c in (("SEOUL", "seoul"), ("BUSAN", "busan"), ("JEJU", "jeju")):
-    globals()[_v] = globals()[_v].replace('<section class="body">', _city_deals(_c) + '<section class="body">', 1)
+    globals()[_v] = globals()[_v].replace('<section class="body">', PROMO + _city_deals(_c) + '<section class="body">', 1)
 
 _after = [p["slug"] for p in PAGES].index("index") + 1
 for _p in reversed([
