@@ -793,13 +793,12 @@ CITY_NAME = {"seoul": "Seoul", "busan": "Busan", "jeju": "Jeju"}
 def _city_deals(city):
     ds = [d for d in DEALS if d.get("city", "seoul") == city]
     if not ds:
-        return (f'<section class="city-deals empty"><div class="cd-head"><span class="cd-kicker">Last-minute deals</span>'
-                f'<b>No {CITY_NAME[city]} deals right now</b><span>New unsold spots appear daily. '
-                '<a href="last-minute-deals.html">See all deals</a></span></div></section>\n')
-    return (f'<section class="city-deals"><div class="cd-head"><span class="cd-kicker">Last-minute deals</span>'
-            f'<b>{len(ds)} {CITY_NAME[city]} deal{"s" if len(ds) > 1 else ""} starting soon</b>'
-            '<span>Unsold spots, cheaper because they start soon. <a href="last-minute-deals.html">See all deals</a></span></div>'
-            '<div class="cards">' + "".join(_deal(d) for d in ds) + '</div></section>\n')
+        return (f'<section class="city-deals empty"><div class="hc-band"><div class="hc-bt"><span class="hk">Last-minute deals</span>'
+                f'<h2>No {CITY_NAME[city]} deals right now</h2></div><a class="hc-pill" href="last-minute-deals.html">See all deals →</a></div>'
+                '<p class="cd-sub">New unsold spots appear daily, cheaper because they start soon.</p></section>\n')
+    return (f'<section class="city-deals"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span>'
+            f'<h2>{len(ds)} {CITY_NAME[city]} deal{"s" if len(ds) > 1 else ""} starting soon</h2></div><a class="hc-pill" href="last-minute-deals.html">See all deals →</a></div>'
+            '<div class="cd-body"><div class="cards">' + "".join(_deal(d) for d in ds) + '</div></div></section>\n')
 
 LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
     ("What", "Unsold spots", "tours, beauty, hanbok, activities"),
@@ -1103,6 +1102,10 @@ HANBOK_FAQ = [
 # {"yt": "VIDEO_ID", "tag": "START HERE", "title": "Who I am and why you can trust these picks", "link": "about.html", "cta": "About me"}
 VIDEOS = [
 ]
+def _band(kicker, title, pill=None, href=None, h="h2"):
+    return (f'<div class="hc-band"><div class="hc-bt"><span class="hk">{kicker}</span><{h}>{title}</{h}></div>'
+            + (f'<a class="hc-pill" href="{href}">{pill}</a>' if pill else "") + '</div>')
+
 def _videos():
     if not VIDEOS:
         return ""
@@ -1111,18 +1114,19 @@ def _videos():
         f'<img src="https://i.ytimg.com/vi/{v["yt"]}/hqdefault.jpg" alt="" loading="lazy">'
         f'<span class="hv-tag">{v.get("tag", "")}</span><span class="hv-btn" aria-hidden="true"></span><span class="hv-t">{v["title"]}</span></button>'
         + (f'<a class="hv-cta" href="{v["link"]}">{v.get("cta", "See more")} →</a>' if v.get("link") else "") + '</div>' for v in VIDEOS)
-    return ('<section class="hcard hc-videos"><span class="hk">Videos</span><div class="hc-row"><h2>Watch before you go</h2></div>'
-            f'<div class="hv-row">{items}</div><p class="hv-also">Also on Instagram · TikTok · YouTube</p></section>\n'
+    return ('<section class="hcard hc-videos">' + _band("Videos", "Watch before you go") +
+            f'<div class="hc-body"><div class="hv-row">{items}</div><p class="hv-also">Also on Instagram · TikTok · YouTube</p></div></section>\n'
             """<script>document.querySelectorAll('.hv-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');
 f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');f.className='hv-frame';b.replaceWith(f);});});</script>\n""")
 
+DEST_SHORT = {"seoul": "Palaces, food alleys, K-beauty & nightlife", "busan": "Beaches, seafood markets & hillside villages", "jeju": "Volcano island, sunrise peak & coastal trails"}
 def _home_dests():
     out = '<div class="hd-grid">'
     for h, t, d, c1, c2 in DEST_CARDS:
         city = h[:-5]; n = deal_count(city)
         badge = f'<span class="hd-deal">{n} last-minute deal{"s" if n > 1 else ""}</span>' if n else ""
         out += (f'<a class="hd-card" href="{h}" style="--c1:{c1};--c2:{c2}"><img src="img/{city}.jpg" alt="" loading="lazy" decoding="async">'
-                f'{badge}<span class="hd-t"><b>{t}</b><small>{d}</small></span></a>')
+                f'{badge}<span class="hd-t"><b>{t}</b><small>{DEST_SHORT.get(city, d)}</small><span class="hd-go">Explore {t} →</span></span></a>')
     return out + "</div>"
 
 HOME_FLY = [
@@ -1134,9 +1138,9 @@ HOME_FLY = [
   ("tours", "Tours to book early"),
 ]
 def _home_events():
+    import datetime as _d
     out = '<div class="he-list">'
     for e in sorted(EVENTS, key=lambda e: e["start"]):
-        import datetime as _d
         x = _d.date.fromisoformat(e["start"])
         meta = " · ".join(v for v in [e["where"].split(",")[0].split(" (")[0], e["price"]] if v)
         out += (f'<a class="he" href="{e["link"]}" data-start="{e["start"]}" data-end="{e["end"]}">'
@@ -1144,37 +1148,30 @@ def _home_events():
                 f'<span class="he-t"><b>{e["name"]}</b><small>{meta}</small></span><span class="ev-now">Now on</span></a>')
     return out + "</div>"
 
-HOME = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap">
-<div class="home">
+HOME = """<div class="home">
 <section class="hcard hc-dests">
-<span class="hk">Destinations</span>
-<h1>Where are you going?</h1>
-<p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
-""" + _home_dests() + """
-<a class="hc-more" href="destinations.html">Not sure? Compare all three →</a>
+""" + _band("Seoul · Busan · Jeju", "Where are you going?", "Compare all three →", "destinations.html", "h1") + """
+<div class="hc-body"><p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
+""" + _home_dests() + """</div>
 </section>
 
 <section class="hcard hc-who">
-<span class="hk">Who picks what's here</span>
-<div class="hw-top"><span class="hw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5.2c0 4.6 3.3 8.3 8 9.3 4.7-1 8-4.7 8-9.3V6.5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
-<h2>Checked by a licensed Korea tour guide</h2></div>
+""" + _band("Who picks what's here", "Checked by a licensed Korea tour guide", "About us →", "about.html") + """
+<div class="hc-body">
 <p>Our founder spent 3+ years as a tour operator for tours sold on Klook, KKday and Trip.com, talking with about 10,000 travelers a year. Every listing here has been checked, and we'll tell you when something isn't worth your money.</p>
 <div class="hw-chips"><span>Licensed tour guide</span><span>Ex-tour operator</span><span>Ads always labeled</span></div>
-<a class="hc-more" href="about.html">About us →</a>
+</div>
 </section>
 
 """ + _videos() + """
 <section class="hcard hc-fly">
-<span class="hk">Before you fly</span>
-<a class="hf-head" href="before-you-go.html"><h2>Pre-flight checklist</h2><span aria-hidden="true">→</span></a>
-<div class="hf-grid">""" + "".join(f'<a href="{s_}.html"><span class="hf-ck" aria-hidden="true">✓</span>{n}</a>' for s_, n in HOME_FLY) + """</div>
+""" + _band("Before you fly", "Your pre-flight checklist", "Open checklist →", "before-you-go.html") + """
+<div class="hc-body"><div class="hf-grid">""" + "".join(f'<a href="{s_}.html"><span class="hf-ck" aria-hidden="true">✓</span>{n}</a>' for s_, n in HOME_FLY) + """</div></div>
 </section>
 
 <section class="hcard hc-season">
-<span class="hk">This season</span>
-<div class="hc-row"><h2>What's on this winter</h2><a href="whats-on.html">See all →</a></div>
-""" + _home_events() + """
+""" + _band("This season", "What's on this winter", "See all →", "whats-on.html") + """
+<div class="hc-body">""" + _home_events() + """</div>
 </section>
 
 <section id="cats" class="hc-search" hidden>
