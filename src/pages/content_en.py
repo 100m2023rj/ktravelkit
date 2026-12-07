@@ -1614,7 +1614,6 @@ PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy,
 <tr><td>Getting around Seoul</td><td><a href="#climate">Climate Card</a></td><td class="num">₩5,000/day</td><td>you ride the subway or bus 3+ times a day</td></tr>
 <tr><td>Paying and riding without cash</td><td><a href="#wowpass">WOWPASS</a></td><td class="num">₩5,000 card</td><td>you want one card for shops, exchange and transit</td></tr>
 </tbody></table></div>
-<div class="note">Prices are adult prices checked in December 2026. Online sellers sometimes discount them, and attractions change what they include, so check the seller's current list before you pay.</div>
 
 <h2 id="seoul">1. Discover Seoul Pass</h2>
 <p>Seoul's official attraction pass for foreign visitors. A timed pass gets you free, one-time entry to a long list of Seoul sights (Lotte World, N Seoul Tower, palaces, museums, river cruises and more) for 48, 72 or 120 hours, plus discounts at 100+ other places. A <b>Pick 3</b> pass gets you any three sights over five days. All versions come with a free 5-day eSIM.</p>
@@ -1633,7 +1632,8 @@ PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy,
 <tr><td colspan="2"><b>Total at the gate</b></td><td class="num"><b>₩99,000</b></td></tr>
 <tr><td colspan="2"><b>48-hour pass</b></td><td class="num"><b>₩70,000</b></td></tr>
 </tbody></table></div>
-<p>Three sights already save about ₩29,000, and anything more you squeeze in is a bonus. <b>Note:</b> N Seoul Tower closes for renovation from January to March 2027. In those months, swap it for Seoul Sky or another observation deck on the pass list. If you won't go to a theme park or an observation deck, the pass rarely pays off: most palaces cost ₩3,000 or less and are free in hanbok.</p>
+<p>Three sights already save about ₩29,000, and anything more you squeeze in is a bonus. If you won't go to a theme park or an observation deck, the pass rarely pays off: most palaces cost ₩3,000 or less and are free in hanbok.</p>
+<div class="callout"><span class="callout-tag">Heads up</span><p>N Seoul Tower closes for renovation from January to March 2027. In those months, swap it for Seoul Sky or another observation deck on the pass list.</p></div>
 <h3>Where to buy</h3>
 <ul>
 <li><b>Online</b> (Klook, KKday, Trip.com and others) as a mobile pass or a card you collect in Korea. Online sellers are often a little cheaper than the counter.</li>
@@ -1776,7 +1776,7 @@ def _pass_tabs(html):
         f'<a class="px-row" href="#{i}" data-p="{i}" data-c="{c}"><b>{n}</b><span class="px-kind k-{kc}">{k}</span>'
         f'<span class="px-best">Worth it if: {w}</span><em>{pr}</em><span class="px-chev" aria-hidden="true">›</span></a>'
         for i, n, c, k, kc, pr, w in PASS_META) + '</div>'
-    small = f'<p class="px-note">{re.sub(r"</?div[^>]*>", "", note.group(0))}</p>' if note else ""
+    small = ""
     js = """<script>(function(){var rows=[].slice.call(document.querySelectorAll('.px-row')),cs=[].slice.call(document.querySelectorAll('.px-city')),ps=[].slice.call(document.querySelectorAll('.px-panel'));if(!rows.length)return;
 function pick(pid){var r=rows.filter(function(x){return x.dataset.p===pid})[0];if(!r)return;var c=r.dataset.c;
 cs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.c===c)});rows.forEach(function(x){x.hidden=x.dataset.c!==c;x.setAttribute('aria-current',x===r)});ps.forEach(function(p){p.hidden=p.id!=='p-'+pid});}

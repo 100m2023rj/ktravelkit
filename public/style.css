@@ -867,3 +867,7 @@ body.holiday .body .px-note{font-size:12.5px;line-height:1.5;color:#6b645e}
  .px-best{grid-column:1 / -1;grid-row:2;font-size:12.5px}
 }
 @media(max-width:640px){.px{scroll-margin-top:132px}}
+/* "Heads up" callout: a separate box instead of a note buried in a paragraph */
+.callout{display:flex;gap:12px;align-items:flex-start;margin:14px 0 18px;padding:14px 16px;background:#FFF6DC;border:2px solid #F6C453;border-radius:14px}
+.callout-tag{flex:0 0 auto;background:var(--wine,#C8172B);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-top:2px}
+.callout p{margin:0;font-size:16px;line-height:1.55}
