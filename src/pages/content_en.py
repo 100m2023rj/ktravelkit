@@ -1,5 +1,5 @@
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 6, 2026"
+CHECKED = "Last checked: December 7, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -447,6 +447,17 @@ BEFORE = head("Before you go to Korea", "Everything to sort out before your flig
 </tbody></table></div>
 <p>Prices and the full comparison are on <a href="save-money.html">Save money</a>.</p>
 
+<h3 id="transfers">Free transfers: the rules that save you money</h3>
+<p>With a transit card, switching between the subway and buses in and around Seoul counts as one journey: you pay for the distance, not for each ride. To get the discount:</p>
+<ul>
+<li><b>Tap out when you get off the bus</b>, at the reader by the back door. If you forget, the next ride charges you a full new fare.</li>
+<li><b>Board the next bus or train within 30 minutes</b> of tapping out. From 21:00 to 07:00 you get 60 minutes.</li>
+<li>Up to <b>4 transfers (5 rides)</b> count as one journey.</li>
+<li>Getting back on the same bus route doesn't count as a transfer. Leaving the subway gates and coming back in starts a new fare too.</li>
+<li><b>One card per person.</b> Each traveller needs their own card on the subway.</li>
+<li><b>Early-bird discount:</b> start your first ride before 06:30 and the base fare is 20% cheaper.</li>
+</ul>
+
 <h3>Between cities: KTX high-speed trains</h3>
 <p>The KTX is the fastest way to reach Busan (about 2.5 hours from Seoul), Gyeongju, Daegu, Jeonju or Gangneung. Three changes in autumn 2026 make it easier for visitors:</p>
 <ul>
@@ -473,7 +484,7 @@ BEFORE_FAQ = [
   ("Can foreigners book KTX tickets two months ahead?", "Yes. Since October 1, 2026, Korail sells tickets up to two months before departure. Use the Korail+ app or the Korail website in English."),
   ("Can I use Google Maps in Korea?", "For searching places, yes, but it does not give full walking or driving directions in Korea. Use Naver Map or Kakao Map for routes."),
 ]
-BEFORE_SRC = [("Korail (train tickets, English)", "https://www.letskorail.com/"), ("K-Tour Pass pilot (Korea.net)", "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=300427"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+BEFORE_SRC = [("Seoul Metropolitan Government: integrated transfer discount (Korean)", "https://news.seoul.go.kr/traffic/transfer_discount"), ("Korail (train tickets, English)", "https://www.letskorail.com/"), ("K-Tour Pass pilot (Korea.net)", "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=300427"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
 
 WINTER = head("Korea in winter 2026–27", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
     ("Korea Grand Sale", "Dec 23 – Feb 13", "discounts & gifts for foreign visitors"),

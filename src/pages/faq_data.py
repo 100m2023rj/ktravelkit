@@ -29,6 +29,7 @@ FAQ50 = [
   ("Is there free Wi-Fi in Korea?", 'Yes, in most cafés, many subway stations and public spaces. Don\'t rely on it for directions on the street; an eSIM is more dependable.'),
  ]),
  ("Getting around", "🚇", [
+  ("Do I pay again when I change from the subway to a bus in Seoul?", 'Usually not. With a transit card, tap out when you leave the bus and board the next bus or train within 30 minutes (60 minutes from 21:00 to 07:00). Up to 4 transfers count as one journey. <a href="before-you-go.html#transfers">Transfer rules</a>'),
   ("How do I get from Incheon Airport to Seoul?", 'The AREX Express train (43–51 min non-stop to Seoul Station, ₩13,000), the cheaper AREX all-stop train (about 1 hour), airport limousine buses (60–90 min), a taxi (about 1 hour) or a pre-booked private transfer. <a href="before-you-go.html">Compare the options</a>'),
   ("Which transit card should I get?", 'A T-money card works on subways, buses and taxis nationwide. If you\'ll ride a lot in Seoul, the Climate Card gives unlimited Seoul subway and city bus rides. <a href="save-money.html">Transit passes</a>'),
   ("How much is the Climate Card for tourists?", '1 day ₩5,000, 2 days ₩8,000, 3 days ₩10,000, 5 days ₩15,000, 7 days ₩20,000. It covers Seoul subway and city buses, not airport trains.'),
