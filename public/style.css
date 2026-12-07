@@ -761,3 +761,10 @@ body.holiday .holiday-strip:hover .hs-more{color:#fff;border-color:#fff;backgrou
  body.holiday .holiday-strip span:first-child{font-size:min(5.6vw,24px);white-space:normal;text-align:center}
  body.holiday .holiday-strip .hs-more{display:inline-block;font-size:10.5px;letter-spacing:.1em}
 }
+@media(max-width:600px){
+ body.holiday .holiday-strip{min-height:118px;padding:14px 74px}
+ body.holiday .holiday-strip::before,body.holiday .holiday-strip::after{width:96px;opacity:1;background-size:auto 118px}
+ body.holiday .holiday-strip span:first-child{font-size:25px;line-height:1.08;white-space:normal}
+ body.holiday .holiday-strip .hs-more{font-size:10px;letter-spacing:.08em;margin-top:4px}
+}
+@media(max-width:600px){body.holiday .holiday-strip{text-align:center;min-height:104px;padding:14px 70px}body.holiday .holiday-strip .hs-more{display:none}body.holiday .holiday-strip::before,body.holiday .holiday-strip::after{background-size:auto 104px}}
