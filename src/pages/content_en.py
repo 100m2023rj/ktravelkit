@@ -1175,7 +1175,7 @@ HOME = """<div class="home">
 """ + _side_deals() + """
 </aside>
 <section class="hcard hc-dests">
-""" + _band("Seoul · Busan · Jeju", "Where are you going?", "Compare all three →", "destinations.html", "h1") + """
+""" + _band("Seoul · Busan · Jeju", "Where are you going?", None, None, "h1") + """
 <div class="hc-body"><p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
 """ + _home_dests() + """</div>
 </section>
