@@ -24,8 +24,8 @@ import json, html
 
 PRODUCTS = [
     {
-        "slug": "seoul-private-car-charter", "cat": "do", "sub": "Private car + driver",
-        "name": "Private car with driver: Seoul, Nami Island, Seoraksan or Gangneung",
+        "slug": "seoul-private-car-charter", "cat": "do", "sub": "Seoul · Nami Island · Seoraksan · Gangneung",
+        "name": "Private Car & Driver",
         "partner": "K-Travel Kit partner driver", "area": "Pickup at your Seoul hotel",
         "badge": "Last-minute", "tint": "#e6eef7",
         "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
@@ -168,7 +168,7 @@ def product_body(p, demo=False):
 
 BOOK_BODY = """
 <section id="rq" class="rq">
-<h1>Send a booking request</h1>
+<h1>Send a Booking Request</h1>
 <p class="lead">Tell us what you'd like to book. A local on our team checks with the shop in Korean and confirms by email or messenger. Nothing is charged now; you pay at the shop.</p>
 <div id="rq-item" class="rq-item" hidden><div class="rq-item-ph"></div><div><b id="rq-item-name"></b><small id="rq-item-where"></small><small id="rq-item-when"></small><span id="rq-item-price"></span></div></div>
 <form id="rq-form" class="rq-form">

@@ -65,7 +65,7 @@ def _faq_page():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a)}}
         for _, _, qs in FAQ50 for q, a in qs]}
     n = sum(len(qs) for _, _, qs in FAQ50)
-    return head(f"Korea travel FAQ: the {n} questions visitors ask most", "Quick, checked answers to what people ask most before and during a trip to Korea: entry, money, getting around, theme parks, food, beauty and emergencies.") + f"""
+    return head("Top Korea Travel Questions", "Quick, checked answers to what people ask most before and during a trip to Korea: entry, money, getting around, theme parks, food, beauty and emergencies.") + f"""
 <section class="body">
 <label class="faq-search"><span class="sr">Search questions</span><input type="search" id="faqq" placeholder="Search {n} questions: Q-Pass, taxi, tax refund…" autocomplete="off"></label>
 <div class="chips faq-jump">{jump}</div>
@@ -225,7 +225,7 @@ def _credits(keys):
         items.append(f'{p["cap"]}: {p["by"]}, {lic}, <a href="{p["page"]}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>')
     return '<details class="ph-credit nofx"><summary>📷 Photo credits</summary><p>' + "<br>".join(items) + '<br>Use of these photos does not imply endorsement by any government agency.</p></details>'
 
-WHATS_ON = head(f"What's on in Korea: {SEASON_LABEL}", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
+WHATS_ON = head("What's On in Korea", "Festivals, holidays and seasonal events at a glance, so you can plan your days without hours of research. Updated every season.") + facts(
     ("Biggest festival", "Seoul Winter Festival", "Dec 11 – Jan 31"),
     ("Big holiday", "Seollal", "Feb 6–9, 2027"),
     ("Shopping", "Korea Grand Sale", "Dec 23 – Feb 13")) + """
@@ -318,7 +318,7 @@ DEST_CARDS = [
 
 # HOME is defined further down (after DEALS), see "Home page".
 
-DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + booking.cards("do") + booking.ask_box("Hanbok rental", "Want us to book a class, hanbok or ticket?") + facts(
+DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + booking.cards("do") + booking.ask_box("Hanbok rental", "Want us to book a class, hanbok or ticket?") + facts(
     ("Unlimited Seoul transit", "₩5,000", "per day (Climate Card)"),
     ("Palaces", "Free", "if you wear hanbok"),
     ("Booking online", "Often cheaper", "than the ticket window")) + DISCLOSE + """
@@ -341,7 +341,7 @@ DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to
 """ + partner("Klook", "KKday") + """
 </section>
 """
-GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + places("glow", "Best-value beauty & spa") + booking.cards("glow") + booking.ask_box("Hair salon / haircut", "Want us to book a salon, spa or clinic for you?") + facts(
+GLOW_HUB = head("Hair, Spa &amp; Skin", "Korean beauty at fair prices: how to book salons, spas and clinics as a visitor, and how to avoid surprise charges.") + places("glow", "Best-value beauty & spa") + booking.cards("glow") + booking.ask_box("Hair salon / haircut", "Want us to book a salon, spa or clinic for you?") + facts(
     ("Deposits", "A few thousand won", "to hold a salon slot"),
     ("Tourist VAT refund on treatments", "Ended", "Dec 31, 2025"),
     ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
@@ -362,7 +362,7 @@ GLOW_HUB = head("Glow: hair, spa, nails & skin clinics", "Korean beauty at fair 
 </section>
 """
 
-BEFORE = head("Before you go to Korea", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(
+BEFORE = head("Before You Fly", "Everything to sort out before your flight: entry, money, staying connected, getting around, and the apps that make life easy.") + facts(
     ("K-ETA for 22 countries & regions", "Not needed", "through Dec 31, 2027"),
     ("e-Arrival Card", "≤ 3 days", "before you land · free"),
     ("Seoul transit pass", "₩5,000", "per day (1-day Climate Card)"),
@@ -452,7 +452,7 @@ BEFORE_FAQ = [
 ]
 BEFORE_SRC = [("Seoul Metropolitan Government: integrated transfer discount (Korean)", "https://news.seoul.go.kr/traffic/transfer_discount"), ("Korail (train tickets, English)", "https://www.letskorail.com/"), ("K-Tour Pass pilot (Korea.net)", "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=300427"), ("AREX Airport Railroad", "https://www.airportrailroad.com/"), ("K-ETA official site", "https://www.k-eta.go.kr/"), ("e-Arrival Card official site", "https://www.e-arrivalcard.go.kr/"), ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
 
-WINTER = head("Korea in winter 2026–27", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
+WINTER = head("Korea in Winter", "December to February is cold, bright and cheaper than spring. Here is what's on, what closes, and how to plan around it.") + facts(
     ("Korea Grand Sale", "Dec 23 – Feb 13", "discounts & gifts for foreign visitors"),
     ("Seollal (Lunar New Year)", "Feb 6 – 9", "national holiday; main day Feb 7"),
     ("Hwacheon Ice Festival", "Jan 9 – 31", "ice fishing on a frozen river"),
@@ -503,7 +503,7 @@ WINTER_FAQ = [
 ]
 WINTER_SRC = [("Visit Korea — festivals", "https://english.visitkorea.or.kr/"), ("Seoul Metropolitan Government — news", "https://mediahub.seoul.go.kr/"), ("Seoul Winter Festival — programs", "https://winta.co.kr/"),("Hwacheon Sancheoneo Ice Festival", "https://www.narafestival.com/")]
 
-WEAR = head("What to wear in Korea, month by month", "Korea has four strong seasons. Winters are cold and dry, summers are hot and humid. Here's how to pack, and how locals actually dress.") + facts(
+WEAR = head("What to Wear", "Korea has four strong seasons. Winters are cold and dry, summers are hot and humid. Here's how to pack, and how locals actually dress.") + facts(
     ("Dec – Feb", "Layers", "plus a windproof outer coat"),
     ("Cold snaps", "−10°C", "or lower, with wind chill"),
     ("Indoors & subway", "Warm", "easy-to-remove layers win")) + """
@@ -545,7 +545,7 @@ WEAR_FAQ = [
   ("Should I bring a big coat or buy one in Korea?", "Either works. Seoul has many affordable clothing stores selling padded coats, so if you arrive cold you can buy one on day one."),
 ]
 
-SAVE = head("How to save money in Korea", "Small savings add up: unlimited transit passes, free palace entry, VAT refunds and the seasonal sale for foreign visitors.") + facts(
+SAVE = head("Save Money in Korea", "Small savings add up: unlimited transit passes, free palace entry, VAT refunds and the seasonal sale for foreign visitors.") + facts(
     ("Climate Card, 7 days", "₩20,000", "unlimited Seoul subway & bus"),
     ("Gyeongbokgung entry", "₩3,000", "free if you wear hanbok"),
     ("Tax refund from", "₩15,000", "per purchase at tax-free stores"),
@@ -657,7 +657,7 @@ TOURS_FAQ = [
   ("Can I do these trips without a tour?", "Suwon is easy on your own. Nami Island is possible by train and bus. The DMZ requires a tour, and ice festivals and ski resorts are far simpler with a bundled tour."),
 ]
 
-TIPS = head("Local tips for Korea", "Small things that make a big difference: taxis, maps, food, convenience stores and who to call for help.") + facts(
+TIPS = head("Local Tips for Korea", "Small things that make a big difference: taxis, maps, food, convenience stores and who to call for help.") + facts(
     ("Travel hotline", "1330", "24/7, multilingual"),
     ("Police / Fire & ambulance", "112 / 119", "emergencies"),
     ("Tipping", "Not expected", "anywhere")) + """
@@ -730,7 +730,7 @@ PRIVACY = """<section class="page-head"><h1>Privacy Policy</h1><p>Effective Dece
 </section>
 """
 
-DISCLAIMER = """<section class="page-head"><h1>Disclaimer & affiliate disclosure</h1></section>
+DISCLAIMER = """<section class="page-head"><h1>Disclaimer &amp; Disclosure</h1></section>
 <section class="body">
 <h2>Information may change</h2>
 <p>We check our guides against official sources and show the date we last did so, but entry rules, prices, opening hours and events change. K-Travel Kit is an independent site, not a government service. Always confirm important details, especially entry requirements, on the official sites we link to before you travel.</p>
@@ -741,7 +741,7 @@ DISCLAIMER = """<section class="page-head"><h1>Disclaimer & affiliate disclosure
 </section>
 """
 
-CONTACT = """<section class="page-head"><h1>Contact us</h1><p>Questions about your trip, a topic you'd like us to cover, or something that's out of date? Send it our way. Reader messages decide what we update next.</p></section>
+CONTACT = """<section class="page-head"><h1>Contact Us</h1><p>Questions about your trip, a topic you'd like us to cover, or something that's out of date? Send it our way. Reader messages decide what we update next.</p></section>
 <section class="body">
 <p><a class="btn" href="mailto:info@ktravelkit.com?subject=Question%20for%20K-Travel%20Kit">Email info@ktravelkit.com</a></p>
 <p>If the button doesn't open your email app, copy the address: <b>info@ktravelkit.com</b></p>
@@ -806,7 +806,7 @@ def _city_deals(city):
             f'<h2>{len(ds)} {CITY_NAME[city]} deal{"s" if len(ds) > 1 else ""} starting soon</h2></div><a class="hc-pill" href="last-minute-deals.html">See all deals →</a></div>'
             '<div class="cd-body"><div class="cards">' + "".join(_deal(d) for d in ds) + '</div></div></section>\n')
 
-LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
+LASTMIN = head("Last-Minute Deals", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
     ("What", "Unsold spots", "tours, beauty, hanbok, activities"),
     ("Discounts", "Big savings", "the closer to start, the cheaper"),
     ("Updated", "Daily", "expired deals disappear")) + """
@@ -846,7 +846,7 @@ LASTMIN_FAQ = [
 ]
 
 # ── New category pages (2026-11-30) ───────────────────────────────
-TICKETS = head("Attraction tickets in Seoul", "Palaces, observation decks, theme parks and shows: what's worth a ticket, and how to pay less than the gate price.") + facts(
+TICKETS = head("Seoul Attraction Tickets", "Palaces, observation decks, theme parks and shows: what's worth a ticket, and how to pay less than the gate price.") + facts(
     ("Gyeongbokgung Palace", "₩3,000", "free if you wear hanbok"),
     ("Booking online", "Often cheaper", "than the ticket window"),
     ("Palaces closed", "Mon or Tue", "check each palace")) + DISCLOSE + """
@@ -877,7 +877,7 @@ TICKETS_FAQ = [
   ("Which Seoul palace should I visit first?", "Gyeongbokgung. It's the largest, it's free if you wear hanbok, and it's next to Bukchon and Insadong. It's closed on Tuesdays."),
 ]
 
-ACTIVITIES = head("Things to do in Korea: activities", "Ski days, ice fishing, cooking and K-pop classes, temple stays and other hands-on experiences, with what to book ahead.") + facts(
+ACTIVITIES = head("Hands-On Korea Experiences", "Ski days, ice fishing, cooking and K-pop classes, temple stays and other hands-on experiences, with what to book ahead.") + facts(
     ("Ski season", "Dec – Mar", "day trips from Seoul"),
     ("Hwacheon ice fishing", "Jan 9 – 31, 2027", "Gangwon-do"),
     ("Classes", "2–3 hours", "cooking, K-pop dance, crafts")) + DISCLOSE + """
@@ -911,7 +911,7 @@ ACTIVITIES_FAQ = [
   ("Do I need to bring ski gear to Korea?", "No. Resorts and nearby shops rent skis, boards, jackets and pants, and many day-trip packages include rental."),
 ]
 
-BEAUTY_SALONS = head("Hair, skin care & nail salons in Seoul", "Korean haircuts, head spas, facials and nail art: how to book as a visitor, what it costs, and how to avoid surprises.") + facts(
+BEAUTY_SALONS = head("Seoul Hair &amp; Nail Salons", "Korean haircuts, head spas, facials and nail art: how to book as a visitor, what it costs, and how to avoid surprises.") + facts(
     ("Popular areas", "Hongdae · Myeongdong", "Gangnam · Seongsu"),
     ("Deposits", "Often a few thousand won", "to hold a slot"),
     ("Book ahead", "2–7 days", "for weekends")) + DISCLOSE + """
@@ -941,7 +941,7 @@ BEAUTY_SALONS_FAQ = [
   ("Do I need to tip at Korean salons?", "No. Tipping is not expected in Korea."),
 ]
 
-MASSAGE_SPA = head("Massage & spa in Korea", "From a cheap night at a jjimjilbang to a Korean body scrub or a foot massage after a day of walking: what each is, and how it works.") + facts(
+MASSAGE_SPA = head("Korean Spa &amp; Massage", "From a cheap night at a jjimjilbang to a Korean body scrub or a foot massage after a day of walking: what each is, and how it works.") + facts(
     ("Jjimjilbang", "Cheapest option", "saunas, hot pools, heated floors"),
     ("Body scrub", "Seshin", "add-on at most spas"),
     ("Tipping", "Not expected", "anywhere in Korea")) + DISCLOSE + """
@@ -972,7 +972,7 @@ MASSAGE_SPA_FAQ = [
   ("Do I tip for massages in Korea?", "No. Tipping is not expected in Korea, including at spas and massage shops."),
 ]
 
-SKIN_CLINICS = head("Skin clinics in Seoul: a visitor's guide", "Lasers, skin boosters and facials at Korean dermatology clinics: how to choose a clinic, what to ask, and what changed for tourists in 2026.") + facts(
+SKIN_CLINICS = head("Seoul Skin Clinics", "Lasers, skin boosters and facials at Korean dermatology clinics: how to choose a clinic, what to ask, and what changed for tourists in 2026.") + facts(
     ("Tourist VAT refund", "Ended", "Dec 31, 2025"),
     ("Clinic hubs", "Gangnam · Myeongdong", "Hongdae"),
     ("Consultation", "Always first", "ask about downtime")) + DISCLOSE + """
@@ -1015,7 +1015,7 @@ def _qpass_cta():
 <a class="qp-btn" href="book.html?what=Everland+Q-Pass+%2F+theme+park">✉️ Send a Q-Pass inquiry</a>
 <p class="qp-small">Free to ask, no obligation. Or email <a href="mailto:info@ktravelkit.com">info@ktravelkit.com</a>.</p></div>"""
 
-QPASS = head("Everland Q-Pass: how to get one as a foreign visitor (2026–27)", "Everland's Q-Pass lets you skip the line on its biggest rides. Here's how it works, why it's tricky to buy from abroad, the free alternative, and where to ask if you get stuck.") + facts(
+QPASS = head("Everland Q-Pass Guide", "Everland's Q-Pass lets you skip the line on its biggest rides. Here's how it works, why it's tricky to buy from abroad, the free alternative, and where to ask if you get stuck.") + facts(
     ("What it is", "Paid fast-track", "for popular rides"),
     ("Free option", "Smart Queue", "ride reservations in the app"),
     ("Sells out", "Often", "on weekends & holidays")) + _qpass_cta() + """
@@ -1053,7 +1053,7 @@ QPASS_FAQ = [
 ]
 
 # ---------- Hanbok rental guide (checked 2026-12-01; royal.khs.go.kr free-admission guidelines) ----------
-HANBOK = head("Hanbok rental near Gyeongbokgung: how it works, what it costs, free palace entry", "Renting a hanbok is the easiest way to get great palace photos, and it gets you into Seoul's royal palaces for free. Here's how rental works, what to pay, and the rules that catch people out.") + facts(
+HANBOK = head("Hanbok Rental in Seoul", "Renting a hanbok is the easiest way to get great palace photos, and it gets you into Seoul's royal palaces for free. Here's how rental works, what to pay, and the rules that catch people out.") + facts(
     ("Palace entry", "Free", "in a full hanbok"),
     ("Typical rental", "2–4 hours", "longer options exist"),
     ("Watch out", "Tuesdays", "Gyeongbokgung is closed")) + """
@@ -1264,7 +1264,7 @@ PAGES = [
 PAGES += booking.pages()
 
 # ---------- New pages: food, shopping, emergency (checked 2026-11-29) ----------
-FOOD = head("Eating in Korea: what to try and how restaurants work", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + places("eat", "Best-value places to eat") + booking.cards("eat") + booking.ask_box("Restaurant reservation", "Can't get a table? We can try for you.") + facts(
+FOOD = head("Eating in Korea", "Food is the number one reason people come to Korea. Here's what to order, how to book the popular places, and the unwritten rules at the table.") + places("eat", "Best-value places to eat") + booking.cards("eat") + booking.ask_box("Restaurant reservation", "Can't get a table? We can try for you.") + facts(
     ("Book popular restaurants", "CatchTable Global", "no Korean phone number needed"),
     ("Tipping", "Not expected", "the price on the menu is what you pay"),
     ("Water & side dishes", "Free", "refills usually included")) + """
@@ -1318,7 +1318,7 @@ FOOD_FAQ = [
 ]
 FOOD_SRC = [("Visit Korea — CatchTable Global guide", "https://english.visitkorea.or.kr/")]
 
-SHOP = head("Shopping in Seoul: where to go and how to pay less", "Seoul is easier to shop when you know what each neighborhood is good for. Here's where to go, what to buy, and how the tourist tax refund works.") + facts(
+SHOP = head("Seoul Shopping Guide", "Seoul is easier to shop when you know what each neighborhood is good for. Here's where to go, what to buy, and how the tourist tax refund works.") + facts(
     ("Tax refund from", "₩15,000", "per purchase; bring your passport"),
     ("K-beauty capital", "Myeong-dong", "best in the late afternoon & evening"),
     ("Trend district", "Seongsu", "pop-up stores & concept shops")) + """
@@ -1382,7 +1382,7 @@ SHOP_FAQ = [
 ]
 SHOP_SRC = [("Visit Korea — shopping and tax refunds", "https://english.visitkorea.or.kr/"), ("Olive Young — same-day delivery", "https://corp.oliveyoung.com/en/business/global"), ("The Korea Herald — The Hyundai Seoul delivery service", "https://mbiz.heraldcorp.com/article/10903609")]
 
-HELP = head("Emergency help in Korea", "Save these numbers before you need them. Korea is very safe, but if something goes wrong, help is available in English and other languages.") + """
+HELP = head("Emergency Help in Korea", "Save these numbers before you need them. Korea is very safe, but if something goes wrong, help is available in English and other languages.") + """
 <div class="facts">
 <div class="fact sos"><span>Police</span><b>112</b><small>crime, theft, accidents · interpretation available</small></div>
 <div class="fact sos"><span>Fire &amp; ambulance</span><b>119</b><small>injury, sudden illness, fire · interpretation available</small></div>
@@ -1451,7 +1451,7 @@ _i = [p["slug"] for p in PAGES].index("tips") + 1
 PAGES[_i:_i] = _new
 
 # ---------- K-ETA 2027 page (checked 2026-11-29) ----------
-KETA = head("K-ETA in 2027: exemption extended to December 31, 2027", "Korea has extended the K-ETA exemption for 22 countries and regions for another year. Here's who needs what to enter Korea in 2027, and the one form almost everyone still has to fill in.") + facts(
+KETA = head("K-ETA in 2027", "Korea has extended the K-ETA exemption for 22 countries and regions for another year. Here's who needs what to enter Korea in 2027, and the one form almost everyone still has to fill in.") + facts(
     ("K-ETA for 22 countries & regions", "Not needed", "through Dec 31, 2027 (KST)"),
     ("Announced", "Nov 23, 2026", "by Korea's Ministry of Justice"),
     ("e-Arrival Card", "Still required", "free · within 3 days before arrival"),
@@ -1499,7 +1499,7 @@ PAGES.insert(_k, {"slug": "k-eta-2027", "title": "K-ETA 2027: Exemption Extended
    "body": KETA, "faq": KETA_FAQ, "sources": KETA_SRC})
 
 # ---------- e-Arrival Card page (checked 2026-11-29 against Ministry of Justice guidance) ----------
-EARRIVAL = head("Korea e-Arrival Card: when to submit and how, step by step", "Almost every visitor to Korea now submits the arrival card online. It's free, takes about five minutes, and you can do it any time from three days before you land until you reach passport control.") + """
+EARRIVAL = head("Korea e-Arrival Card", "Almost every visitor to Korea now submits the arrival card online. It's free, takes about five minutes, and you can do it any time from three days before you land until you reach passport control.") + """
 <a class="official-btn" href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener"><span>🛬</span><span><small>Official site · free</small><b class="nw">e-arrivalcard.go.kr</b></span><span class="arr">↗</span></a>
 <div class="timeline" aria-label="When you can submit">
 <div class="tl-step"><b>3 days before</b><span>Submission opens (Korea time)</span></div>
@@ -1582,7 +1582,7 @@ def _pass_nav():
              ("korail", "Korail Pass"), ("climate", "Climate Card"), ("wowpass", "WOWPASS")]
     return '<div class="partner">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in items) + "</div>\n"
 
-PASSES = head("Korea tourist passes: which one is worth it?", "Six passes only foreign visitors can buy, with what each one gets you, what those places normally cost, where to buy it and how to use it, so you can do the maths before you pay.") + facts(
+PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy, with what each one gets you, what those places normally cost, where to buy it and how to use it, so you can do the maths before you pay.") + facts(
     ("Seoul attractions", "from ₩49,000", "Discover Seoul Pass"),
     ("Busan attractions", "from ₩45,000", "Visit Busan Pass"),
     ("Busan by train, 40% off", "₩15,000", "K-Tour Pass, ends Dec 31"),
@@ -1752,7 +1752,7 @@ PAGES.insert(_s, {"slug": "korea-passes", "title": "Korea Tourist Passes 2026–
 
 
 # ── Money guide: cash, cards, ATMs, exchange (added 2026-12-04) ──
-MONEY = head("Money in Korea: cards, cash, ATMs and exchange", "Your card works almost everywhere, but a little cash still matters. Here's how much to carry, where to get won for less, and the ATM and card traps to avoid.") + facts(
+MONEY = head("Money in Korea", "Your card works almost everywhere, but a little cash still matters. Here's how much to carry, where to get won for less, and the ATM and card traps to avoid.") + facts(
     ("Cards", "Accepted almost everywhere", "Visa and Mastercard are safest"),
     ("ATM fee", "About ₩3,600–4,000", "per withdrawal, plus your bank's fee"),
     ("Cash for", "Markets & transit top-ups", "₩50,000–100,000 is plenty")) + """
@@ -1812,7 +1812,7 @@ PAGES.insert([p["slug"] for p in PAGES].index("save-money")+1, {"slug": "money-i
 
 
 # ── Ski guide (added 2026-12-05) ──
-SKI = head("Skiing in Korea 2026–27: resorts near Seoul, season dates and how to get there", "Which ski resort fits a day trip or an overnight stay, when the slopes open this season, how to get there without a car, and what to bring.") + facts(
+SKI = head("Skiing in Korea", "Which ski resort fits a day trip or an overnight stay, when the slopes open this season, how to get there without a car, and what to bring.") + facts(
     ("Season", "Late Nov – early Mar", "varies by resort and weather"),
     ("Closest to Seoul", "Konjiam, Jisan, Elysian Gangchon", "about 1–1.5 hours"),
     ("Biggest", "Mona Yongpyong, High1", "best as an overnight trip")) + """
@@ -1872,7 +1872,7 @@ PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "ski-kor
 
 
 # ── Incheon Airport to Seoul guide (added 2026-12-06) ──
-AIRPORT = head("Incheon Airport to Seoul: train, bus, taxi and late-night options (2026–27)", "How to get from Incheon Airport (ICN) into Seoul at any hour: which terminal you'll land at, AREX train vs airport bus vs taxi, and what still runs after midnight.") + facts(
+AIRPORT = head("Incheon Airport to Seoul", "How to get from Incheon Airport (ICN) into Seoul at any hour: which terminal you'll land at, AREX train vs airport bus vs taxi, and what still runs after midnight.") + facts(
     ("Fastest", "AREX Express", "43–51 min, ₩13,000"),
     ("Cheapest", "AREX all-stop", "about ₩4,750–5,350"),
     ("After midnight", "Night buses N6000–N6703", "₩17,000–18,000")) + """
@@ -1948,7 +1948,7 @@ def _sights(rows):
         f'<div class="sight" id="{sid}"><h3>{name}</h3><p class="sight-meta">{meta}</p><p>{desc}</p></div>' for sid, name, meta, desc in rows) + "</div>\n"
 
 
-DESTINATIONS = head("Korea destinations: Seoul, Busan and Jeju", "Where to go in Korea and how the three most-visited places differ. Each destination guide covers the top sights, where to stay, how to get there and how to get around.") + facts(
+DESTINATIONS = head("Seoul, Busan or Jeju?", "Where to go in Korea and how the three most-visited places differ. Each destination guide covers the top sights, where to stay, how to get there and how to get around.") + facts(
     ("Seoul → Busan", "About 2.5 h", "by KTX train"),
     ("Seoul → Jeju", "About 1 h", "by plane"),
     ("First trip", "5–7 days", "Seoul + Busan or Jeju")) + """
@@ -1999,7 +1999,7 @@ SEOUL_SIGHTS = [
     ("hanriver", "Han River parks", "Yeouido, Banpo and Ttukseom",
      "Picnics, bike rental and night views along the river. Banpo Bridge's rainbow fountain runs in the warmer months; in winter, go for the city lights and The Hyundai Seoul mall in Yeouido."),
 ]
-SEOUL = head("Seoul travel guide", "Korea's capital in one guide: the sights worth your time, which neighbourhood to stay in, how to get in from the airport and around the city, and the best day trips.") + facts(
+SEOUL = head("Seoul Travel Guide", "Korea's capital in one guide: the sights worth your time, which neighbourhood to stay in, how to get in from the airport and around the city, and the best day trips.") + facts(
     ("Stay", "3–5 days", "for a first visit"),
     ("From Incheon Airport", "43–60 min", "by AREX train"),
     ("Getting around", "Subway + buses", "T-money or Climate Card")) + _toc([
@@ -2062,7 +2062,7 @@ SEOUL_SRC = [("Visit Seoul (official tourism site)", "https://english.visitseoul
              ("Seoul Metropolitan Government: Bukchon visiting hours", "https://tchinese.seoul.go.kr/?p=171726"),
              ("Royal Palaces and Tombs (Korea Heritage Service)", "https://royal.khs.go.kr/")]
 
-SEOUL_AREAS = head("Where to stay in Seoul: neighbourhoods compared", "Seoul is big, and where you sleep decides how much time you spend on the subway. Here's what each area is like, who it suits and how far it is from the sights and the airport.") + """
+SEOUL_AREAS = head("Seoul: Where to Stay", "Seoul is big, and where you sleep decides how much time you spend on the subway. Here's what each area is like, who it suits and how far it is from the sights and the airport.") + """
 <section class="body">
 <h2>Myeongdong and City Hall</h2>
 <p>The most central base. Airport buses stop here, the palaces are 10–15 minutes away and the streets fill with food stalls and cosmetics shops every evening. It's crowded by day and quiet late at night. Good for first trips and short stays.</p>
@@ -2101,7 +2101,7 @@ BUSAN_SIGHTS = [
     ("cheongsapo", "Cheongsapo and Dalmaji-gil", "Haeundae",
      "A fishing village with clam-grill restaurants and a skywalk, joined to Haeundae by the Blueline Park track and the Dalmaji hill road with cafes and sea views."),
 ]
-BUSAN = head("Busan travel guide", "Korea's second city and biggest port: beaches, seafood markets, hillside villages and seaside temples, plus how to get there from Seoul and how to get around.") + facts(
+BUSAN = head("Busan Travel Guide", "Korea's second city and biggest port: beaches, seafood markets, hillside villages and seaside temples, plus how to get there from Seoul and how to get around.") + facts(
     ("From Seoul", "About 2.5 h", "by KTX train"),
     ("Stay", "2–3 days", "beaches + old town"),
     ("Winter", "Mild and sunny", "often above 5°C by day")) + _toc([
@@ -2160,7 +2160,7 @@ JEJU_SIGHTS = [
     ("dongmun", "Dongmun Market and Jeju City", "Jeju City",
      "The island's main market for tangerines, black pork, seafood and a night market. Jeju City has most budget hotels and is close to the airport."),
 ]
-JEJU = head("Jeju Island travel guide", "Korea's volcanic island: Hallasan, Sunrise Peak, beaches and coastal trails, plus entry rules for direct flights, how to get there and whether you need a car.") + facts(
+JEJU = head("Jeju Travel Guide", "Korea's volcanic island: Hallasan, Sunrise Peak, beaches and coastal trails, plus entry rules for direct flights, how to get there and whether you need a car.") + facts(
     ("From Seoul", "About 1 h", "flight from Gimpo"),
     ("Stay", "3–4 days", "Jeju City + Seogwipo"),
     ("Getting around", "Rental car", "or express buses")) + _toc([
@@ -2208,7 +2208,7 @@ JEJU_SRC = [("Visit Jeju (official tourism site)", "https://www.visitjeju.net/en
             ("Hallasan National Park trail reservation", "https://visithalla.jeju.go.kr/")]
 
 # ── Interests and Plan a trip hubs ──
-INTERESTS = head("Things to do in Korea by interest", "Pick what you love: food, beauty, shopping, history, skiing, theme parks or day trips. Each guide covers Seoul, Busan and Jeju where it applies.") + """
+INTERESTS = head("Korea by Interest", "Pick what you love: food, beauty, shopping, history, skiing, theme parks or day trips. Each guide covers Seoul, Busan and Jeju where it applies.") + """
 <section class="body">
 <div class="hub">
 <a class="hub-card" href="kfood.html"><span>🍜</span><b>Food</b><small>What to eat, how to book and order</small></a>
@@ -2227,7 +2227,7 @@ INTERESTS = head("Things to do in Korea by interest", "Pick what you love: food,
 <p>Looking for a place rather than a theme? See <a href="destinations.html">destinations</a>: <a href="seoul.html">Seoul</a>, <a href="busan.html">Busan</a> and <a href="jeju.html">Jeju</a>.</p>
 </section>
 """
-PLAN = head("Plan a trip to Korea", "Everything to sort out before and during your trip: entry rules, arrival, money, transport, passes, what to pack and who to call for help.") + """
+PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during your trip: entry rules, arrival, money, transport, passes, what to pack and who to call for help.") + """
 <section class="body">
 <h2>Before you go</h2>
 <div class="hub">
