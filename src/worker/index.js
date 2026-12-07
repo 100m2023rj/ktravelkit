@@ -9,6 +9,7 @@ import PRODUCTS from "./products.json";
 import DEALS from "./deals.json";
 import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
 import { adminApi, getContent } from "./admin.js";
+import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe } from "./pay.js";
 import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
@@ -49,9 +50,9 @@ async function notify(env, b, P) {
     `Date: ${b.date}   Time: ${b.time || "-"} KST`, `People: ${b.people}`, `Total: ${won(b.total)}`, "",
     `Name: ${b.name}`, `Email: ${b.email}`, `Reply on: ${b.channel}${b.contact ? " (" + b.contact + ")" : ""}`, `Notes: ${b.notes || "-"}`, "",
     `Left on ${b.date}: ${b.left ?? "no limit"}`, "",
-    "Next step: send the payment link to the customer on the messenger above.",
+    b.paid ? `PAID ONLINE (Stripe) ${won(b.total)}. Stripe emails the receipt to the customer.` : "Next step: send the payment link to the customer on the messenger above.",
   ];
-  const subject = `[Booking ${b.id}] ${b.date} ${b.option}`;
+  const subject = `[${b.paid ? "PAID " : ""}Booking ${b.id}] ${b.date} ${b.option}`;
   const body = b64(lines.join("\r\n")).replace(/.{76}/g, "$&\r\n");
   const raw = [
     `From: K-Travel Kit Bookings <${FROM}>`, `To: ${OWNER}`, `Reply-To: ${clean(b.email, 120)}`,
@@ -62,7 +63,7 @@ async function notify(env, b, P) {
   await env.MAILER.send(new EmailMessage(FROM, OWNER, raw));
 }
 
-async function book(req, env) {
+async function book(req, env, origin) {
   let f; try { f = await req.json(); } catch { return json({ error: "Bad request" }, 400); }
   if (f.website) return json({ error: "Bad request" }, 400); // honeypot
   const S = await site(env);
@@ -112,13 +113,50 @@ async function book(req, env) {
     id, option: o.name + (who ? ` (${who})` : ""), addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
     name, email, channel: clean(f.channel, 20) || "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
   };
-  await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?, 'pending', ?)")
-    .bind(id, P.slug, b.option, b.addons, date, time, people, total, name, email, b.channel, b.contact, b.notes, new Date().toISOString()).run();
+  const online = payOnline(env, P);
+  await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at, pay_status, hold_until, units) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(id, P.slug, b.option, b.addons, date, time, people, total, name, email, b.channel, b.contact, b.notes, online ? "awaiting_payment" : "pending", new Date().toISOString(),
+      online ? "unpaid" : null, online ? new Date(Date.now() + HOLD_MIN * 60e3).toISOString() : null, units).run();
+  if (online) {
+    try {
+      const cs = await createCheckout(env, origin, b, P);
+      await env.DB.prepare("UPDATE bookings SET pay_ref = ? WHERE id = ?").bind(cs.id, id).run();
+      return json({ ok: true, id, total, checkout_url: cs.url });
+    } catch (e) {
+      console.error("stripe", e);
+      await release(env, id);
+      return json({ error: "We couldn't open the payment page. Please try again in a minute or email info@ktravelkit.com." }, 502);
+    }
+  }
   const row = await env.DB.prepare("SELECT booked, cap FROM stock WHERE item = ? AND date = ?").bind(P.slug, date).first();
   b.left = Math.max(0, (row.cap ?? cap) - row.booked);
   let mailed = true;
   try { await notify(env, b, P); } catch (e) { mailed = false; console.error("email failed", e); }
   return json({ ok: true, id, total, left: b.left, mailed });
+}
+
+// Stripe tells us when a Checkout page was paid or ran out of time.
+async function stripeWebhook(req, env) {
+  const body = await req.text();
+  if (!(await verifyStripe(env, req, body))) return json({ error: "Bad signature" }, 400);
+  const ev = JSON.parse(body), cs = ev.data && ev.data.object, id = cs && (cs.client_reference_id || (cs.metadata || {}).booking);
+  if (!id) return json({ ok: true });
+  if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
+    if (cs.payment_status !== "paid") return json({ ok: true });
+    const row = await env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(id).first();
+    if (!row || row.status === "paid") return json({ ok: true });
+    const late = row.status !== "awaiting_payment"; // paid after the hold was released: take the stock again
+    if (late) await env.DB.prepare("UPDATE stock SET booked = booked + ? WHERE item = ? AND date = ?").bind(row.units || 1, row.item, row.date).run();
+    await env.DB.prepare("UPDATE bookings SET status = 'paid', pay_status = ? WHERE id = ?").bind("paid " + (cs.payment_intent || ""), id).run();
+    const S = await site(env), P = S.products.find((p) => p.slug === row.item) || { name: row.item };
+    const st = await env.DB.prepare("SELECT booked, cap FROM stock WHERE item = ? AND date = ?").bind(row.item, row.date).first();
+    const b = { id, option: row.option_name, addons: row.addons, date: row.date, time: row.time, people: row.people, total: row.total, name: row.name,
+      email: row.email, channel: row.channel, contact: row.contact, notes: (late ? "[CHECK STOCK: paid after the hold ran out] " : "") + (row.notes || ""), paid: true,
+      left: st && P.stockPerDay != null ? Math.max(0, (st.cap ?? P.stockPerDay) - st.booked) : null };
+    try { await notify(env, b, P); } catch (e) { console.error("email failed", e); }
+  }
+  if (ev.type === "checkout.session.expired" || ev.type === "checkout.session.async_payment_failed") await release(env, id);
+  return json({ ok: true });
 }
 
 // ---------- pages ----------
@@ -175,6 +213,7 @@ export default {
     }
     if (path.startsWith("/media/")) return media(env, path.slice(7).replace(/[^a-z0-9-]/g, ""));
     if (path === "/api/stock" && req.method === "GET") {
+      try { await sweep(env); } catch (e) { console.error(e); }
       const S = await site(env), P = findProduct(S, url.searchParams.get("item"));
       if (!P) return json({ error: "Unknown product" }, 404);
       return json({ left: await leftMap(env, P), stockPerDay: P.stockPerDay, product: publicProduct(P) });
@@ -191,9 +230,23 @@ export default {
       }
       return json({ submitted: urlList.length, results: out });
     }
+    if (path === "/api/config") return json({ payOnline: !!env.STRIPE_SECRET_KEY });
+    if (path === "/api/stripe/webhook" && req.method === "POST") return stripeWebhook(req, env);
+    if (path === "/api/pay-status") {
+      const b = await env.DB.prepare("SELECT id, status, total, date, time, option_name, item, pay_ref FROM bookings WHERE id = ?").bind(url.searchParams.get("id") || "").first();
+      if (!b || !b.pay_ref || b.pay_ref !== url.searchParams.get("s")) return json({ error: "Not found" }, 404);
+      return json({ id: b.id, status: b.status, total: b.total, date: b.date, time: b.time, option: b.option_name });
+    }
+    if (path === "/api/pay-cancel" && req.method === "POST") {
+      let f = {}; try { f = await req.json(); } catch {}
+      const b = await env.DB.prepare("SELECT id, status, pay_ref FROM bookings WHERE id = ?").bind(String(f.id || "")).first();
+      if (!b || b.pay_ref !== f.s) return json({ error: "Not found" }, 404);
+      if (b.status === "awaiting_payment") { try { await stripe(env, `checkout/sessions/${b.pay_ref}/expire`, {}); } catch (e) { console.error(e); } await release(env, b.id); }
+      return json({ ok: true });
+    }
     if (path === "/api/book") {
       if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-      try { return await book(req, env); } catch (e) { console.error(e); return json({ error: "Something went wrong. Please try again or email info@ktravelkit.com." }, 500); }
+      try { await sweep(env); return await book(req, env, url.origin); } catch (e) { console.error(e); return json({ error: "Something went wrong. Please try again or email info@ktravelkit.com." }, 500); }
     }
     if (path.startsWith("/api/")) return json({ error: "Not found" }, 404);
     if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);

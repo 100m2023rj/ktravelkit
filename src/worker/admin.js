@@ -70,7 +70,7 @@ function checkProducts(list) {
       closedDates: (p.closedDates || []).filter((d) => DATE.test(d)),
       cutoffDays: p.cutoffDays === "" || p.cutoffDays == null ? null : int(p.cutoffDays, 0, 60), cutoff: HM.test(p.cutoff) ? p.cutoff : "18:00",
       stockPerDay: p.stockPerDay === "" || p.stockPerDay == null ? null : int(p.stockPerDay, 0, 100000),
-      hidden: !!p.hidden,
+      hidden: !!p.hidden, payNow: p.payNow !== false,
     };
     if (out.cutoffDays == null) delete out.cutoffDays;
     if (p.slots && p.slots.length) out.slots = p.slots.filter((t) => HM.test(t));

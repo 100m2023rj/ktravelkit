@@ -182,7 +182,8 @@ function drawProducts(v) {
     + field("결제 안내", "pay", p.pay) + '</div>';
   h += '<div class="card"><h2>가격</h2><div class="grid">'
     + '<label class="inline"><input type="checkbox" data-k="perGroup"' + (p.perGroup ? " checked" : "") + '> 그룹·차량당 가격 (체크 안 하면 1인당)</label>'
-    + field("단위", "unit", p.unit, "text", "예: car, ticket (비우면 단위 없음)") + field("1회 최대 인원", "maxPeople", p.maxPeople, "number") + '</div>'
+    + field("단위", "unit", p.unit, "text", "예: car, ticket (비우면 단위 없음)") + field("1회 최대 인원", "maxPeople", p.maxPeople, "number")
+    + '<label class="inline"><input type="checkbox" data-k="payNow"' + (p.payNow !== false ? " checked" : "") + '> 예약할 때 바로 카드 결제 (Stripe 연결 시, 하루 기본 재고가 있는 상품만)</label></div>'
     + '<h3>가격 종류</h3><p class="hint">성인·어린이처럼 사람마다 가격이 다르면 2개 이상 넣으세요. 1개 이하면 옵션마다 가격 하나만 써요. 종류가 있으면 손님이 종류별로 인원을 골라요.</p>'
     + '<table><tr><th>이름 (영어)</th><th>설명 (예: 13세 이상)</th><th></th></tr>' + p.types.map(function (t, i) {
       return '<tr data-ty="' + i + '"><td><input data-tk="name" value="' + esc(t.name) + '"></td><td><input data-tk="note" value="' + esc(t.note) + '"></td><td><button class="btn sm danger" data-tdel>✕</button></td></tr>';
@@ -417,9 +418,9 @@ function drawBookings(v) {
   v.innerHTML = '<h2>예약 내역</h2><p class="hint">최근 200건</p><div class="card" id="bk">불러오는 중…</div>';
   api("/bookings").then(function (r) {
     if (!r.rows.length) { $("#bk", v).textContent = "아직 예약이 없어요."; return; }
-    $("#bk", v).innerHTML = '<div style="overflow-x:auto"><table><tr><th>예약번호</th><th>이용일</th><th>상품·옵션</th><th>인원</th><th>금액</th><th>손님</th><th>연락</th><th>접수</th></tr>' + r.rows.map(function (b) {
+    $("#bk", v).innerHTML = '<div style="overflow-x:auto"><table><tr><th>예약번호</th><th>이용일</th><th>상품·옵션</th><th>인원</th><th>금액</th><th>손님</th><th>연락</th><th>상태</th><th>접수</th></tr>' + r.rows.map(function (b) {
       return '<tr><td>' + esc(b.id) + '</td><td>' + esc(b.date) + ' ' + esc(b.time || "") + '</td><td>' + esc(b.item) + '<br><small>' + esc(b.option_name) + (b.addons ? " + " + esc(b.addons) : "") + '</small></td><td>' + esc(b.people) + '</td><td>' + won(b.total)
-        + '</td><td>' + esc(b.name) + '<br><small>' + esc(b.email) + '</small></td><td>' + esc(b.channel) + '<br><small>' + esc(b.contact) + '</small></td><td><small>' + esc((b.created_at || "").replace("T", " ").slice(0, 16)) + '</small></td></tr>';
+        + '</td><td>' + esc(b.name) + '<br><small>' + esc(b.email) + '</small></td><td>' + esc(b.channel) + '<br><small>' + esc(b.contact) + '</small></td><td>' + esc({ paid: "결제 완료", awaiting_payment: "결제 중", expired: "결제 안 됨", pending: "확인 필요" }[b.status] || b.status) + '</td><td><small>' + esc((b.created_at || "").replace("T", " ").slice(0, 16)) + '</small></td></tr>';
     }).join("") + '</table></div>';
   }).catch(function (e) { $("#bk", v).textContent = e.message; });
 }

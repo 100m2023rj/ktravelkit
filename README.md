@@ -20,3 +20,10 @@ Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
   The Worker writes it into the static pages on the way out (src/worker/index.js `rewrite`), so nothing needs rebuilding.
   When nothing is saved, the defaults built from `src/pages/booking.py` / `content_en.py` (src/worker/products.json, deals.json) are used.
 - Local test: `node --experimental-sqlite` harness (D1 → sqlite, KV → Map, ASSETS → ./public).
+
+## Online payment (Stripe Checkout)
+- Worker secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Without them bookings work as before (no payment).
+- Webhook endpoint: `https://ktravelkit.com/api/stripe/webhook` with events `checkout.session.completed`,
+  `checkout.session.expired`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`.
+- Flow: /api/book holds the stock and returns a Checkout URL (KRW, 30-minute hold) → paid webhook sets status `paid`
+  and emails the owner → expired / cancelled releases the stock. Products can opt out (`payNow: false`) in /admin.

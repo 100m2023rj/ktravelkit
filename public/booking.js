@@ -188,9 +188,41 @@
     }
   }
 
+  /* ---------- Back from the payment page ---------- */
+  function payReturn(root, q) {
+    var form = $("#rq-form", root), done = $("#rq-done", root), id = q.get("paid") || q.get("cancelled"), s = q.get("s") || "";
+    form.hidden = true; done.hidden = false; done.innerHTML = "";
+    if (q.get("cancelled")) {
+      fetch("/api/pay-cancel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, s: s }) }).catch(function () {});
+      done.appendChild(el("h2", null, "Payment cancelled"));
+      done.appendChild(el("p", null, "Nothing was charged and your spot was released. You can pick a date again whenever you're ready."));
+      var a = el("a", { class: "qp-btn", href: q.get("back") || "/" }, "Back to booking"); done.appendChild(a);
+      return;
+    }
+    done.appendChild(el("h2", null, "Checking your payment…"));
+    var tries = 0;
+    (function check() {
+      fetch("/api/pay-status?id=" + encodeURIComponent(id) + "&s=" + encodeURIComponent(s), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.status !== "paid" && tries++ < 10) { setTimeout(check, 1500); return; }
+        done.innerHTML = "";
+        if (d.status !== "paid") { done.appendChild(el("h2", null, "Payment received, confirming…")); done.appendChild(el("p", null, "Your booking no. is " + id + ". We'll confirm by email shortly. Questions? Email info@ktravelkit.com.")); return; }
+        done.appendChild(el("div", { class: "rq-check" }, "✓"));
+        done.appendChild(el("h2", null, "Booking confirmed"));
+        var p1 = el("p"); p1.appendChild(document.createTextNode("Booking no. ")); p1.appendChild(el("b", null, d.id));
+        p1.appendChild(document.createTextNode(" · " + d.option + " · " + nice(d.date) + (d.time ? " " + d.time + " KST" : "") + " · paid " + won(d.total) + ".")); done.appendChild(p1);
+        var ol = el("ol", { class: "rq-steps" });
+        [["Paid", "Stripe emailed your receipt"], ["Details from us", "We message you on your chosen messenger before your date"], ["Enjoy your day", "Questions? Email info@ktravelkit.com with your booking number"]]
+          .forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("small", null, x[1])); ol.appendChild(li); });
+        done.appendChild(ol);
+      }).catch(function () { if (tries++ < 10) setTimeout(check, 1500); });
+    })();
+  }
+
   /* ---------- Request form ---------- */
   function bookPage(root) {
     var q = new URLSearchParams(location.search), list = products(), P = null;
+    // Back from Stripe: paid, or cancelled on the payment page.
+    if (q.get("paid") || q.get("cancelled")) { payReturn(root, q); return; }
     for (var i = 0; i < list.length; i++) if (list[i].slug === q.get("item")) P = list[i];
     var form = $("#rq-form", root), ch = "WhatsApp";
     if (P) {
@@ -228,6 +260,12 @@
       $(".lead", root).textContent = "Check the details and press Confirm booking. Your " + (P.unit === "car" ? "car" : "spot") + " is held right away, and we send the payment link on your messenger.";
       $(".rq-submit", root).textContent = "Confirm booking";
       $("#rq-send-note", root).textContent = "Nothing is charged now. We message you the payment link after you confirm.";
+      if (P.payNow !== false) fetch("/api/config", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (c) {
+        if (!c.payOnline) return;
+        $(".lead", root).textContent = "Check the details, then pay securely by card, Apple Pay or Google Pay. Your " + (P.unit === "car" ? "car" : "spot") + " is held for 30 minutes while you pay.";
+        $(".rq-submit", root).textContent = "Continue to payment";
+        $("#rq-send-note", root).textContent = "Secure payment by Stripe. Prices are in Korean won (KRW); your bank converts them. You get a receipt by email.";
+      }).catch(function () {});
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -265,6 +303,7 @@
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok || !res.d.ok) throw new Error(res.d.error || "Booking failed");
+          if (res.d.checkout_url) { btn.textContent = "Opening payment…"; location.href = res.d.checkout_url; return; }
           var done = $("#rq-done", root);
           done.innerHTML = "";
           done.appendChild(el("div", { class: "rq-check" }, "✓"));
