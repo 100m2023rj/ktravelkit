@@ -32,6 +32,7 @@ PRODUCTS = [
         "photo_credit": 'Photo: Shin Jaemi, <a href="https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg" rel="noopener">CC BY 4.0</a>',
         # Prices from the "Options & prices" sheet (Dec 3, 2026). One price per car, 1-8 people.
         "options": [
+            {"name": "Incheon Airport ↔ Seoul hotel · one way", "dur": "Up to 8 people · price per car", "hours": 2, "price": 90000},
             {"name": "Seoul City · 4 hours", "dur": "Up to 8 people · price per car", "hours": 4, "price": 140000, "was": 220000},
             {"name": "Seoul City · 8 hours", "dur": "Up to 8 people · price per car", "hours": 8, "price": 170000, "was": 250000},
             {"name": "Seoul suburbs · 8 hours", "dur": "Up to 8 people · price per car", "hours": 8, "price": 299000, "was": 379000},
@@ -57,7 +58,7 @@ PRODUCTS = [
             "English- or Chinese-speaking driver",
             "Included: fuel, tolls, parking and the driver's meals",
             "Not included: attraction tickets, meals, insurance and personal expenses",
-            "Free pickup and drop-off at Seoul city hotels. Incheon Airport pickup or drop-off: +₩90,000 (same day as your charter)",
+            "Free pickup and drop-off at Seoul city hotels. Incheon Airport transfer: ₩90,000 on its own, or +₩90,000 added to a day charter",
             "Service hours 06:00 to 21:00. Extra time ₩10,000 per hour; outside service hours ₩25,000 per hour",
             "Up to 3 stops in Seoul or 2 in Gangwon-do. Child seat ₩10,000 each",
             "We send a short guide and YouTube videos of the places on your route",

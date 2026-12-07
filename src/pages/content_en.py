@@ -767,8 +767,8 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 # Expired deals (book_by in the past) hide themselves automatically.
 # cat: "tour" | "beauty" | "hanbok" | "activity"
 DEALS = [
-  {"city": "seoul", "cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island, Seoraksan or Gangneung",
-   "when": "Any day · you pick the date and pickup time", "was": 220000, "now": 140000, "from": True,
+  {"city": "seoul", "cat": "tour", "title": "Private car + driver: airport transfer or day trip (up to 8 people)", "where": "Incheon Airport, Seoul, Nami Island, Seoraksan or Gangneung",
+   "when": "Any day · you pick the date and pickup time", "now": 90000, "from": True,
    "book_by": "rolling", "url": "p-seoul-private-car-charter.html"},
   # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
   #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
