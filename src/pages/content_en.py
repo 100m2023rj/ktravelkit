@@ -786,7 +786,10 @@ def _deal(d):
             f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
 
 # Christmas promo banner (made in Canva). Wide image on desktop, 4:5 image on phones.
-PROMO = ('<a class="promo" href="last-minute-deals.html"><picture>'
+import os as _os
+_PROMO_IMG = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'public', 'img', 'promo-wide.jpg')
+# Shown only once the Canva images are in public/img/ (promo-wide.jpg and promo-mobile.jpg).
+PROMO = '' if not _os.path.exists(_PROMO_IMG) else ('<a class="promo" href="last-minute-deals.html"><picture>'
          '<source media="(max-width:640px)" srcset="img/promo-mobile.jpg" width="800" height="1000">'
          '<img src="img/promo-wide.jpg" width="1584" height="396" loading="lazy" decoding="async" '
          'alt="Christmas Sale: Big Discounts. Last-minute deals in Seoul, Busan and Jeju. See deals"></picture></a>\n')
