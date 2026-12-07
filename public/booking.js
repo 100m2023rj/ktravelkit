@@ -30,10 +30,11 @@
     var last = new Date(today.getTime()); last.setDate(last.getDate() + (P.horizonDays || 60));
     if (P.dates && P.dates.length) { var fd = fromIso(P.dates.slice().sort()[0]); if (fd > first) first = fd; }
     var view = new Date(first.getFullYear(), first.getMonth(), 1);
-    // Booking for a date closes at P.cutoff (e.g. "18:00") Korea time on the day before.
+    // Booking for a date closes cutoffDays days before it at P.cutoff (Korea time). Old products: cutoff only = the day before.
     function closed(d) {
-      if (!P.cutoff) return false;
-      var c = P.cutoff.split(":"), dl = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, +c[0], +c[1]);
+      var days = P.cutoffDays != null ? +P.cutoffDays : (P.cutoff ? 1 : null);
+      if (days == null) return false;
+      var c = (P.cutoff || "23:59").split(":"), dl = new Date(d.getFullYear(), d.getMonth(), d.getDate() - days, +c[0], +c[1]);
       return nowKST() >= dl;
     }
 
@@ -50,7 +51,10 @@
       if (left(d) === 0) return false;
       if (d < first || d > last) return false;
       if ((P.closedDays || []).indexOf(d.getDay()) >= 0) return false;
-      if ((P.blackout || []).indexOf(iso(d)) >= 0) return false;
+      if (P.weekdays && P.weekdays.length && P.weekdays.indexOf(d.getDay()) < 0) return false;
+      if (P.startDate && iso(d) < P.startDate) return false;
+      if (P.endDate && iso(d) > P.endDate) return false;
+      if ((P.blackout || []).indexOf(iso(d)) >= 0 || (P.closedDates || []).indexOf(iso(d)) >= 0) return false;
       return true;
     }
     function slots(dateStr) {

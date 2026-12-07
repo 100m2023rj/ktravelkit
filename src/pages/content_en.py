@@ -774,6 +774,8 @@ DEALS = [
   #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
   #  "book_by": "2026-12-03T09:00:00+09:00", "url": "https://..."},
 ]
+import json as _json, os as _os2
+with open(_os2.path.join(_os2.path.dirname(_os2.path.abspath(__file__)), '..', 'worker', 'deals.json'), 'w', encoding='utf-8') as _f: _json.dump(DEALS, _f, ensure_ascii=False, indent=1)
 CAT_NAME = {"tour": "Tours", "beauty": "Hair & beauty", "hanbok": "Hanbok rental", "activity": "Activities"}
 
 def _deal(d):
@@ -803,10 +805,10 @@ CITY_NAME = {"seoul": "Seoul", "busan": "Busan", "jeju": "Jeju"}
 def _city_deals(city):
     ds = [d for d in DEALS if d.get("city", "seoul") == city]
     if not ds:
-        return (f'<section class="city-deals empty"><div class="hc-band"><div class="hc-bt"><span class="hk">Last-minute deals</span>'
+        return (f'<section class="city-deals empty" data-slot="city-deals" data-city="{city}"><div class="hc-band"><div class="hc-bt"><span class="hk">Last-minute deals</span>'
                 f'<h2>No {CITY_NAME[city]} deals right now</h2></div><a class="hc-pill" href="last-minute-deals.html">See all deals →</a></div>'
                 '<p class="cd-sub">New unsold spots appear daily, cheaper because they start soon.</p></section>\n')
-    return (f'<section class="city-deals"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span>'
+    return (f'<section class="city-deals" data-slot="city-deals" data-city="{city}"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span>'
             f'<h2>{len(ds)} {CITY_NAME[city]} deal{"s" if len(ds) > 1 else ""} starting soon</h2></div><a class="hc-pill" href="last-minute-deals.html">See all deals →</a></div>'
             '<div class="cd-body"><div class="cards">' + "".join(_deal(d) for d in ds) + '</div></div></section>\n')
 
@@ -818,7 +820,7 @@ LASTMIN = head("Last-Minute Deals", "Tours, hair salons, hanbok rental and activ
 <div class="chips" role="group" aria-label="Filter deals">
 <button class="chip on" data-f="all">All</button><button class="chip" data-f="tour">Tours</button><button class="chip" data-f="beauty">Hair &amp; beauty</button><button class="chip" data-f="hanbok">Hanbok rental</button><button class="chip" data-f="activity">Activities</button>
 </div>
-<div class="tours deals">
+<div class="tours deals" data-slot="deals-page">
 """ + "".join(_deal(d) for d in DEALS) + """
 </div>
 <p class="empty" hidden><b>🔄 Updating with the latest deals.</b> We're adding deals as fast as we can, ones that will leave you 200% satisfied. New deals are often for the same or next day, so check back soon.</p>
@@ -1140,14 +1142,14 @@ def _side_deals():
                   + '<span class="sd-price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "")
                   + f'<em>{"from " if d.get("from") else ""}₩{d["now"]:,}</em></span><span class="sd-go">Book this deal →</span></a>')
     return ('<div class="side-deals"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span><h2>Last-minute deals</h2></div></div>'
-            f'<div class="sd-list">{items}</div><a class="sd-all" href="last-minute-deals.html">See all deals →</a></div>')
+            f'<div class="sd-list" data-slot="side-deals">{items}</div><a class="sd-all" href="last-minute-deals.html">See all deals →</a></div>')
 
 def _home_dests():
     out = '<div class="hd-grid">'
     for h, t, d, c1, c2 in DEST_CARDS:
         city = h[:-5]; n = deal_count(city)
         badge = f'<span class="hd-deal">{n} last-minute deal{"s" if n > 1 else ""}</span>' if n else ""
-        out += (f'<a class="hd-card" href="{h}" style="--c1:{c1};--c2:{c2}"><img src="img/{city}.jpg" alt="" loading="lazy" decoding="async">'
+        out += (f'<a class="hd-card" data-city="{city}" href="{h}" style="--c1:{c1};--c2:{c2}"><img src="img/{city}.jpg" alt="" loading="lazy" decoding="async">'
                 f'{badge}<span class="hd-t"><b>{t}</b><small>{DEST_SHORT.get(city, d)}</small><span class="hd-go">Explore {t} →</span></span></a>')
     return out + "</div>"
 

@@ -1,33 +1,43 @@
-// K-Travel Kit Worker: serves the static site from ./public and a small booking API.
+// K-Travel Kit Worker: serves the static site from ./public, the booking API and the owner's /admin editor.
 //   GET  /api/stock?item=<slug>   -> { left: { "YYYY-MM-DD": n, ... } } for dates that have bookings or a custom cap
 //   POST /api/book                -> records the booking, takes one unit of stock for that date, emails the owner
-// Stock lives in D1 (binding DB). A date's capacity is stock.cap if set, else the product's stockPerDay.
+//   /api/admin/*                  -> editor API (admin.js), /media/<id> -> images uploaded in the editor (KV)
+// What the owner saves in /admin (D1 table content: products, deals, photos) is written into the static pages
+// on the way out. When nothing is saved yet, the bundled defaults below (made by src/build.py) are used.
 import { EmailMessage } from "cloudflare:email";
 import PRODUCTS from "./products.json";
+import DEALS from "./deals.json";
+import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
+import { adminApi, getContent } from "./admin.js";
+import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
-const KST = 9 * 3600e3;
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
 const FROM = "booking@ktravelkit.com";
 const INDEXNOW_KEY = "cd183977b2674659b8e9ef535561d46f";
+const PHOTO_SLOTS = [
+  { key: "img/hero.jpg", label: "홈 대표 사진" },
+  { key: "img/seoul.jpg", label: "서울 카드 사진" },
+  { key: "img/busan.jpg", label: "부산 카드 사진" },
+  { key: "img/jeju.jpg", label: "제주 카드 사진" },
+];
+const DEFAULTS = { products: PRODUCTS, deals: DEALS, photos: {}, photoSlots: PHOTO_SLOTS };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-
-function kstToday(now = Date.now()) { return new Date(now + KST).toISOString().slice(0, 10); }
-function addDays(iso, n) { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-// Booking for `date` closes at P.cutoff (HH:MM, Korea time) on the day before.
-function isClosed(P, date, now = Date.now()) {
-  const [h, m] = (P.cutoff || "23:59").split(":").map(Number);
-  const dl = Date.parse(addDays(date, -1) + "T00:00:00Z") + (h * 60 + m) * 60e3 - KST;
-  return now >= dl;
-}
 const clean = (s, max = 300) => String(s ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
-const won = (n) => "₩" + Number(n).toLocaleString("en-US");
+
+// Saved content, read once per request.
+async function site(env) {
+  const [products, deals, photos] = await Promise.all(["products", "deals", "photos"].map((k) => getContent(env, k).catch(() => null)));
+  return { products: products ?? PRODUCTS, deals: deals ?? DEALS, photos: photos ?? {}, saved: !!(products || deals || photos) };
+}
+const live = (S) => S.products.filter((p) => !p.hidden);
+const findProduct = (S, slug) => live(S).find((p) => p.slug === slug);
 
 async function leftMap(env, P) {
   const { results } = await env.DB.prepare("SELECT date, booked, cap FROM stock WHERE item = ? AND date >= ?").bind(P.slug, kstToday()).all();
   const left = {};
-  for (const r of results) left[r.date] = Math.max(0, (r.cap ?? P.stockPerDay) - r.booked);
+  for (const r of results) { const cap = r.cap ?? P.stockPerDay; if (cap != null) left[r.date] = Math.max(0, cap - r.booked); }
   return left;
 }
 
@@ -36,9 +46,9 @@ async function notify(env, b, P) {
   const lines = [
     `New booking ${b.id}`, "",
     `Product: ${P.name}`, `Option: ${b.option}`, `Add-ons: ${b.addons || "-"}`,
-    `Date: ${b.date}   Pickup time: ${b.time || "-"} KST`, `People: ${b.people}`, `Total: ${won(b.total)}`, "",
+    `Date: ${b.date}   Time: ${b.time || "-"} KST`, `People: ${b.people}`, `Total: ${won(b.total)}`, "",
     `Name: ${b.name}`, `Email: ${b.email}`, `Reply on: ${b.channel}${b.contact ? " (" + b.contact + ")" : ""}`, `Notes: ${b.notes || "-"}`, "",
-    `Cars left on ${b.date}: ${b.left}`, "",
+    `Left on ${b.date}: ${b.left ?? "no limit"}`, "",
     "Next step: send the payment link to the customer on the messenger above.",
   ];
   const subject = `[Booking ${b.id}] ${b.date} ${b.option}`;
@@ -55,19 +65,23 @@ async function notify(env, b, P) {
 async function book(req, env) {
   let f; try { f = await req.json(); } catch { return json({ error: "Bad request" }, 400); }
   if (f.website) return json({ error: "Bad request" }, 400); // honeypot
-  const P = PRODUCTS.find((p) => p.slug === f.item);
-  if (!P) return json({ error: "Unknown product" }, 400);
+  const S = await site(env);
+  const P = findProduct(S, f.item);
+  if (!P || P.stockPerDay == null) return json({ error: "Unknown product" }, 400);
   const o = P.options[+f.opt]; if (!o) return json({ error: "Unknown option" }, 400);
   const date = String(f.date || "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json({ error: "Pick a date" }, 400);
-  const today = kstToday();
-  if (date < today || date > addDays(today, P.horizonDays || 60)) return json({ error: "That date can't be booked online" }, 400);
-  if (isClosed(P, date)) return json({ error: `Booking for ${date} closed at ${P.cutoff} Korea time the day before. Please pick a later date.`, code: "closed" }, 409);
+  const why = offReason(P, date);
+  if (why === "closed") return json({ error: `Booking for ${date} has closed (${cutoffText(P)}). Please pick a later date.`, code: "closed" }, 409);
+  if (why) return json({ error: "That date can't be booked online. Please pick another date." }, 400);
   const time = String(f.time || "");
   if (P.mode === "slots") {
     if (!/^\d{2}:\d{2}$/.test(time)) return json({ error: "Pick a time" }, 400);
-    const t = +time.slice(0, 2) * 60 + +time.slice(3), [oh, om] = P.open.split(":").map(Number), [ch, cm] = P.close.split(":").map(Number);
-    if (t < oh * 60 + om || t > ch * 60 + cm - (o.hours || 0) * 60) return json({ error: "That time is outside service hours" }, 400);
+    if (P.slots && P.slots.length) { if (!P.slots.includes(time)) return json({ error: "Pick one of the listed times" }, 400); }
+    else {
+      const t = +time.slice(0, 2) * 60 + +time.slice(3), [oh, om] = P.open.split(":").map(Number), [ch, cm] = P.close.split(":").map(Number);
+      if (t < oh * 60 + om || t > ch * 60 + cm - (o.hours || 0) * 60) return json({ error: "That time is outside service hours" }, 400);
+    }
   }
   const people = Math.max(1, Math.min(P.maxPeople || 8, parseInt(f.people, 10) || 1));
   const adds = String(f.add || "").split(".").filter((x) => x !== "" && P.addons?.[+x]).map((x) => P.addons[+x]);
@@ -81,6 +95,7 @@ async function book(req, env) {
   const r = await env.DB.prepare("UPDATE stock SET booked = booked + 1 WHERE item = ? AND date = ? AND booked < COALESCE(cap, ?)").bind(P.slug, date, cap).run();
   if (!r.meta.changes) return json({ error: `Sorry, ${date} just sold out. Please pick another date.`, code: "soldout" }, 409);
 
+  const today = kstToday();
   const id = "KTK-" + today.replace(/-/g, "").slice(2) + "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
   const b = {
     id, option: o.name, addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
@@ -95,16 +110,66 @@ async function book(req, env) {
   return json({ ok: true, id, total, left: b.left, mailed });
 }
 
+// ---------- pages ----------
+
+function rewrite(res, S, path) {
+  const H = new HTMLRewriter();
+  const photos = S.photos || {};
+  if (Object.keys(photos).length) H.on("img", { element(e) { const s = (e.getAttribute("src") || "").replace(/^\//, ""); if (photos[s]) e.setAttribute("src", photos[s]); } });
+  H.on("[data-slot=side-deals]", { element(e) { e.setInnerContent(sideDeals(S.deals), { html: true }); } });
+  H.on("[data-slot=deals-page]", { element(e) { e.setInnerContent(S.deals.map(dealCard).join(""), { html: true }); } });
+  H.on("[data-slot=city-deals]", { element(e) {
+    const c = e.getAttribute("data-city");
+    e.setAttribute("class", S.deals.some((d) => (d.city || "seoul") === c) ? "city-deals" : "city-deals empty");
+    e.setInnerContent(cityDeals(S.deals, c), { html: true });
+  } });
+  H.on("a.hd-card .hd-deal", { element(e) { e.remove(); } });
+  H.on("a.hd-card", { element(e) { const b = dealBadge(S.deals, e.getAttribute("data-city")); if (b) e.prepend(b, { html: true }); } });
+  H.on("[data-slot=cards]", { element(e) {
+    const items = live(S).filter((p) => p.cat === e.getAttribute("data-cat"));
+    if (items.length) { e.removeAttribute("hidden"); e.setInnerContent(`<h2>Book with our partners</h2><div class="pc-grid">${items.map(card).join("")}</div>`, { html: true }); }
+    else e.setAttribute("hidden", "");
+  } });
+  H.on("script#ktk-products", { element(e) { e.setInnerContent(JSON.stringify(live(S).map(publicProduct)).replace(/</g, "\\u003c"), { html: true }); } });
+  return H.transform(res);
+}
+
+async function productPage(req, env, S, slug, url) {
+  const P = findProduct(S, slug);
+  if (!P) return null;
+  // Use any built product page as the shell (header, footer, styles) and swap in this product.
+  const shell = await env.ASSETS.fetch(new Request(url.origin + "/p-" + (PRODUCTS[0]?.slug || "seoul-private-car-charter") + ".html"));
+  if (!shell.ok) return null;
+  const H = new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(productTitle(P)); } })
+    .on('meta[name="description"],meta[property="og:description"]', { element(e) { e.setAttribute("content", productDesc(P)); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", productTitle(P)); } })
+    .on('link[rel="canonical"],meta[property="og:url"]', { element(e) { e.setAttribute(e.tagName === "link" ? "href" : "content", "https://ktravelkit.com/p-" + P.slug); } })
+    .on("main", { element(e) { e.setInnerContent(productBody(P), { html: true }); } });
+  const res = new Response(H.transform(shell).body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+  return rewrite(res, S, url.pathname);
+}
+
+async function media(env, id) {
+  const { value, metadata } = await env.MEDIA.getWithMetadata("m:" + id, { type: "stream" });
+  if (!value) return new Response("Not found", { status: 404 });
+  return new Response(value, { headers: { "content-type": metadata?.type || "application/octet-stream", "cache-control": "public, max-age=31536000, immutable" } });
+}
+
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
-    if (url.pathname === "/api/stock" && req.method === "GET") {
-      const P = PRODUCTS.find((p) => p.slug === url.searchParams.get("item"));
+    const url = new URL(req.url), path = url.pathname;
+    if (path.startsWith("/api/admin/")) {
+      try { return await adminApi(req, env, url, DEFAULTS); } catch (e) { console.error(e); return json({ error: "서버 오류: " + String(e).slice(0, 200) }, 500); }
+    }
+    if (path.startsWith("/media/")) return media(env, path.slice(7).replace(/[^a-z0-9-]/g, ""));
+    if (path === "/api/stock" && req.method === "GET") {
+      const S = await site(env), P = findProduct(S, url.searchParams.get("item"));
       if (!P) return json({ error: "Unknown product" }, 404);
-      return json({ left: await leftMap(env, P), stockPerDay: P.stockPerDay });
+      return json({ left: await leftMap(env, P), stockPerDay: P.stockPerDay, product: publicProduct(P) });
     }
     // Tell IndexNow search engines (Bing, Yandex, Naver, Seznam) about every URL in the sitemap.
-    if (url.pathname === "/api/indexnow" && req.method === "GET") {
+    if (path === "/api/indexnow" && req.method === "GET") {
       const sm = await (await env.ASSETS.fetch(new Request(url.origin + "/sitemap.xml"))).text();
       const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
       const body = JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList });
@@ -115,10 +180,25 @@ export default {
       }
       return json({ submitted: urlList.length, results: out });
     }
-    if (url.pathname === "/api/book") {
+    if (path === "/api/book") {
       if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
       try { return await book(req, env); } catch (e) { console.error(e); return json({ error: "Something went wrong. Please try again or email info@ktravelkit.com." }, 500); }
     }
-    return env.ASSETS.fetch(req);
+    if (path.startsWith("/api/")) return json({ error: "Not found" }, 404);
+    if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);
+
+    // Pages: only HTML is rewritten, and only when something has been saved in /admin.
+    const isPage = !/\.[a-z0-9]+$/i.test(path) || path.endsWith(".html");
+    if (!isPage) return env.ASSETS.fetch(req);
+    let S;
+    try { S = await site(env); } catch (e) { console.error(e); return env.ASSETS.fetch(req); }
+    const pm = path.match(/^\/p-([a-z0-9-]+?)(?:\.html)?\/?$/);
+    if (pm && S.saved) {
+      if (S.products.some((p) => p.slug === pm[1] && p.hidden)) { const nf = await env.ASSETS.fetch(new Request(url.origin + "/404.html")); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+      try { const r = await productPage(req, env, S, pm[1], url); if (r) return r; } catch (e) { console.error(e); }
+    }
+    const res = await env.ASSETS.fetch(req);
+    if (!S.saved || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    try { return rewrite(new Response(res.body, res), S, path); } catch (e) { console.error(e); return res; }
   },
 };

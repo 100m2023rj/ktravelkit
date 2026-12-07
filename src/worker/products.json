@@ -1,7 +1,32 @@
 [
  {
   "slug": "seoul-private-car-charter",
+  "cat": "do",
+  "sub": "Seoul · Nami Island · Seoraksan · Gangneung",
   "name": "Private Car & Driver",
+  "partner": "K-Travel Kit partner driver",
+  "area": "Pickup at your Seoul hotel",
+  "badge": "Last-minute",
+  "tint": "#e6eef7",
+  "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg/960px-%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg",
+  "photo_credit": "Photo: Shin Jaemi, <a href=\"https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EA%B6%81%EC%9D%98_%EA%B2%A8%EC%9A%B8.jpg\" rel=\"noopener\">CC BY 4.0</a>",
+  "english": "English or Chinese driver",
+  "about": "A private van and driver for your group, for a day around Seoul or a trip out to Nami Island, Alpaca World, Seoraksan, Sokcho or Gangneung. Tell us the places you want to see and your driver plans the route. Fuel, tolls, parking and the driver's meals are included.",
+  "good": [
+   "One price per car for up to 8 people (Staria or Carnival)",
+   "Luggage: 6 to 8 suitcases (24 inch), depending on how many people ride",
+   "English- or Chinese-speaking driver",
+   "Included: fuel, tolls, parking and the driver's meals",
+   "Not included: attraction tickets, meals, insurance and personal expenses",
+   "Free pickup and drop-off at Seoul city hotels. Incheon Airport transfer: ₩90,000 on its own, or +₩90,000 added to a day charter",
+   "Service hours 06:00 to 21:00. Extra time ₩10,000 per hour; outside service hours ₩25,000 per hour",
+   "Up to 3 stops in Seoul or 2 in Gangwon-do. Child seat ₩10,000 each",
+   "We send a short guide and YouTube videos of the places on your route",
+   "Your driver messages you the day before (WhatsApp, LINE, WeChat or KakaoTalk) with the car plate and driver details",
+   "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
+   "Pay after we confirm: PayPal, Stripe, WeChat Pay or Alipay. Extras are paid to the driver in cash or the same ways",
+   "Staying several days? Ask us about a multi-day discount"
+  ],
   "options": [
    {
     "name": "Incheon Airport ↔ Seoul hotel · one way",
@@ -61,10 +86,15 @@
   "mode": "slots",
   "open": "06:00",
   "close": "21:00",
-  "cutoff": "18:00",
-  "stockPerDay": 2,
+  "slotMin": 30,
+  "leadDays": 0,
   "horizonDays": 60,
   "maxPeople": 8,
-  "perGroup": true
+  "cutoff": "18:00",
+  "stockPerDay": 2,
+  "perGroup": true,
+  "unit": "car",
+  "timeLabel": "Pickup time",
+  "pay": "Nothing charged now · we send a payment link after confirming"
  }
 ]

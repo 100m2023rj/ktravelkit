@@ -129,7 +129,7 @@ def build():
     # IndexNow key (Bing, Yandex, Naver, Seznam): https://www.indexnow.org/
     with open(os.path.join(OUT, "cd183977b2674659b8e9ef535561d46f.txt"), "w", encoding="utf-8") as f: f.write("cd183977b2674659b8e9ef535561d46f")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 
 if __name__ == "__main__":
     build()

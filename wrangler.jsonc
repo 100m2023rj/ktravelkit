@@ -1,5 +1,6 @@
 {
-  // Cloudflare Worker that serves the static site in ./public plus the booking API (src/worker).
+  // Cloudflare Worker that serves the static site in ./public, the booking API and the /admin editor (src/worker).
+  // Every request runs the Worker first so pages can show what was saved in /admin (D1 + KV), falling back to ./public.
   // The name must match the Worker name in the Cloudflare dashboard.
   "name": "empty-frost-5792",
   "main": "src/worker/index.js",
@@ -9,8 +10,11 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
+  "kv_namespaces": [
+    { "binding": "MEDIA", "id": "57f30e4113e54312bab8d35416e64257" }
+  ],
   "d1_databases": [
     { "binding": "DB", "database_name": "ktravelkit-bookings", "database_id": "b43e8a8e-a569-49d5-a440-479653c525a5" }
   ],

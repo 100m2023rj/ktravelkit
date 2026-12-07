@@ -104,7 +104,7 @@ def products_json():
 def cards(cat):
     """Partner cards for a category page. Empty string when there are no partners yet."""
     items = [p for p in PRODUCTS if p["cat"] == cat]
-    if not items: return ""
+    if not items: return f'<section class="body" data-slot="cards" data-cat="{cat}" hidden><h2>Book with our partners</h2><div class="pc-grid"></div></section>'
     out = []
     for p in items:
         o = min(p["options"], key=lambda x: x["price"])
@@ -114,7 +114,7 @@ def cards(cat):
         out.append(f'<a class="pc" href="p-{_e(p["slug"])}.html"><div class="pc-img" style="background:{_e(p.get("tint","#eef2f5"))}">{img}{badge}</div>'
                    f'<div class="pc-b"><small>{_e(p.get("sub",""))} · {_e(p["area"])}</small><b>{_e(p["name"])}</b>'
                    f'<span class="pc-price">from {_won(o["price"])} {was}</span><span class="pc-tags"><i>Local price</i><i>{_e(p.get("english","English OK"))}</i></span></div></a>')
-    return '<section class="body"><h2>Book with our partners</h2><div class="pc-grid">' + "".join(out) + "</div></section>"
+    return f'<section class="body" data-slot="cards" data-cat="{cat}"><h2>Book with our partners</h2><div class="pc-grid">' + "".join(out) + "</div></section>"
 
 def ask_box(what, label):
     q = "book.html?what=" + html.escape(what.replace(" ", "+"), quote=True)
@@ -216,12 +216,14 @@ BOOK_BODY = """
 def book_body():
     return BOOK_BODY + products_json()
 
+WORKER_KEYS = ["slug", "cat", "sub", "name", "partner", "area", "station", "badge", "tint", "photo", "photo_credit", "english",
+               "about", "good", "options", "addons", "mode", "open", "close", "slotMin", "lastStartBeforeClose", "slots",
+               "closedDays", "blackout", "dates", "leadDays", "horizonDays", "maxPeople", "cutoff", "cutoffDays", "stockPerDay",
+               "perGroup", "unit", "timeLabel", "pay", "weekdays", "startDate", "endDate", "details"]
 def write_worker_products(path):
-    """Products with live stock, for the Worker's /api/book and /api/stock (prices are checked server-side)."""
-    keys = ["slug", "name", "options", "addons", "mode", "open", "close", "cutoff", "stockPerDay", "horizonDays", "maxPeople", "perGroup"]
-    live = [{k: p[k] for k in keys if k in p} for p in PRODUCTS if p.get("stockPerDay")]
+    """Every product with all its fields: the Worker's defaults until the admin page saves its own copy."""
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(live, f, ensure_ascii=False, indent=1)
+        json.dump([{k: p[k] for k in WORKER_KEYS if k in p} for p in PRODUCTS], f, ensure_ascii=False, indent=1)
 
 def pages():
     import os
