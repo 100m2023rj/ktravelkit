@@ -224,7 +224,7 @@
     // Back from Stripe: paid, or cancelled on the payment page.
     if (q.get("paid") || q.get("cancelled")) { payReturn(root, q); return; }
     for (var i = 0; i < list.length; i++) if (list[i].slug === q.get("item")) P = list[i];
-    var form = $("#rq-form", root), ch = "WhatsApp";
+    var form = $("#rq-form", root), ch = "WhatsApp", totalKrw = 0;
     if (P) {
       var o = P.options[+q.get("opt") || 0] || P.options[0], n = Math.max(1, +q.get("n") || 1);
       var TT = P.types && P.types.length > 1 ? P.types : null, cnt = TT ? (q.get("c") || "1").split(".").map(function (x) { return Math.max(0, parseInt(x, 10) || 0); }) : null;
@@ -239,6 +239,7 @@
       var at = 0; adds.forEach(function (a) { at += a.price; });
       if (adds.length) $("#rq-item-name", root).textContent = o.name + " + " + adds.map(function (a) { return a.name; }).join(", ");
       var bt = TT ? cnt.reduce(function (t, k, i) { return t + k * ((o.prices && o.prices[i] != null) ? o.prices[i] : o.price); }, 0) : (P.perGroup ? o.price : o.price * n);
+      totalKrw = bt + at;
       $("#rq-item-price", root).textContent = won(bt + at) + (P.unit ? " per " + P.unit : "") + " · " + (P.pay || "pay at the shop");
       $("#rq-what-wrap", root).hidden = true;
       var wv = P.name + " — " + o.name + (adds.length ? " + " + adds.map(function (a) { return a.name + " (+" + won(a.price) + ")"; }).join(", ") : ""); form.what.appendChild(el("option", null, wv)); form.what.value = wv; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
@@ -262,6 +263,9 @@
       $("#rq-send-note", root).textContent = "Nothing is charged now. We message you the payment link after you confirm.";
       if (P.payNow !== false) fetch("/api/config", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (c) {
         if (!c.payOnline) return;
+        var pr = $("#rq-item-price", root); pr.textContent = pr.textContent.replace(/ · .*$/, " · paid now, online");
+        $(".bk-sub", form).textContent = "Free cancellation up to 24 hours before, unless the product page says otherwise. Email info@ktravelkit.com to cancel.";
+        if (c.provider === "paypal") { paypalSetup(c); return; }
         $(".lead", root).textContent = "Check the details, then pay securely by card, Apple Pay or Google Pay. Your " + (P.unit === "car" ? "car" : "spot") + " is held for 30 minutes while you pay.";
         $(".rq-submit", root).textContent = "Continue to payment";
         $("#rq-send-note", root).textContent = "Secure payment by Stripe. Prices are in Korean won (KRW); your bank converts them. You get a receipt by email.";
@@ -292,13 +296,67 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       location.href = "mailto:info@ktravelkit.com?subject=" + encodeURIComponent("[Booking request " + id + "] " + form.what.value) + "&body=" + encodeURIComponent(body);
     });
+    function payload() {
+      return { item: P.slug, opt: +q.get("opt") || 0, add: q.get("add") || "", date: q.get("date") || "", time: q.get("time") || "",
+        people: +form.people.value || 1, counts: q.get("c") || "", name: form.name.value, email: form.email.value, channel: ch, contact: form.contact.value,
+        notes: form.notes.value, website: form.website.value };
+    }
+    function confirmed(d, how) {
+      var done = $("#rq-done", root); done.innerHTML = "";
+      done.appendChild(el("div", { class: "rq-check" }, "✓"));
+      done.appendChild(el("h2", null, "Booking confirmed"));
+      var p1 = el("p"); p1.appendChild(document.createTextNode("Booking no. ")); p1.appendChild(el("b", null, d.id));
+      p1.appendChild(document.createTextNode(" · paid " + won(d.total) + (d.usd ? " (US$" + d.usd + ")" : "") + " by " + how + ".")); done.appendChild(p1);
+      var ol = el("ol", { class: "rq-steps" });
+      [["Paid", how + " emails your receipt"], ["Details from us", "We message you on " + ch + " before your date"], ["Enjoy your day", "Questions? Email info@ktravelkit.com with your booking number"]]
+        .forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("small", null, x[1])); ol.appendChild(li); });
+      done.appendChild(ol);
+      form.hidden = true; $("#rq-item", root).classList.add("sent"); done.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    // PayPal: its own buttons (PayPal account or debit/credit card) replace the submit button.
+    function paypalSetup(c) {
+      var btn = $(".rq-submit", root), err = $("#rq-err", root), usd = (Math.ceil(totalKrw * c.usdRate * 100) / 100).toFixed(2), bookingId = null;
+      $(".lead", root).textContent = "Check the details, then pay with PayPal or a debit/credit card. Your " + (P.unit === "car" ? "car" : "spot") + " is held for 30 minutes while you pay.";
+      $("#rq-send-note", root).textContent = "Charged in US dollars: US$" + usd + " (" + won(totalKrw) + " at today's rate). Secure payment by PayPal; no PayPal account needed to pay by card.";
+      var box = el("div", { id: "pp-buttons", class: "pp-buttons" }); btn.parentNode.insertBefore(box, btn); btn.style.display = "none";
+      var sc = document.createElement("script");
+      sc.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(c.clientId) + "&currency=USD&intent=capture&components=buttons";
+      sc.onerror = function () { btn.style.display = ""; box.remove(); err.textContent = "PayPal didn't load. Check your connection or email info@ktravelkit.com."; err.hidden = false; };
+      sc.onload = function () {
+        window.paypal.Buttons({
+          style: { layout: "vertical", shape: "pill", label: "pay" },
+          onClick: function (d, actions) {
+            err.hidden = true;
+            if (!form.reportValidity()) return actions.reject();
+            if (!form.contact.value && ch !== "Email") { form.contact.focus(); return actions.reject(); }
+            return actions.resolve();
+          },
+          createOrder: function () {
+            return fetch("/api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload()) })
+              .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok || !d.paypal) throw new Error(d.error || "Booking failed"); return d; }); })
+              .then(function (d) { bookingId = d.id; return d.paypal.orderID; });
+          },
+          onApprove: function (data) {
+            return fetch("/api/paypal/capture", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: bookingId, orderID: data.orderID }) })
+              .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "Payment failed"); return d; }); })
+              .then(function (d) { confirmed(d, "PayPal"); })
+              .catch(function (x) { err.textContent = x.message; err.hidden = false; });
+          },
+          onCancel: function (data) {
+            if (bookingId) fetch("/api/pay-cancel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: bookingId, s: data.orderID }) });
+            err.textContent = "Payment cancelled. Nothing was charged; you can try again."; err.hidden = false;
+          },
+          onError: function (x) { err.textContent = (x && x.message) || "Something went wrong with PayPal. Please try again."; err.hidden = false; }
+        }).render(box);
+      };
+      document.head.appendChild(sc);
+    }
     function sendLive() {
       var btn = $(".rq-submit", root), err = $("#rq-err", root);
       if (!form.contact.value && ch !== "Email") { form.contact.focus(); return; }
       btn.disabled = true; btn.textContent = "Confirming…"; err.hidden = true;
-      var data = { item: P.slug, opt: +q.get("opt") || 0, add: q.get("add") || "", date: q.get("date") || "", time: q.get("time") || "",
-        people: +form.people.value || 1, counts: q.get("c") || "", name: form.name.value, email: form.email.value, channel: ch, contact: form.contact.value,
-        notes: form.notes.value, website: form.website.value };
+      var data = payload();
       fetch("/api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {

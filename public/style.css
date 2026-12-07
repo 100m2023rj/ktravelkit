@@ -915,3 +915,4 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 .bk-type{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--rule,#e4e7eb);border-radius:14px;background:#fff}
 .bk-type b{display:block}
 .bk-type small{color:var(--mute,#5d6672);font-size:14px}
+.pp-buttons{margin:6px 0 4px;max-width:520px}

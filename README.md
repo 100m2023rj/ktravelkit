@@ -21,7 +21,14 @@ Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
   When nothing is saved, the defaults built from `src/pages/booking.py` / `content_en.py` (src/worker/products.json, deals.json) are used.
 - Local test: `node --experimental-sqlite` harness (D1 → sqlite, KV → Map, ASSETS → ./public).
 
-## Online payment (Stripe Checkout)
+## Online payment (PayPal Checkout, used first)
+- Worker secrets: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` (PayPal Developer → Apps & Credentials → your app, Live). Optional variable `PAYPAL_ENV = "sandbox"` for testing with sandbox keys.
+- If both PayPal and Stripe keys exist, PayPal is used. Without any keys, bookings work as before (no payment).
+- PayPal can't charge in won: the total is converted to USD at the daily rate (open.er-api.com, cached 6 h, rounded up to the cent) and shown to the customer before paying. The admin booking list shows the USD amount.
+- Flow: /api/book holds the stock 30 min and creates the PayPal order → customer approves in the PayPal popup (PayPal account or card) → /api/paypal/capture captures, marks paid, emails the owner. Cancel releases the stock; a late approval re-takes the stock if still free, otherwise it is refused before any charge.
+- D1: `ALTER TABLE bookings ADD COLUMN pay_amount TEXT;` (already applied).
+
+## Online payment (Stripe Checkout, on hold)
 - Worker secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Without them bookings work as before (no payment).
 - Webhook endpoint: `https://ktravelkit.com/api/stripe/webhook` with events `checkout.session.completed`,
   `checkout.session.expired`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`.

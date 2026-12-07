@@ -9,7 +9,7 @@ import PRODUCTS from "./products.json";
 import DEALS from "./deals.json";
 import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
 import { adminApi, getContent } from "./admin.js";
-import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe } from "./pay.js";
+import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe, provider, paypal, usdRate, toUsd, createPaypalOrder } from "./pay.js";
 import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
@@ -50,7 +50,7 @@ async function notify(env, b, P) {
     `Date: ${b.date}   Time: ${b.time || "-"} KST`, `People: ${b.people}`, `Total: ${won(b.total)}`, "",
     `Name: ${b.name}`, `Email: ${b.email}`, `Reply on: ${b.channel}${b.contact ? " (" + b.contact + ")" : ""}`, `Notes: ${b.notes || "-"}`, "",
     `Left on ${b.date}: ${b.left ?? "no limit"}`, "",
-    b.paid ? `PAID ONLINE (Stripe) ${won(b.total)}. Stripe emails the receipt to the customer.` : "Next step: send the payment link to the customer on the messenger above.",
+    b.paid ? `PAID ONLINE (${typeof b.paid === "string" ? b.paid : "Stripe"}) for ${won(b.total)}. The payment provider emails the receipt to the customer.` : "Next step: send the payment link to the customer on the messenger above.",
   ];
   const subject = `[${b.paid ? "PAID " : ""}Booking ${b.id}] ${b.date} ${b.option}`;
   const body = b64(lines.join("\r\n")).replace(/.{76}/g, "$&\r\n");
@@ -117,6 +117,18 @@ async function book(req, env, origin) {
   await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at, pay_status, hold_until, units) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
     .bind(id, P.slug, b.option, b.addons, date, time, people, total, name, email, b.channel, b.contact, b.notes, online ? "awaiting_payment" : "pending", new Date().toISOString(),
       online ? "unpaid" : null, online ? new Date(Date.now() + HOLD_MIN * 60e3).toISOString() : null, units).run();
+  if (online && provider(env) === "paypal") {
+    try {
+      const usd = toUsd(total, await usdRate(env));
+      const order = await createPaypalOrder(env, b, P, usd);
+      await env.DB.prepare("UPDATE bookings SET pay_ref = ?, pay_amount = ? WHERE id = ?").bind(order.id, "USD " + usd, id).run();
+      return json({ ok: true, id, total, paypal: { orderID: order.id, usd } });
+    } catch (e) {
+      console.error("paypal", e);
+      await release(env, id);
+      return json({ error: "We couldn't start the PayPal payment. Please try again in a minute or email info@ktravelkit.com." }, 502);
+    }
+  }
   if (online) {
     try {
       const cs = await createCheckout(env, origin, b, P);
@@ -133,6 +145,38 @@ async function book(req, env, origin) {
   let mailed = true;
   try { await notify(env, b, P); } catch (e) { mailed = false; console.error("email failed", e); }
   return json({ ok: true, id, total, left: b.left, mailed });
+}
+
+// PayPal: the customer approved the order in the PayPal window; capture it and confirm the booking.
+async function paypalCapture(req, env) {
+  let f = {}; try { f = await req.json(); } catch {}
+  const row = await env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(String(f.id || "")).first();
+  if (!row || !row.pay_ref || row.pay_ref !== f.orderID) return json({ error: "Booking not found" }, 404);
+  if (row.status === "paid") return json({ ok: true, id: row.id, total: row.total, usd: (row.pay_amount || "").replace("USD ", "") });
+  if (row.status !== "awaiting_payment") {
+    // The hold ran out before the customer finished: take the stock again if it's still there, else don't charge.
+    const S0 = await site(env), P0 = S0.products.find((p) => p.slug === row.item) || {};
+    await env.DB.prepare("INSERT OR IGNORE INTO stock (item, date, booked) VALUES (?, ?, 0)").bind(row.item, row.date).run();
+    const r = await env.DB.prepare("UPDATE stock SET booked = booked + ? WHERE item = ? AND date = ? AND booked + ? <= COALESCE(cap, ?)").bind(row.units || 1, row.item, row.date, row.units || 1, P0.stockPerDay ?? 1e9).run();
+    if (!r.meta.changes) return json({ error: "Sorry, that date sold out while you were paying. You have not been charged.", code: "soldout" }, 409);
+    await env.DB.prepare("UPDATE bookings SET status = 'awaiting_payment' WHERE id = ?").bind(row.id).run();
+  }
+  let cap;
+  try { cap = await paypal(env, `/v2/checkout/orders/${encodeURIComponent(row.pay_ref)}/capture`, {}); }
+  catch (e) { await release(env, row.id); throw e; }
+  const unit = (cap.purchase_units || [])[0] || {}, c = ((unit.payments || {}).captures || [])[0] || {};
+  if (cap.status !== "COMPLETED" || c.status !== "COMPLETED") {
+    await release(env, row.id);
+    return json({ error: "PayPal didn't complete the payment (" + (c.status || cap.status) + "). You have not been charged." }, 402);
+  }
+  await env.DB.prepare("UPDATE bookings SET status = 'paid', pay_status = ? WHERE id = ?").bind("paid PayPal " + (c.id || ""), row.id).run();
+  const S = await site(env), P = S.products.find((p) => p.slug === row.item) || { name: row.item };
+  const st = await env.DB.prepare("SELECT booked, cap FROM stock WHERE item = ? AND date = ?").bind(row.item, row.date).first();
+  const b = { id: row.id, option: row.option_name, addons: row.addons, date: row.date, time: row.time, people: row.people, total: row.total, name: row.name,
+    email: row.email, channel: row.channel, contact: row.contact, notes: row.notes, paid: "PayPal " + (row.pay_amount || ""),
+    left: st && P.stockPerDay != null ? Math.max(0, (st.cap ?? P.stockPerDay) - st.booked) : null };
+  try { await notify(env, b, P); } catch (e) { console.error("email failed", e); }
+  return json({ ok: true, id: row.id, total: row.total, usd: (row.pay_amount || "").replace("USD ", "") });
 }
 
 // Stripe tells us when a Checkout page was paid or ran out of time.
@@ -230,7 +274,14 @@ export default {
       }
       return json({ submitted: urlList.length, results: out });
     }
-    if (path === "/api/config") return json({ payOnline: !!env.STRIPE_SECRET_KEY });
+    if (path === "/api/config") {
+      const pv = provider(env), out = { payOnline: !!pv, provider: pv };
+      if (pv === "paypal") { out.clientId = env.PAYPAL_CLIENT_ID; out.currency = "USD"; out.usdRate = await usdRate(env); }
+      return json(out);
+    }
+    if (path === "/api/paypal/capture" && req.method === "POST") {
+      try { return await paypalCapture(req, env); } catch (e) { console.error(e); return json({ error: "Payment could not be completed: " + String(e.message || e).slice(0, 160) }, 502); }
+    }
     if (path === "/api/stripe/webhook" && req.method === "POST") return stripeWebhook(req, env);
     if (path === "/api/pay-status") {
       const b = await env.DB.prepare("SELECT id, status, total, date, time, option_name, item, pay_ref FROM bookings WHERE id = ?").bind(url.searchParams.get("id") || "").first();
@@ -241,7 +292,7 @@ export default {
       let f = {}; try { f = await req.json(); } catch {}
       const b = await env.DB.prepare("SELECT id, status, pay_ref FROM bookings WHERE id = ?").bind(String(f.id || "")).first();
       if (!b || b.pay_ref !== f.s) return json({ error: "Not found" }, 404);
-      if (b.status === "awaiting_payment") { try { await stripe(env, `checkout/sessions/${b.pay_ref}/expire`, {}); } catch (e) { console.error(e); } await release(env, b.id); }
+      if (b.status === "awaiting_payment") { if (b.pay_ref.startsWith("cs_")) { try { await stripe(env, `checkout/sessions/${b.pay_ref}/expire`, {}); } catch (e) { console.error(e); } } await release(env, b.id); }
       return json({ ok: true });
     }
     if (path === "/api/book") {

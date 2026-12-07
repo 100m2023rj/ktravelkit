@@ -6,7 +6,7 @@
 export const HOLD_MIN = 30;
 const enc = new TextEncoder();
 
-export const payOnline = (env, P) => !!env.STRIPE_SECRET_KEY && P.payNow !== false;
+export const payOnline = (env, P) => !!(env.STRIPE_SECRET_KEY || (env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET)) && P.payNow !== false;
 
 function form(obj, prefix = "", out = new URLSearchParams()) {
   for (const [k, v] of Object.entries(obj)) {
@@ -69,4 +69,45 @@ export async function sweep(env) {
   const cut = new Date(Date.now() - 5 * 60e3).toISOString();
   const { results } = await env.DB.prepare("SELECT id FROM bookings WHERE status = 'awaiting_payment' AND hold_until < ? LIMIT 20").bind(cut).all();
   for (const r of results) await release(env, r.id);
+}
+
+// ---------- PayPal (Orders v2). Worker secrets: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET; var PAYPAL_ENV = "sandbox" while testing ----------
+// PayPal can't charge in won, so the booking total is converted to US dollars at today's rate (shown to the customer first).
+export const provider = (env) => (env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET ? "paypal" : env.STRIPE_SECRET_KEY ? "stripe" : "");
+const ppBase = (env) => (env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com");
+let ppToken = null;
+async function ppAuth(env) {
+  if (ppToken && ppToken.exp > Date.now() + 60e3 && ppToken.id === env.PAYPAL_CLIENT_ID) return ppToken.v;
+  const r = await fetch(ppBase(env) + "/v1/oauth2/token", { method: "POST", body: "grant_type=client_credentials",
+    headers: { authorization: "Basic " + btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET), "content-type": "application/x-www-form-urlencoded" } });
+  const j = await r.json();
+  if (!r.ok) throw new Error("PayPal auth failed: " + (j.error_description || r.status));
+  ppToken = { v: j.access_token, exp: Date.now() + (j.expires_in || 300) * 1000, id: env.PAYPAL_CLIENT_ID };
+  return ppToken.v;
+}
+export async function paypal(env, path, body, method = "POST") {
+  const r = await fetch(ppBase(env) + path, { method, headers: { authorization: "Bearer " + (await ppAuth(env)), "content-type": "application/json", prefer: "return=representation" },
+    body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.details && j.details[0] && j.details[0].description) || j.message || "PayPal error " + r.status);
+  return j;
+}
+// KRW -> USD, refreshed every 6 hours (same source as the prices shown on the site).
+export async function usdRate(env) {
+  const c = await env.MEDIA.get("fx:krw-usd").catch(() => null);
+  if (c) return +c;
+  let rate = 0.000749;
+  try { const j = await (await fetch("https://open.er-api.com/v6/latest/KRW")).json(); if (j.rates && j.rates.USD > 0) rate = j.rates.USD; } catch (e) { console.error("fx", e); }
+  await env.MEDIA.put("fx:krw-usd", String(rate), { expirationTtl: 6 * 3600 }).catch(() => {});
+  return rate;
+}
+export const toUsd = (krw, rate) => (Math.ceil(krw * rate * 100) / 100).toFixed(2);
+export async function createPaypalOrder(env, b, P, usd) {
+  return paypal(env, "/v2/checkout/orders", {
+    intent: "CAPTURE",
+    purchase_units: [{ reference_id: b.id, custom_id: b.id, invoice_id: b.id,
+      description: `${P.name} — ${b.option} · ${b.date}${b.time ? " " + b.time + " KST" : ""}`.slice(0, 127),
+      amount: { currency_code: "USD", value: usd } }],
+    payment_source: { paypal: { experience_context: { brand_name: "K-Travel Kit", shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" } } },
+  });
 }

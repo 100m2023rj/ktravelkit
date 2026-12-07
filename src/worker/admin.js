@@ -148,7 +148,7 @@ export async function adminApi(req, env, url, defaults) {
     return json({ ok: true });
   }
   if (path === "/bookings" && req.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at FROM bookings ORDER BY created_at DESC LIMIT 200").all();
+    const { results } = await env.DB.prepare("SELECT id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, pay_status, pay_amount, created_at FROM bookings ORDER BY created_at DESC LIMIT 200").all();
     return json({ rows: results });
   }
   return json({ error: "Not found" }, 404);
