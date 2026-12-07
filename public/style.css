@@ -825,3 +825,4 @@ body.holiday .holiday-strip{background:linear-gradient(135deg,#C8172B 0%,#E5383B
 body.holiday .body a.pt-tab{color:#2a2522}
 body.holiday .body a.pt-tab[aria-selected=true],body.holiday .body a.pt-tab[aria-selected=true] b{color:#fff}
 @media(min-width:700px){.pt-bar{flex-wrap:wrap;overflow:visible}.pt-tab{flex:1 1 150px}}
+@media(min-width:700px){.pt-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.pt-tab{align-content:start}.pt-tab em .fx{display:none}}
