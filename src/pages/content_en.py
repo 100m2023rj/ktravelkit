@@ -1,3 +1,4 @@
+import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
 CHECKED = "Last checked: December 7, 2026"
 
@@ -1748,35 +1749,42 @@ PASSES = head("Korea Tourist Passes", "Six passes only foreign visitors can buy,
 </div>
 </section>
 """
-# Passes page: tabs instead of one long scroll. "Compare" first, then one tab per pass.
-PASS_TABS = [("compare", "Compare all", "Which one fits?", ""),
-             ("seoul", "Discover Seoul Pass", "Seoul sights", "from ₩49,000"),
-             ("busan", "Visit Busan Pass", "Busan sights", "from ₩45,000"),
-             ("ktour", "K-Tour Pass", "Seoul → Busan train", "₩15,000"),
-             ("korail", "Korail Pass", "KTX across Korea", "from ₩131,000"),
-             ("climate", "Climate Card", "Seoul subway & bus", "₩5,000/day"),
-             ("wowpass", "WOWPASS", "Pay & ride card", "₩5,000 card")]
+# Passes page: pick a place (Seoul / Busan / All Korea), see each pass on one line, open the one you want.
+PASS_CITIES = [("seoul", "Seoul"), ("busan", "Busan"), ("korea", "All Korea")]
+PASS_META = [  # (id, name, city, kind, kind class, price, worth it if)
+    ("seoul", "Discover Seoul Pass", "seoul", "Attractions", "attr", "from ₩49,000", "2–5 busy sightseeing days"),
+    ("climate", "Climate Card", "seoul", "Transport", "trans", "₩5,000/day", "3+ subway or bus rides a day"),
+    ("busan", "Visit Busan Pass", "busan", "Attractions", "attr", "from ₩45,000", "3+ paid sights in 1–2 days"),
+    ("ktour", "K-Tour Pass", "busan", "Transport", "trans", "₩15,000", "Seoul → Busan by train, until Dec 31"),
+    ("korail", "Korail Pass", "korea", "Transport", "trans", "from ₩131,000", "2+ long KTX rides on most days"),
+    ("wowpass", "WOWPASS", "korea", "Pay + transit", "pay", "₩5,000 card", "one card for shops, cash and transit"),
+]
 def _pass_tabs(html):
     a = html.index('<h2>Which pass fits your trip?</h2>'); b = html.index('<h2>Keep reading</h2>')
     mid = html[a:b]
-    parts = mid.split('<h2 id="')
-    panels = f'<div class="pt-panel" id="p-compare" role="tabpanel">{parts[0]}</div>\n'
-    for part in parts[1:]:
+    note = re.search(r'<div class="note">.*?</div>', mid, re.S)
+    parts = mid.split('<h2 id="')[1:]
+    city_of = {m[0]: m[2] for m in PASS_META}
+    panels = ""
+    for part in parts:
         pid = part[:part.index('"')]
-        panels += (f'<div class="pt-panel" id="p-{pid}" role="tabpanel"><h2 id="{part}'
-                   '<a class="pt-back" href="#compare">← Compare all passes</a></div>\n')
-    bar = ('<div class="pt-bar" role="tablist" aria-label="Choose a pass">' + "".join(
-        f'<a class="pt-tab" role="tab" href="#{i}" data-t="{i}"><b>{n}</b><small>{d}</small>' + (f'<em>{pr}</em>' if pr else '') + '</a>'
-        for i, n, d, pr in PASS_TABS) + '</div>\n')
-    js = """<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.pt-tab')),panels=[].slice.call(document.querySelectorAll('.pt-panel'));if(!tabs.length)return;
-function show(id,scroll){panels.forEach(function(p){p.hidden=p.id!=='p-'+id});tabs.forEach(function(t){var on=t.dataset.t===id;t.setAttribute('aria-selected',on);if(on&&t.scrollIntoView)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-12;});
-if(scroll)setTimeout(function(){document.querySelector('.pt-bar').scrollIntoView({block:'start'})},30);}
-function go(id,scroll){show(id,scroll);history.replaceState(null,'','#'+id);}
-document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(document.getElementById('p-'+id))a.addEventListener('click',function(e){e.preventDefault();go(id,!a.classList.contains('pt-tab'));});});
-var h=location.hash.slice(1);show(document.getElementById('p-'+h)?h:'compare',!!h);})();</script>"""
-    nav = _pass_nav()
-    html = html[:a] + bar + panels + js + "\n" + html[b:]
-    return html.replace(nav, "", 1)
+        body = re.sub(r'^([a-z]+">)\d+\.\s*', r'\1', part)
+        panels += f'<div class="px-panel" id="p-{pid}" data-c="{city_of.get(pid, "korea")}"><h2 id="{body}</div>\n'
+    cities = '<div class="px-cities" role="tablist" aria-label="Where">' + "".join(
+        f'<button type="button" class="px-city" data-c="{c}">{n} <span>{sum(1 for m in PASS_META if m[2] == c)}</span></button>' for c, n in PASS_CITIES) + '</div>'
+    rows = '<div class="px-list">' + "".join(
+        f'<a class="px-row" href="#{i}" data-p="{i}" data-c="{c}"><b>{n}</b><span class="px-kind k-{kc}">{k}</span>'
+        f'<span class="px-best">Worth it if: {w}</span><em>{pr}</em><span class="px-chev" aria-hidden="true">›</span></a>'
+        for i, n, c, k, kc, pr, w in PASS_META) + '</div>'
+    small = f'<p class="px-note">{re.sub(r"</?div[^>]*>", "", note.group(0))}</p>' if note else ""
+    js = """<script>(function(){var rows=[].slice.call(document.querySelectorAll('.px-row')),cs=[].slice.call(document.querySelectorAll('.px-city')),ps=[].slice.call(document.querySelectorAll('.px-panel'));if(!rows.length)return;
+function pick(pid){var r=rows.filter(function(x){return x.dataset.p===pid})[0];if(!r)return;var c=r.dataset.c;
+cs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.c===c)});rows.forEach(function(x){x.hidden=x.dataset.c!==c;x.setAttribute('aria-current',x===r)});ps.forEach(function(p){p.hidden=p.id!=='p-'+pid});}
+cs.forEach(function(b){b.addEventListener('click',function(){var f=rows.filter(function(x){return x.dataset.c===b.dataset.c})[0];pick(f.dataset.p);history.replaceState(null,'','#'+f.dataset.p);});});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(document.getElementById('p-'+id))a.addEventListener('click',function(e){e.preventDefault();pick(id);history.replaceState(null,'','#'+id);});});
+var h=location.hash.slice(1);pick(document.getElementById('p-'+h)?h:rows[0].dataset.p);if(h)setTimeout(function(){document.querySelector('.px').scrollIntoView({block:'start'})},30);})();</script>"""
+    html = html[:a] + '<div class="px">' + cities + rows + small + '</div>\n' + panels + js + "\n" + html[b:]
+    return html.replace(_pass_nav(), "", 1)
 PASSES = _pass_tabs(PASSES)
 
 PASSES_FAQ = [
