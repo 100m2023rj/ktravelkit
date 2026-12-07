@@ -63,7 +63,7 @@ def head(p, lang):
 <!-- AdSense: paste Google's <script async src="https://pagead2.googlesyndication.com/..."> here after approval -->
 <!-- Search Console / Naver verification meta tags go here -->
 {ld}</head>
-<body class="holiday">
+<body class="holiday pg-{p["slug"]}">
 <a class="holiday-strip" href="whats-on.html"><span>Merry Christmas</span><span class="hs-more">Winter 26/27 picks: markets, light festivals &amp; deals →</span></a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
