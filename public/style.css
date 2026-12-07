@@ -889,3 +889,10 @@ body.holiday .body .ch-chips a,.ch-chips a{font-size:13px;font-weight:600;color:
  .ch-chips a{white-space:nowrap}
 }
 @media(max-width:760px){.ch-chips a{flex:0 0 auto}}
+/* city pages: compact title so Eat / Do / Glow is visible straight away */
+body.pg-seoul .page-head,body.pg-busan .page-head,body.pg-jeju .page-head{padding:clamp(22px,3vw,32px) clamp(22px,4vw,40px);margin-top:16px;min-height:0}
+body.pg-seoul .page-head p,body.pg-busan .page-head p,body.pg-jeju .page-head p{display:none}
+body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head h1{margin:0;font-size:clamp(30px,4.4vw,48px)}
+body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{width:min(220px,40%)}
+body.pg-seoul .city-hub,body.pg-busan .city-hub,body.pg-jeju .city-hub{margin-top:14px}
+body.pg-seoul .page-head .checked,body.pg-busan .page-head .checked,body.pg-jeju .page-head .checked{display:none}

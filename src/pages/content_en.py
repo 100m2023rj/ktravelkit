@@ -2328,7 +2328,7 @@ def _city_hub(city):
     return out + '</section>\n'
 
 for _v, _c in (("SEOUL", "seoul"), ("BUSAN", "busan"), ("JEJU", "jeju")):
-    globals()[_v] = globals()[_v].replace('<div class="facts">', _city_hub(_c) + '<div class="facts">', 1)
+    globals()[_v] = re.sub(r'<div class="facts">.*?</div></div>\n', lambda m: _city_hub(_c), globals()[_v], count=1, flags=re.S)
     globals()[_v] = globals()[_v].replace('<section class="body">', PROMO + _city_deals(_c) + '<section class="body">', 1)
 
 _after = [p["slug"] for p in PAGES].index("index") + 1
