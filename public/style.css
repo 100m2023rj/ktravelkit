@@ -759,3 +759,59 @@ body.holiday .hc-band{padding-top:44px}
 @media(prefers-reduced-motion:reduce){body.holiday .holiday-strip::before,body.holiday .page-head::before,body.holiday .hc-band::before,body.holiday .holiday-strip span:first-child{animation:none}}
 @media(max-width:600px){body.holiday .holiday-strip{padding:28px 10px 12px}body.holiday .holiday-strip span:first-child{font-size:19px;gap:6px}}
 @media(max-width:600px){body.holiday .holiday-strip span:first-child{font-size:min(4.3vw,19px);white-space:nowrap;gap:5px}}
+
+/* ===== Holiday theme v4 (chosen: "Warm Seasonal"): cream, pine green and red. Overrides the earlier holiday layers. ===== */
+body.holiday{--wine:#C8282E;--wine-2:#C8282E;--pine:#23412F;--pine-2:#2E5640;--gold:#F0C878;--cream:#FBF3E6;--wine-soft:#FBE9E7;
+ --serif:"Fraunces",Georgia,"Times New Roman",serif;--snow:none;background:var(--cream)}
+body.holiday h1,body.holiday h2,body.holiday .hc-band h1,body.holiday .hc-band h2,body.holiday .hd-t b,body.holiday .he-t b{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+body.holiday h3,body.holiday .fact b,body.holiday .hub-card b,body.holiday .card b{font-family:var(--serif);font-weight:600}
+/* top strip: cream, serif italic greeting between two red dots, no lights */
+body.holiday .holiday-strip{background:var(--cream);color:var(--pine);padding:14px 16px;box-shadow:none;border-bottom:1px solid #EADBC2;gap:18px}
+body.holiday .holiday-strip::before{content:none}
+body.holiday .holiday-strip span:first-child{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(20px,2.4vw,28px);color:var(--pine);background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none;animation:none;gap:16px;white-space:nowrap}
+body.holiday .holiday-strip span:first-child::before,body.holiday .holiday-strip span:first-child::after{width:10px;height:10px;border-radius:50%;background:var(--wine)}
+body.holiday .holiday-strip .hs-more{background:none;border:0;border-radius:0;padding:0 0 1px;color:var(--wine);font-weight:600;font-size:15px;border-bottom:2px solid var(--wine)}
+body.holiday .holiday-strip:hover .hs-more{background:none;color:var(--pine);border-color:var(--pine)}
+body.holiday .top{border-bottom:4px solid var(--wine)}
+/* red bands -> pine green cards with red accents; landmark in soft gold */
+body.holiday .hc-band,body.holiday .page-head{background:var(--pine);color:var(--cream)}
+body.holiday .page-head{border:0;box-shadow:none;padding-top:clamp(30px,4vw,46px)}
+body.holiday .hc-band{padding-top:26px}
+body.holiday .page-head::before,body.holiday .hc-band::before{content:none}
+body.holiday .page-head::after,body.holiday .hc-band::after{opacity:.28}
+body.holiday .page-head h1,body.holiday .hc-band h1,body.holiday .hc-band h2{color:var(--cream)}
+body.holiday .page-head p{color:#E9E1CF}
+body.holiday .page-head a{color:var(--gold)}
+body.holiday .hk{color:var(--gold);font-family:Inter,"Pretendard Variable",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+body.holiday .hc-pill{background:var(--wine);color:#fff;box-shadow:none;font-family:Inter,"Pretendard Variable",sans-serif}
+body.holiday .hc-pill:hover{background:#fff;color:var(--wine)}
+body.holiday .hcard,body.holiday .promo,body.holiday .city-deals{border:3px solid var(--pine);box-shadow:none}
+body.holiday .hd-card{border:3px solid var(--pine)}
+body.holiday .hd-deal{background:var(--wine);color:#fff;box-shadow:none;font-family:Inter,sans-serif}
+body.holiday .hd-go{color:var(--wine)}
+body.holiday .hw-chips span{background:#fff;border-color:var(--pine);color:var(--pine)}
+body.holiday .hf-grid a{background:var(--cream);border:2px solid var(--pine);font-family:Inter,"Pretendard Variable",sans-serif;font-weight:600}
+body.holiday .hf-grid a:hover{background:var(--pine);color:#fff}
+body.holiday .hf-ck{background:var(--wine)}
+body.holiday .he{border:2px solid #E8DCC7}
+body.holiday .he:hover{border-color:var(--pine)}
+body.holiday .he-d{background:var(--wine)}
+body.holiday .he-d small{color:#FFE3D6}
+body.holiday .he .ev-now{background:var(--pine);color:#fff}
+/* content */
+body.holiday .body h2::after{background:linear-gradient(90deg,var(--wine) 0 50%,var(--pine) 50%)}
+body.holiday .fact{border:2px solid var(--pine)}
+body.holiday .fact b{color:var(--wine)}
+body.holiday .fact.sos{background:var(--wine);border-color:var(--wine)}
+body.holiday .card,body.holiday .hub-card,body.holiday .tour,body.holiday .sight{border:2px solid #E8DCC7}
+body.holiday .card:hover,body.holiday .hub-card:hover,body.holiday .tour:hover{border-color:var(--pine)}
+body.holiday .partner a{background:var(--wine);color:#fff;box-shadow:none;font-family:Inter,"Pretendard Variable",sans-serif}
+body.holiday .partner a:hover{background:var(--pine);color:#fff;box-shadow:none}
+body.holiday .chip{border-color:var(--pine);color:var(--pine)}
+body.holiday .chip:hover,body.holiday .chip[aria-pressed=true]{background:var(--pine);color:#fff}
+body.holiday .note{background:#fff;border:2px solid var(--gold)}
+body.holiday .foot{background:var(--pine)}
+body.holiday .foot .logo b{color:var(--gold)}
+body.holiday .page-head .checked{border-color:rgba(251,243,230,.5);background:rgba(251,243,230,.1);color:var(--cream)}
+@media(max-width:600px){body.holiday .holiday-strip{padding:12px 10px}body.holiday .holiday-strip span:first-child{font-size:min(4.6vw,20px);gap:8px}body.holiday .holiday-strip span:first-child::before,body.holiday .holiday-strip span:first-child::after{width:7px;height:7px}}
+body.holiday .page-head::after,body.holiday .hc-band::after{opacity:.16}
