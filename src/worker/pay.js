@@ -74,19 +74,27 @@ export async function sweep(env) {
 // ---------- PayPal (Orders v2). Worker secrets: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET; var PAYPAL_ENV = "sandbox" while testing ----------
 // PayPal can't charge in won, so the booking total is converted to US dollars at today's rate (shown to the customer first).
 export const provider = (env) => (env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET ? "paypal" : env.STRIPE_SECRET_KEY ? "stripe" : "");
-const ppBase = (env) => (env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com");
+const LIVE = "https://api-m.paypal.com", SANDBOX = "https://api-m.sandbox.paypal.com";
 let ppToken = null;
+// Live and sandbox keys look alike: try the server PAYPAL_ENV points to, and if PayPal doesn't know the keys there, the other one.
 async function ppAuth(env) {
-  if (ppToken && ppToken.exp > Date.now() + 60e3 && ppToken.id === env.PAYPAL_CLIENT_ID) return ppToken.v;
-  const r = await fetch(ppBase(env) + "/v1/oauth2/token", { method: "POST", body: "grant_type=client_credentials",
-    headers: { authorization: "Basic " + btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET), "content-type": "application/x-www-form-urlencoded" } });
-  const j = await r.json();
-  if (!r.ok) throw new Error("PayPal auth failed: " + (j.error_description || r.status));
-  ppToken = { v: j.access_token, exp: Date.now() + (j.expires_in || 300) * 1000, id: env.PAYPAL_CLIENT_ID };
-  return ppToken.v;
+  if (ppToken && ppToken.exp > Date.now() + 60e3 && ppToken.id === env.PAYPAL_CLIENT_ID) return ppToken;
+  const order = env.PAYPAL_ENV === "sandbox" ? [SANDBOX, LIVE] : [LIVE, SANDBOX];
+  let last = "";
+  for (const base of order) {
+    const r = await fetch(base + "/v1/oauth2/token", { method: "POST", body: "grant_type=client_credentials",
+      headers: { authorization: "Basic " + btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET), "content-type": "application/x-www-form-urlencoded" } });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { ppToken = { v: j.access_token, base, exp: Date.now() + (j.expires_in || 300) * 1000, id: env.PAYPAL_CLIENT_ID }; return ppToken; }
+    last = j.error_description || String(r.status);
+    if (r.status !== 401) break;
+  }
+  throw new Error("PayPal auth failed: " + last);
 }
+export async function paypalMode(env) { try { return (await ppAuth(env)).base === SANDBOX ? "sandbox" : "live"; } catch (e) { return "error"; } }
 export async function paypal(env, path, body, method = "POST") {
-  const r = await fetch(ppBase(env) + path, { method, headers: { authorization: "Bearer " + (await ppAuth(env)), "content-type": "application/json", prefer: "return=representation" },
+  const t = await ppAuth(env);
+  const r = await fetch(t.base + path, { method, headers: { authorization: "Bearer " + t.v, "content-type": "application/json", prefer: "return=representation" },
     body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j.details && j.details[0] && j.details[0].description) || j.message || "PayPal error " + r.status);

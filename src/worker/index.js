@@ -9,7 +9,7 @@ import PRODUCTS from "./products.json";
 import DEALS from "./deals.json";
 import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
 import { adminApi, getContent } from "./admin.js";
-import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe, provider, paypal, usdRate, toUsd, createPaypalOrder } from "./pay.js";
+import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe, provider, paypal, paypalMode, usdRate, toUsd, createPaypalOrder } from "./pay.js";
 import { VOUCHER_DEFAULT, checkVoucher, voucherPdf, voucherEmail } from "./voucher.js";
 import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
@@ -335,7 +335,7 @@ export default {
     }
     if (path === "/api/config") {
       const pv = provider(env), out = { payOnline: !!pv, provider: pv };
-      if (pv === "paypal") { out.clientId = env.PAYPAL_CLIENT_ID; out.currency = "USD"; out.usdRate = await usdRate(env); }
+      if (pv === "paypal") { out.clientId = env.PAYPAL_CLIENT_ID; out.currency = "USD"; out.usdRate = await usdRate(env); out.mode = await paypalMode(env); }
       return json(out);
     }
     if (path === "/api/paypal/capture" && req.method === "POST") {
