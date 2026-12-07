@@ -896,3 +896,12 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 body.pg-seoul .page-head::after,body.pg-busan .page-head::after,body.pg-jeju .page-head::after{width:min(220px,40%)}
 body.pg-seoul .city-hub,body.pg-busan .city-hub,body.pg-jeju .city-hub{margin-top:14px}
 body.pg-seoul .page-head .checked,body.pg-busan .page-head .checked,body.pg-jeju .page-head .checked{display:none}
+/* Eat / Do / Glow: red cards like the title banner instead of white */
+.ch{background:var(--snow,none),linear-gradient(135deg,#C8172B 0%,#E5383B 100%);border:0;box-shadow:0 6px 0 rgba(200,23,43,.16)}
+.ch-head{color:#fff}
+.ch-head b{color:#fff;font-size:32px}
+.ch-head small{color:#FFE3DF}
+.ch-head span{background:#fff;color:#C8172B}
+.ch-head:hover span{background:var(--gold,#F6C453);color:#8A0E1A}
+body.holiday .body .ch-chips a,.ch-chips a{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.ch-chips a:hover{background:#fff!important;color:#C8172B!important}
