@@ -2308,7 +2308,27 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 </section>
 """
 
+# Eat / Do / Glow: every city page branches into the same three categories, right under its title.
+CITY_HUB = {
+  "seoul": [("Eat", "Markets, street food, Korean BBQ", "kfood.html", [("kfood.html", "Dishes to try"), ("#gwangjang", "Gwangjang Market"), ("kfood.html", "Booking tips"), ("last-minute-deals.html", "Food deals")]),
+            ("Do", "Sights, day trips, tickets, passes", "do.html", [("#sights", "Top sights"), ("tours.html", "Day trips"), ("activities.html", "Activities"), ("attraction-tickets.html", "Tickets"), ("korea-passes.html#seoul", "Seoul pass"), ("whats-on.html", "Festivals")]),
+            ("Glow", "Hair, head spa, nails, skin, K-beauty", "glow.html", [("beauty-salons.html", "Hair & nails"), ("massage-spa.html", "Massage & spa"), ("skin-clinics.html", "Skin clinics"), ("kbeauty.html", "K-beauty shopping")])],
+  "busan": [("Eat", "Raw fish, pork soup, seaside cafés", "kfood.html", [("#jagalchi", "Jagalchi Fish Market"), ("kfood.html", "Dishes to try"), ("last-minute-deals.html", "Food deals")]),
+            ("Do", "Beaches, villages, temples, cable cars", "do.html", [("#sights", "Top sights"), ("#haeundae", "Haeundae"), ("#gamcheon", "Gamcheon Village"), ("#haedong", "Haedong Yonggungsa"), ("korea-passes.html#busan", "Busan pass"), ("activities.html", "Activities")]),
+            ("Glow", "Spas, jjimjilbang, K-beauty", "glow.html", [("massage-spa.html", "Spa & jjimjilbang"), ("beauty-salons.html", "Hair & nails"), ("kbeauty.html", "K-beauty shopping")])],
+  "jeju":  [("Eat", "Black pork, seafood, tangerines, tea", "kfood.html", [("#dongmun", "Dongmun Market"), ("#osulloc", "O'sulloc tea"), ("kfood.html", "Dishes to try")]),
+            ("Do", "Hallasan, Sunrise Peak, Udo, Olle trails", "do.html", [("#sights", "Top sights"), ("#hallasan", "Hallasan"), ("#seongsan", "Sunrise Peak"), ("#udo", "Udo Island"), ("#olle", "Olle trails"), ("activities.html", "Activities")]),
+            ("Glow", "Spas, hot springs, K-beauty", "glow.html", [("massage-spa.html", "Massage & spa"), ("kbeauty.html", "K-beauty shopping")])],
+}
+def _city_hub(city):
+    out = '<section class="city-hub" aria-label="Eat, Do, Glow">'
+    for name, sub, href, chips in CITY_HUB[city]:
+        out += (f'<div class="ch ch-{name.lower()}"><a class="ch-head" href="{href}"><b>{name}</b><small>{sub}</small><span aria-hidden="true">→</span></a>'
+                '<div class="ch-chips">' + "".join(f'<a href="{h}">{t}</a>' for h, t in chips) + '</div></div>')
+    return out + '</section>\n'
+
 for _v, _c in (("SEOUL", "seoul"), ("BUSAN", "busan"), ("JEJU", "jeju")):
+    globals()[_v] = globals()[_v].replace('<div class="facts">', _city_hub(_c) + '<div class="facts">', 1)
     globals()[_v] = globals()[_v].replace('<section class="body">', PROMO + _city_deals(_c) + '<section class="body">', 1)
 
 _after = [p["slug"] for p in PAGES].index("index") + 1
