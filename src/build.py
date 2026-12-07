@@ -64,7 +64,7 @@ def head(p, lang):
 <!-- Search Console / Naver verification meta tags go here -->
 {ld}</head>
 <body class="holiday">
-<a class="holiday-strip" href="whats-on.html"><span>Winter in Korea</span><span class="hs-more">Christmas markets, light festivals &amp; winter deals →</span></a>
+<a class="holiday-strip" href="whats-on.html"><span>Merry Christmas</span><span class="hs-more">Winter 26/27 picks: markets, light festivals &amp; deals →</span></a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="K-Travel Kit home">K-Travel <b>Kit</b></a>
 <a class="city" href="index.html#cats">Korea ▾</a>

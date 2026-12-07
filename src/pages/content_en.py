@@ -316,60 +316,7 @@ DEST_CARDS = [
     ("jeju.html", "Jeju", "Volcanic island: Hallasan, sunrise peak, coastal trails and tangerines", "#1f6b3a", "#f29b30"),
 ]
 
-HOME = """<section class="hx">
-<img class="hx-img" src="img/hero.jpg" alt="Hanok rooftops in Bukchon, Seoul, with N Seoul Tower in the distance" fetchpriority="high">
-<div class="hx-in"><h1>Best-value Korea, picked by locals.</h1>
-<p>Seoul, Busan and Jeju: what to see, what it really costs, and how to book it. Prices up front, no tourist traps.</p>
-<form class="hx-search" action="index.html" role="search"><input type="search" name="q" placeholder="Search food, tickets, spa, K-ETA" aria-label="Search the site" autocomplete="off"><button type="submit">Search</button></form>
-</div></section>
-<nav class="quick" aria-label="Start here">
-<a href="e-arrival-card.html" style="--l:#0052a4">e-Arrival Card</a><a href="k-eta-2027.html" style="--l:#00a84d">K-ETA</a><a href="incheon-airport-to-seoul.html" style="--l:#ef7c1c">Airport to Seoul</a><a href="money-in-korea.html" style="--l:#996cac">Money</a><a href="before-you-go.html" style="--l:#00a5de">eSIM &amp; apps</a><a href="korea-passes.html" style="--l:#cd7c2f">Passes</a><a href="emergency.html" style="--l:#d0362c">Emergency</a>
-</nav>
-<section class="dests"><div class="sec-head"><h2 class="section-title">Where to go</h2><a href="destinations.html">Compare all three</a></div>
-""" + _dcards(DEST_CARDS) + """</section>
-<section id="cats">
-""" + _main3() + """
-<p class="no-match" hidden>No category matches. Try "food", "tour", "spa" or "visa".</p>
-</section>
-<a class="lm-hero" href="last-minute-deals.html">
-<span class="lm-ic">⏰</span>
-<span class="lm-txt"><em>Big discounts</em><b>Last-minute deals</b><span>Tours, hair salons, hanbok rental and activities with unsold spots, cheaper because they start soon.</span></span>
-<span class="lm-go">See deals</span>
-</a>
-<section class="fly">
-<h2 class="section-title">✈️ Before you fly</h2>
-""" + _tiles(CATS_FLY, "fly-grid") + """
-<div class="cat-row small">""" + "".join(f'<a class="mini" href="{s_}.html">{i} {n}</a>' for s_, i, n, t in CATS_PLAN) + """</div>
-</section>
-<section class="whatson">
-<div class="sec-head"><h2 class="section-title">📅 What's on · Dec – Feb</h2><a href="whats-on.html">See all →</a></div>
-""" + _ev_strip() + """
-</section>
-<section class="winter-pics">
-""" + _gallery(["palace","gwanghwamun","rink","lanterns","tree","myeongdong"], "❄️ Korea this winter") + """
-</section>
-<section class="trending" id="trending">
-<h2 class="section-title">🔥 Trending in Korea now</h2>
-""" + _reels() + """
-</section>
-<section class="guess">
-<h2 class="section-title">You might like</h2>
-""" + _feed() + """
-</section>
-""" + EVENT_JS + """
-<section class="body promise">
-<h2>Our best-value promise</h2>
-<ul><li>We only list places with clear prices.</li><li>We compare with what locals pay, not tourist prices.</li><li>We warn you about extra charges before you go.</li><li>Ads and affiliate links are always labeled.</li></ul>
-</section>
-<div class="ad" data-slot="home-top"></div>
-<script>(function(){var t=[].slice.call(document.querySelectorAll('.m3, .fly-grid .cat')),nm=document.querySelector('.no-match');
-var alias={kfood:'eat food restaurant korean bbq',do:'tour day trip dmz nami activity ski ticket palace pass lotte everland class',glow:'beauty hair salon nail spa massage jjimjilbang clinic skin dermatology olive young shopping','e-arrival-card':'arrival card entry immigration','k-eta-2027':'keta visa entry','before-you-go':'esim sim money airport app transfer',emergency:'sos hospital police lost 119 112'};
-function key(el){var a=el.matches('a')?el:el.querySelector('a');return a.getAttribute('href').replace('.html','');}
-function f(v){v=(v||'').trim().toLowerCase();var n=0;t.forEach(function(el){var k=key(el);var txt=(el.textContent+' '+(alias[k]||'')).toLowerCase();var ok=!v||txt.indexOf(v)>-1;el.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)document.getElementById('cats').scrollIntoView();}
-var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('.hsearch input');if(q){inp.value=q;f(q);}
-inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});
-var hx=document.querySelector('.hx-search');if(hx){var hi=hx.querySelector('input');if(q)hi.value=q;hx.addEventListener('submit',function(e){e.preventDefault();inp.value=hi.value;f(hi.value)});}})();</script>
-"""
+# HOME is defined further down (after DEALS), see "Home page".
 
 DO_HUB = head("Do: tours, activities, tickets & passes", "The best-value ways to see Korea: day trips worth the money, hands-on experiences, and tickets and passes that cut the cost.") + places("do", "Best-value things to do") + booking.cards("do") + booking.ask_box("Hanbok rental", "Want us to book a class, hanbok or ticket?") + facts(
     ("Unlimited Seoul transit", "₩5,000", "per day (Climate Card)"),
@@ -819,7 +766,7 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 # Expired deals (book_by in the past) hide themselves automatically.
 # cat: "tour" | "beauty" | "hanbok" | "activity"
 DEALS = [
-  {"cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island, Seoraksan or Gangneung",
+  {"city": "seoul", "cat": "tour", "title": "Private car + driver for the day (up to 8 people)", "where": "Seoul, Nami Island, Seoraksan or Gangneung",
    "when": "Any day · you pick the date and pickup time", "was": 220000, "now": 140000, "from": True,
    "book_by": "rolling", "url": "p-seoul-private-car-charter.html"},
   # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
@@ -837,6 +784,22 @@ def _deal(d):
             f'<p>{d["where"]} · {d["when"]}</p><p class="price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "") +
             f'<b>{"from " if d.get("from") else ""}₩{d["now"]:,}</b></p><p class="cd"></p>'
             f'<div class="partner"><a href="{d["url"]}" rel="noopener">Book this deal</a></div></article>')
+
+# Deals by city: each deal has "city" (seoul / busan / jeju). Shown as a badge on the home city cards
+# and at the top of each city page.
+def deal_count(city):
+    return sum(1 for d in DEALS if d.get("city", "seoul") == city)
+CITY_NAME = {"seoul": "Seoul", "busan": "Busan", "jeju": "Jeju"}
+def _city_deals(city):
+    ds = [d for d in DEALS if d.get("city", "seoul") == city]
+    if not ds:
+        return (f'<section class="city-deals empty"><div class="cd-head"><span class="cd-kicker">Last-minute deals</span>'
+                f'<b>No {CITY_NAME[city]} deals right now</b><span>New unsold spots appear daily. '
+                '<a href="last-minute-deals.html">See all deals</a></span></div></section>\n')
+    return (f'<section class="city-deals"><div class="cd-head"><span class="cd-kicker">Last-minute deals</span>'
+            f'<b>{len(ds)} {CITY_NAME[city]} deal{"s" if len(ds) > 1 else ""} starting soon</b>'
+            '<span>Unsold spots, cheaper because they start soon. <a href="last-minute-deals.html">See all deals</a></span></div>'
+            '<div class="cards">' + "".join(_deal(d) for d in ds) + '</div></section>\n')
 
 LASTMIN = head("Last-minute deals in Seoul", "Tours, hair salons, hanbok rental and activities with unsold spots, at big discounts because the start time is close. Grab one before the timer runs out.") + facts(
     ("What", "Unsold spots", "tours, beauty, hanbok, activities"),
@@ -1133,6 +1096,103 @@ HANBOK_FAQ = [
   ("Is Gyeongbokgung open on Tuesday?", "No. Gyeongbokgung is closed on Tuesdays, and many nearby rental shops close too. Changdeokgung and Deoksugung are good alternatives."),
   ("Can I wear hanbok in winter?", "Yes. Most shops add a shawl or fur vest in winter, but wear warm layers underneath."),
 ]
+
+# ---------- Home page ----------
+# Videos shown on the home page ("Watch before you go"). The section is hidden while this list is empty.
+# Add YouTube Shorts (fast to load) and post the same video to Instagram / TikTok.
+# {"yt": "VIDEO_ID", "tag": "START HERE", "title": "Who I am and why you can trust these picks", "link": "about.html", "cta": "About me"}
+VIDEOS = [
+]
+def _videos():
+    if not VIDEOS:
+        return ""
+    items = "".join(
+        f'<div class="hv"><button class="hv-play" type="button" data-yt="{v["yt"]}" aria-label="Play video: {v["title"]}">'
+        f'<img src="https://i.ytimg.com/vi/{v["yt"]}/hqdefault.jpg" alt="" loading="lazy">'
+        f'<span class="hv-tag">{v.get("tag", "")}</span><span class="hv-btn" aria-hidden="true"></span><span class="hv-t">{v["title"]}</span></button>'
+        + (f'<a class="hv-cta" href="{v["link"]}">{v.get("cta", "See more")} →</a>' if v.get("link") else "") + '</div>' for v in VIDEOS)
+    return ('<section class="hcard hc-videos"><span class="hk">Videos</span><div class="hc-row"><h2>Watch before you go</h2></div>'
+            f'<div class="hv-row">{items}</div><p class="hv-also">Also on Instagram · TikTok · YouTube</p></section>\n'
+            """<script>document.querySelectorAll('.hv-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');f.className='hv-frame';b.replaceWith(f);});});</script>\n""")
+
+def _home_dests():
+    out = '<div class="hd-grid">'
+    for h, t, d, c1, c2 in DEST_CARDS:
+        city = h[:-5]; n = deal_count(city)
+        badge = f'<span class="hd-deal">{n} last-minute deal{"s" if n > 1 else ""}</span>' if n else ""
+        out += (f'<a class="hd-card" href="{h}" style="--c1:{c1};--c2:{c2}"><img src="img/{city}.jpg" alt="" loading="lazy" decoding="async">'
+                f'{badge}<span class="hd-t"><b>{t}</b><small>{d}</small></span></a>')
+    return out + "</div>"
+
+HOME_FLY = [
+  ("e-arrival-card", "e-Arrival Card"),
+  ("k-eta-2027", "K-ETA"),
+  ("before-you-go", "eSIM &amp; Wi-Fi"),
+  ("incheon-airport-to-seoul", "Airport pickup &amp; car"),
+  ("korea-passes", "KTX, bus &amp; T-money"),
+  ("tours", "Tours to book early"),
+]
+def _home_events():
+    out = '<div class="he-list">'
+    for e in sorted(EVENTS, key=lambda e: e["start"]):
+        import datetime as _d
+        x = _d.date.fromisoformat(e["start"])
+        meta = " · ".join(v for v in [e["where"].split(",")[0].split(" (")[0], e["price"]] if v)
+        out += (f'<a class="he" href="{e["link"]}" data-start="{e["start"]}" data-end="{e["end"]}">'
+                f'<span class="he-d"><small>{x.strftime("%b").upper()}</small><b>{x.day}</b></span>'
+                f'<span class="he-t"><b>{e["name"]}</b><small>{meta}</small></span><span class="ev-now">Now on</span></a>')
+    return out + "</div>"
+
+HOME = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap">
+<div class="home">
+<section class="hcard hc-dests">
+<span class="hk">Destinations</span>
+<h1>Where are you going?</h1>
+<p class="hl">Best-value Korea, checked by a licensed guide. Prices up front, no tourist traps.</p>
+""" + _home_dests() + """
+<a class="hc-more" href="destinations.html">Not sure? Compare all three →</a>
+</section>
+
+<section class="hcard hc-who">
+<span class="hk">Who picks what's here</span>
+<div class="hw-top"><span class="hw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5.2c0 4.6 3.3 8.3 8 9.3 4.7-1 8-4.7 8-9.3V6.5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+<h2>Checked by a licensed Korea tour guide</h2></div>
+<p>Our founder spent 3+ years as a tour operator for tours sold on Klook, KKday and Trip.com, talking with about 10,000 travelers a year. Every listing here has been checked, and we'll tell you when something isn't worth your money.</p>
+<div class="hw-chips"><span>Licensed tour guide</span><span>Ex-tour operator</span><span>Ads always labeled</span></div>
+<a class="hc-more" href="about.html">About us →</a>
+</section>
+
+""" + _videos() + """
+<section class="hcard hc-fly">
+<span class="hk">Before you fly</span>
+<a class="hf-head" href="before-you-go.html"><h2>Pre-flight checklist</h2><span aria-hidden="true">→</span></a>
+<div class="hf-grid">""" + "".join(f'<a href="{s_}.html"><span class="hf-ck" aria-hidden="true">✓</span>{n}</a>' for s_, n in HOME_FLY) + """</div>
+</section>
+
+<section class="hcard hc-season">
+<span class="hk">This season</span>
+<div class="hc-row"><h2>What's on this winter</h2><a href="whats-on.html">See all →</a></div>
+""" + _home_events() + """
+</section>
+
+<section id="cats" class="hc-search" hidden>
+<h2>Search results</h2>
+""" + _main3() + _tiles(CATS_FLY, "fly-grid") + """
+<p class="no-match" hidden>No category matches. Try "food", "tour", "spa" or "visa".</p>
+</section>
+</div>
+<div class="ad" data-slot="home-top"></div>
+<script>(function(){var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),n=0;
+document.querySelectorAll('.he').forEach(function(a){if(a.dataset.end<t){a.remove();return;}if(a.dataset.start<=t)a.classList.add('live');if(++n>3)a.remove();});})();</script>
+<script>(function(){var t=[].slice.call(document.querySelectorAll('#cats .m3, #cats .fly-grid .cat')),nm=document.querySelector('.no-match'),box=document.getElementById('cats');
+var alias={kfood:'eat food restaurant korean bbq',do:'tour day trip dmz nami activity ski ticket palace pass lotte everland class',glow:'beauty hair salon nail spa massage jjimjilbang clinic skin dermatology olive young shopping','e-arrival-card':'arrival card entry immigration','k-eta-2027':'keta visa entry','before-you-go':'esim sim money airport app transfer',emergency:'sos hospital police lost 119 112'};
+function key(el){var a=el.matches('a')?el:el.querySelector('a');return a.getAttribute('href').replace('.html','');}
+function f(v){v=(v||'').trim().toLowerCase();var n=0;box.hidden=!v;t.forEach(function(el){var k=key(el);var txt=(el.textContent+' '+(alias[k]||'')).toLowerCase();var ok=!v||txt.indexOf(v)>-1;el.hidden=!ok;if(ok)n++;});nm.hidden=n>0||!v;if(v)box.scrollIntoView();}
+var q=new URLSearchParams(location.search).get('q'),inp=document.querySelector('.hsearch input');if(q){inp.value=q;f(q);}
+inp.addEventListener('input',function(){f(inp.value)});document.querySelector('.hsearch').addEventListener('submit',function(e){e.preventDefault();f(inp.value)});})();</script>
+"""
 
 PAGES = [
   {"slug": "index", "title": "K-Travel Kit — Korea Travel Kit: Entry Rules, What to Wear, Tours & Tips",
@@ -2189,6 +2249,9 @@ PLAN = head("Plan a trip to Korea", "Everything to sort out before and during yo
 </div>
 </section>
 """
+
+for _v, _c in (("SEOUL", "seoul"), ("BUSAN", "busan"), ("JEJU", "jeju")):
+    globals()[_v] = globals()[_v].replace('<section class="body">', _city_deals(_c) + '<section class="body">', 1)
 
 _after = [p["slug"] for p in PAGES].index("index") + 1
 for _p in reversed([
