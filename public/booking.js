@@ -254,6 +254,7 @@
       var dr = form.date.closest(".rq-row"), pl = form.people.closest("label");
       if (dr) dr.style.display = "none"; if (pl) pl.style.display = "none";
       form.date.required = false; form.people.required = false;
+      form.notes.placeholder = "e.g. flight number, allergies, special requests";
       var ch = el("a", { class: "rq-change", href: "p-" + P.slug + ".html" }, "← Change date, " + (P.timeLabel ? P.timeLabel.toLowerCase() : "time") + " or tickets");
       ch.onclick = function (e) { if (document.referrer.indexOf("p-" + P.slug) >= 0 && history.length > 1) { e.preventDefault(); history.back(); } };
       $("#rq-item-when", root).parentNode.appendChild(ch);
@@ -331,11 +332,11 @@
     // PayPal: its own buttons (PayPal account or debit/credit card) replace the submit button.
     function paypalSetup(c) {
       var btn = $(".rq-submit", root), err = $("#rq-err", root), usd = (Math.ceil(totalKrw * c.usdRate * 100) / 100).toFixed(2), bookingId = null;
-      $(".lead", root).textContent = "Check the details, then pay with PayPal or a debit/credit card. Your " + (P.unit === "car" ? "car" : "spot") + " is held for 30 minutes while you pay.";
-      $("#rq-send-note", root).textContent = "Charged in US dollars: US$" + usd + " (" + won(totalKrw) + " at today's rate). Secure payment by PayPal; no PayPal account needed to pay by card.";
+      $(".lead", root).textContent = "Check the details, then pay with " + (c.card ? "PayPal or a debit/credit card" : "PayPal") + ". Your " + (P.unit === "car" ? "car" : "spot") + " is held for 30 minutes while you pay.";
+      $("#rq-send-note", root).textContent = "Charged in US dollars: US$" + usd + " (" + won(totalKrw) + " at today's rate). Secure payment by PayPal" + (c.card ? "; no PayPal account needed to pay by card." : ".");
       var box = el("div", { id: "pp-buttons", class: "pp-buttons" }); btn.parentNode.insertBefore(box, btn); btn.style.display = "none";
       var sc = document.createElement("script");
-      sc.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(c.clientId) + "&currency=USD&intent=capture&components=buttons";
+      sc.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(c.clientId) + "&currency=USD&intent=capture&components=buttons" + (c.card ? "" : "&disable-funding=card,credit,paylater");
       sc.onerror = function () { btn.style.display = ""; box.remove(); err.textContent = "PayPal didn't load. Check your connection or email info@ktravelkit.com."; err.hidden = false; };
       sc.onload = function () {
         window.paypal.Buttons({

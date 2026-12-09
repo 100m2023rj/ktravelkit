@@ -337,7 +337,7 @@ export default {
     }
     if (path === "/api/config") {
       const pv = provider(env), out = { payOnline: !!pv, provider: pv };
-      if (pv === "paypal") { out.clientId = env.PAYPAL_CLIENT_ID; out.currency = "USD"; out.usdRate = await usdRate(env); out.mode = await paypalMode(env); }
+      if (pv === "paypal") { out.clientId = env.PAYPAL_CLIENT_ID; out.currency = "USD"; out.usdRate = await usdRate(env); out.mode = await paypalMode(env); out.card = env.PAYPAL_CARD === "on"; }
       return json(out);
     }
     if (path === "/api/paypal/capture" && req.method === "POST") {

@@ -99,7 +99,7 @@ PRODUCTS = [
             "Please be at your stop 10 minutes early. The bus leaves on time",
             "We message you the day before with the bus details and the return time",
             "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
-            "Pay now online with PayPal or a debit/credit card",
+            "Pay now online with PayPal",
         ],
         "voucherMeet": "Be at your pickup point 10 minutes before departure: 07:00 Hongik Univ. Stn (Hongdae) Exit 4, 07:30 Myeong-dong Stn Exit 2, or 07:40 Dongdaemun History & Culture Park Stn.",
         "voucherNote": "We message you the day before with the bus details and return time. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027.",

@@ -30,6 +30,7 @@ Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
 
 ## Online payment (PayPal Checkout, used first)
 - Worker secrets: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` (PayPal Developer → Apps & Credentials → your app, Live). Optional variable `PAYPAL_ENV = "sandbox"` for testing with sandbox keys.
+- Card payments through PayPal are off (only the PayPal button shows). To turn the Debit/Credit Card button on, add the Worker variable `PAYPAL_CARD = on`.
 - If both PayPal and Stripe keys exist, PayPal is used. Without any keys, bookings work as before (no payment).
 - PayPal can't charge in won: the total is converted to USD at the daily rate (open.er-api.com, cached 6 h, rounded up to the cent) and shown to the customer before paying. The admin booking list shows the USD amount.
 - Flow: /api/book holds the stock 30 min and creates the PayPal order → customer approves in the PayPal popup (PayPal account or card) → /api/paypal/capture captures, marks paid, emails the owner. Cancel releases the stock; a late approval re-takes the stock if still free, otherwise it is refused before any charge.
