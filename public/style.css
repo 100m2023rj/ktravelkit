@@ -943,3 +943,7 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 }
 .bk-type-p{color:#E8590C;font-weight:800;margin-left:6px}
 .bk-type small{display:block}
+.gift-promo{display:block;line-height:0}
+.gift-promo img{width:100%;height:auto;display:block}
+.gift-promo.side{margin:12px 12px 0;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(120,0,20,.18)}
+.gift-promo.page{max-width:460px;margin:0 auto 18px;border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(120,0,20,.18)}

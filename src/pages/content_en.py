@@ -804,6 +804,14 @@ PROMO = '' if not _os.path.exists(_PROMO_IMG) else ('<a class="promo" href="last
          '<img src="img/promo-wide.jpg" width="1584" height="396" loading="lazy" decoding="async" '
          'alt="Christmas Sale: Big Discounts. Last-minute deals in Seoul, Busan and Jeju. See deals"></picture></a>\n')
 
+# Winter gift promo (Canva, square). Pinned at the top of the last-minute deals once public/img/promo-winter-gift.jpg exists.
+_GIFT_IMG = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'public', 'img', 'promo-winter-gift.jpg')
+def _gift_promo(cls):
+    if not _os.path.exists(_GIFT_IMG): return ""
+    return (f'<a class="gift-promo {cls}" href="p-nami-island-shuttle.html"><img src="img/promo-winter-gift.jpg" width="1080" height="1080" decoding="async" '
+            'alt="Free ₩20,000 winter gift for every guest on departures from December 2026 to February 2027"></a>')
+
+
 # Deals by city: each deal has "city" (seoul / busan / jeju). Shown as a badge on the home city cards
 # and at the top of each city page.
 def deal_count(city):
@@ -827,6 +835,7 @@ LASTMIN = head("Last-Minute Deals", "Tours, hair salons, hanbok rental and activ
 <div class="chips" role="group" aria-label="Filter deals">
 <button class="chip on" data-f="all">All</button><button class="chip" data-f="tour">Tours</button><button class="chip" data-f="beauty">Hair &amp; beauty</button><button class="chip" data-f="hanbok">Hanbok rental</button><button class="chip" data-f="activity">Activities</button>
 </div>
+""" + _gift_promo("page") + """
 <div class="tours deals" data-slot="deals-page">
 """ + "".join(_deal(d) for d in DEALS) + """
 </div>
@@ -1149,7 +1158,7 @@ def _side_deals():
                   + '<span class="sd-price">' + (f'<s>₩{d["was"]:,}</s> ' if d.get("was") else "")
                   + f'<em>{"from " if d.get("from") else ""}₩{d["now"]:,}</em></span><span class="sd-go">Book this deal →</span></a>')
     return ('<div class="side-deals"><div class="hc-band"><div class="hc-bt"><span class="hk">Big discounts</span><h2>Last-minute deals</h2></div></div>'
-            f'<div class="sd-list" data-slot="side-deals">{items}</div><a class="sd-all" href="last-minute-deals.html">See all deals →</a></div>')
+            + _gift_promo("side") + f'<div class="sd-list" data-slot="side-deals">{items}</div><a class="sd-all" href="last-minute-deals.html">See all deals →</a></div>')
 
 def _home_dests():
     out = '<div class="hd-grid">'
