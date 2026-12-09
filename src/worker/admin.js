@@ -61,7 +61,7 @@ function checkProducts(list) {
       slug, cat: ["do", "glow", "eat"].includes(p.cat) ? p.cat : "do", sub: str(p.sub, 80), name: str(p.name, 160), partner: str(p.partner, 120),
       area: str(p.area, 120), station: str(p.station, 120), badge: str(p.badge, 40), tint: str(p.tint, 20) || "#eef2f5", photo: str(p.photo, 500),
       photo_credit: str(p.photo_credit, 500), english: str(p.english, 60) || "English OK", about: str(p.about, 3000),
-      good: (p.good || []).map((g) => str(g, 300)).filter(Boolean), details: (p.details || []).map((u) => str(u, 500)).filter(Boolean),
+      good: (p.good || []).map((g) => str(g, 300)).filter(Boolean), details: (p.details || []).map((u) => str(u, 500)).filter(Boolean), gallery: (p.gallery || []).map((u) => str(u, 500)).filter(Boolean).slice(0, 20),
       types: types.length > 1 ? types : [], options, addons: (p.addons || []).map((a) => ({ name: str(a.name, 120), price: int(a.price) })).filter((a) => a.name && a.price != null),
       mode: p.mode === "date" ? "date" : "slots", open: HM.test(p.open) ? p.open : "09:00", close: HM.test(p.close) ? p.close : "18:00",
       slotMin: int(p.slotMin, 5, 240) || 60, lastStartBeforeClose: int(p.lastStartBeforeClose, 0, 1440) || 0, leadDays: int(p.leadDays, 0, 365) || 0, horizonDays: int(p.horizonDays, 1, 730) || 60,

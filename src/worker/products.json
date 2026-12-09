@@ -106,6 +106,8 @@
   "area": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
   "badge": "Last-minute",
   "tint": "#e8f3ec",
+  "photo": "img/nami/hero.jpg",
+  "photo_credit": "Photos: Nami Island",
   "english": "English-speaking staff",
   "about": "A round-trip shuttle bus from central Seoul to Nami Island, the tree-lined river island east of the city. Pick the stop that suits you, take the shuttle only or add the Nami Island ticket with the round-trip ferry, and spend the day on the island. Infants under 36 months go free. Book a departure between December 2026 and February 2027 and you also get a special K-Travel Kit gift worth ₩20,000.",
   "good": [
@@ -158,6 +160,17 @@
   "unit": "seat",
   "timeLabel": "Pickup point",
   "pay": "Pay now online · PayPal or card",
+  "gallery": [
+   "img/nami/ferry.jpg",
+   "img/nami/metasequoia.jpg",
+   "img/nami/snowman-lanterns.jpg",
+   "img/nami/maple-snow.jpg",
+   "img/nami/lakeside-walk.jpg",
+   "img/nami/hanok.jpg",
+   "img/nami/ice-waterfall.jpg",
+   "img/nami/campfire.jpg",
+   "img/nami/snow-tubing.jpg"
+  ],
   "types": [
    {
     "name": "Adult",

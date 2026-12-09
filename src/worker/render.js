@@ -25,6 +25,8 @@ export function productBody(p) {
   const img = p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : '<span class="bk-ph-note">Partner photos coming soon</span>';
   const credit = p.photo_credit ? `<p class="bk-credit">${p.photo_credit}</p>` : "";
   const good = (p.good || []).map((g) => `<li>${esc(g)}</li>`).join("");
+  const gallery = (p.gallery || []).length
+    ? `<h2>Photos</h2><div class="bk-gallery">${p.gallery.map((u) => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">`).join("")}</div>` : "";
   const details = (p.details || []).length
     ? `<h2>Details</h2><div class="bk-detail">${p.details.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : "";
   const cut = cutoffText(p);
@@ -60,6 +62,7 @@ export function productBody(p) {
 <div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
 <div id="bk-addons"></div>
 ${good ? `<h2>Good to know</h2><ul>${good}</ul>` : ""}
+${gallery}
 ${details}
 <div class="bk-bar"><div><small id="bk-sum"></small><b id="bk-total"></b><small id="bk-hint" class="bk-hint"></small></div><a id="bk-go" class="qp-btn off" href="book.html" aria-disabled="true">Request booking</a></div>
 </section>

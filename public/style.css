@@ -919,3 +919,7 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 .pp-buttons{margin:6px 0 4px;max-width:520px}
 .bk-times:has(.named){grid-template-columns:1fr}
 .bk-time.named{height:auto;min-height:48px;padding:10px 16px;text-align:left;line-height:1.35}
+.bk-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 18px}
+.bk-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.bk-gallery img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
+.pg-p-nami-island-shuttle .bk-hero img,a[href*="nami-island-shuttle"] img{object-position:center 72%}

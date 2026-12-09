@@ -73,6 +73,9 @@ PRODUCTS = [
         "name": "Nami Island Round-trip Shuttle",
         "partner": "K-Travel Kit shuttle", "area": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
         "badge": "Last-minute", "tint": "#e8f3ec",
+        # Photos: Nami Island (used with permission from Nami Island). Watermarked third-party photos left out.
+        "photo": "img/nami/hero.jpg", "photo_credit": "Photos: Nami Island",
+        "gallery": ["img/nami/ferry.jpg", "img/nami/metasequoia.jpg", "img/nami/snowman-lanterns.jpg", "img/nami/maple-snow.jpg", "img/nami/lakeside-walk.jpg", "img/nami/hanok.jpg", "img/nami/ice-waterfall.jpg", "img/nami/campfire.jpg", "img/nami/snow-tubing.jpg"],
         # Shuttle ₩25,000; shuttle + Nami Island ticket (round-trip ferry) ₩42,600. Same price from 36 months old;
         # under 36 months travel free (shuttle and ticket).
         "types": [{"name": "Adult", "note": "13 and older"}, {"name": "Child", "note": "36 months to 12 years"}, {"name": "Infant", "note": "Under 36 months · free"}],
@@ -162,6 +165,7 @@ def product_body(p, demo=False):
     img = f'<img src="{_e(p["photo"])}" alt="{_e(p["name"])}">' if p.get("photo") else '<span class="bk-ph-note">Partner photos coming soon</span>'
     credit = f'<p class="bk-credit">{p["photo_credit"]}</p>' if p.get("photo_credit") else ""
     good = "".join(f"<li>{_e(g)}</li>" for g in p.get("good", []))
+    gallery = ('<h2>Photos</h2><div class="bk-gallery">' + "".join(f'<img src="{_e(u)}" alt="{_e(p["name"])}" loading="lazy">' for u in p["gallery"]) + "</div>") if p.get("gallery") else ""
     demo_note = '<div class="note bk-demo"><b>Demo page.</b> This shows how booking requests work. The shop and prices are not real; real partner listings appear on the Glow, Do and Eat pages.</div>' if demo else ""
     times = "" if p.get("mode") == "date" else ""
     return f"""{demo_note}
@@ -194,6 +198,7 @@ def product_body(p, demo=False):
 <div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
 <div id="bk-addons"></div>
 <h2>Good to know</h2><ul>{good}</ul>
+{gallery}
 <div class="bk-bar"><div><small id="bk-sum"></small><b id="bk-total"></b><small id="bk-hint" class="bk-hint"></small></div><a id="bk-go" class="qp-btn off" href="book.html" aria-disabled="true">Request booking</a></div>
 </section>
 <script type="application/json" id="ktk-product">{json.dumps(_public(p), ensure_ascii=False).replace("</", "<\\/")}</script>
@@ -252,7 +257,7 @@ def book_body():
 WORKER_KEYS = ["slug", "cat", "sub", "name", "partner", "area", "station", "badge", "tint", "photo", "photo_credit", "english",
                "about", "good", "options", "addons", "mode", "open", "close", "slotMin", "lastStartBeforeClose", "slots",
                "closedDays", "blackout", "dates", "leadDays", "horizonDays", "maxPeople", "cutoff", "cutoffDays", "stockPerDay",
-               "perGroup", "unit", "timeLabel", "pay", "weekdays", "startDate", "endDate", "details", "types", "slotNames", "voucherMeet", "voucherNote"]
+               "perGroup", "unit", "timeLabel", "pay", "weekdays", "startDate", "endDate", "details", "gallery", "types", "slotNames", "voucherMeet", "voucherNote"]
 def write_worker_products(path):
     """Every product with all its fields: the Worker's defaults until the admin page saves its own copy."""
     with open(path, "w", encoding="utf-8") as f:
