@@ -241,7 +241,7 @@
       if (adds.length) $("#rq-item-name", root).textContent = o.name + " + " + adds.map(function (a) { return a.name; }).join(", ");
       var bt = TT ? cnt.reduce(function (t, k, i) { return t + k * ((o.prices && o.prices[i] != null) ? o.prices[i] : o.price); }, 0) : (P.perGroup ? o.price : o.price * n);
       totalKrw = bt + at;
-      $("#rq-item-price", root).textContent = won(bt + at) + (P.unit ? " per " + P.unit : "") + " · " + (P.pay || "pay at the shop");
+      $("#rq-item-price", root).textContent = won(bt + at) + (P.unit && P.perGroup ? " per " + P.unit : " total") + " · " + (P.pay || "pay at the shop");
       $("#rq-what-wrap", root).hidden = true;
       var wv = P.name + " — " + o.name + (adds.length ? " + " + adds.map(function (a) { return a.name + " (+" + won(a.price) + ")"; }).join(", ") : ""); form.what.appendChild(el("option", null, wv)); form.what.value = wv; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
     } else {
