@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 8, 2026"
+CHECKED = "Last checked: December 9, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -146,6 +146,7 @@ EVENTS = [
   {"start": "2026-12-04", "end": "2027-03-07", "name": "Michel Delacroix retrospective", "where": "Lotte Museum of Art, Lotte World Tower 7F, Jamsil", "type": "exhibition", "price": "₩20,000 (cheaper early-bird tickets online)", "note": "About 250 paintings of Paris street life by the French painter, including some 70 new works shown for the first time, marking 140 years of Korea–France ties. Open 10:30–19:00 (last entry 18:30), closed one day a month. Easy to pair with Seoul Sky in the same tower.", "link": "attraction-tickets.html"},
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
+  {"start": "2026-12-18", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Can close for bad weather or fine-dust alerts. Other Seoul sledding hills open later in December, including Yangjae Stream (from Dec 12) and Seoul Leisure Park Children's Hall (from Dec 19).", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
@@ -404,6 +405,7 @@ BEFORE = head("Before You Fly", "Everything to sort out before your flight: entr
 <tr><td>Pre-booked private transfer</td><td>About 1 hour, door to door</td><td>Families, lots of luggage, late-night flights</td></tr>
 </tbody></table></div>
 <p><a href="incheon-airport-to-seoul.html">Full airport guide: late-night buses after the last train, taxi night rates and which terminal you land at →</a></p>
+<p>Only changing planes? See the <a href="incheon-layover.html">Incheon layover guide</a>.</p>
 <p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name. For example, Welcome Pickups lists Incheon to central Seoul from about €98 (more at night), for up to 3 people in a sedan.</p>
 """ + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
 
@@ -538,6 +540,7 @@ WEAR = head("What to Wear", "Korea has four strong seasons. Winters are cold and
 <li>Warm socks and waterproof shoes with good grip for icy pavements</li>
 <li>Hand warmers ("hot packs") — cheap at any convenience store</li>
 <li>Lip balm and moisturiser: winter air is very dry</li>
+<li>A plug adapter if you need one: Korea uses 220 V, 60 Hz with round two-pin sockets (types C and F, the same as most of Europe). Phone and laptop chargers usually handle 100–240 V; hair dryers and straighteners from the US or Japan often do not.</li>
 </ul>
 <div class="note">Going skiing? See our <a href="ski-korea.html">Korea ski guide</a>. You don't need to pack ski gear. Resorts and nearby rental shops rent jackets, pants and equipment, and many day tours include rental.</div>
 </section>
@@ -2297,6 +2300,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <h2>Arriving and getting around</h2>
 <div class="hub">
 <a class="hub-card" href="incheon-airport-to-seoul.html"><span>✈️</span><b>Airport to Seoul</b><small>AREX, buses, late-night options</small></a>
+<a class="hub-card" href="incheon-layover.html"><span>⏱️</span><b>Layover in Incheon</b><small>Free Transit Tour, Seoul in 8 hours</small></a>
 <a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter.html"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
@@ -2420,3 +2424,62 @@ PAGES.insert([p["slug"] for p in PAGES].index("seoul")+1, {"slug": "seoul-palace
   "title": "Seoul's 5 Palaces Compared 2026–27: Tickets, Hours, Secret Garden & One-Day Route | K-Travel Kit",
   "desc": "Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung, Gyeonghuigung and Jongmyo compared: prices, closing days, winter hours, the ₩6,000 integrated ticket and 2027 fee plans.",
   "body": PALACES, "faq": PALACES_FAQ, "sources": PALACES_SRC})
+
+# ── Incheon layover guide (added 2026-12-09) ──
+LAYOVER = head("Layover in Incheon: what you can do with 4, 8 or 20 hours", "Whether you can leave the airport, the free Incheon Airport Transit Tour, how long a trip into Seoul really takes, and what to do if you stay airside.") + facts(
+    ("Free Transit Tour", "Layover 24 h or less", "guided bus tours, about 1–5 hours"),
+    ("Register", "30 min before", "Transit Tour desk, T1 or T2"),
+    ("To Seoul Station", "43–51 min", "AREX express"),
+    ("Stay airside", "No K-ETA needed", "if you don't pass immigration")) + _toc([("can-i-leave","Can I leave?"),("how-long","How long is enough?"),("transit-tour","Free Transit Tour"),("seoul","Going into Seoul"),("airside","Staying in the airport")]) + """
+<section class="body">
+<h2 id="can-i-leave">Can I leave the airport?</h2>
+<ul>
+<li><b>Staying airside</b> (you don't go through immigration): you need only your passport and onward boarding pass. No visa, no K-ETA and no e-Arrival Card.</li>
+<li><b>Leaving the airport</b> means entering Korea. If your passport is visa-free for Korea, normal entry rules apply: an <a href="k-eta-2027.html">approved K-ETA</a> unless your country is exempt, or the <a href="e-arrival-card.html">e-Arrival Card</a> if it is.</li>
+<li><b>If you normally need a Korean visa</b>, you may still be able to enter for up to 30 days when you hold a visa or residence permit from the US, Canada, Australia, New Zealand or a European country and are travelling to or from that country via Korea. There are conditions (for example, not flying back to where you came from), so check with the Korean embassy before you rely on it.</li>
+<li>Separate tickets: if your bags are not checked through, you must enter Korea to collect and re-check them, so the entry rules above apply to you.</li>
+</ul>
+
+<h2 id="how-long">How long is enough?</h2>
+<div class="scroll"><table><thead><tr><th>Layover</th><th>Best plan</th></tr></thead><tbody>
+<tr><td>Under 4 hours</td><td>Stay airside. Immigration, security and the walk to your gate can easily take 90 minutes or more.</td></tr>
+<tr><td>4–8 hours</td><td>A free Transit Tour. The guide and bus bring you back on time, which is safer than going alone.</td></tr>
+<tr><td>8–12 hours</td><td>Seoul on your own by AREX express: one area, such as Gyeongbokgung Palace and Bukchon, or Myeongdong and Namdaemun Market.</td></tr>
+<tr><td>12–24 hours</td><td>A full day in Seoul, or a night in a hotel near the airport. Be back at the airport 3 hours before departure.</td></tr>
+</tbody></table></div>
+<p>Rule of thumb: count 1 hour to get out (immigration, finding the train), 1 hour each way to central Seoul, and be back at the airport 2½–3 hours before your next flight. Whatever is left is your time in the city.</p>
+
+<h2 id="transit-tour">Incheon Airport's free Transit Tour</h2>
+<ul>
+<li><b>Who can join:</b> transit passengers whose layover is 24 hours or less. You still need to be allowed to enter Korea (see above), or qualify through the third-country visa rule.</li>
+<li><b>What it is:</b> guided tours by bus to sights in Seoul and Incheon, from about an hour to about five hours. The list changes by season and some tours run only on certain days. A few include small admission fees.</li>
+<li><b>How to book:</b> reserve on the Incheon Airport website, then register at the Transit Tour desk in Terminal 1 or 2 at least 30 minutes before the start, with your passport and boarding passes. Seats not claimed 30 minutes before go to the waiting list, so a reservation is not a guarantee.</li>
+<li>Layovers of 24–72 hours: Korea has run "K-Stopover" packages for this group. Offers change, so check what is on when you book your flight.</li>
+</ul>
+
+<h2 id="seoul">Going into Seoul on your own</h2>
+<ul>
+<li>The AREX express runs non-stop to Seoul Station in 43 minutes from Terminal 1 and 51 minutes from Terminal 2. The all-stop train takes about an hour and costs less. Full prices and options: <a href="incheon-airport-to-seoul.html">Incheon Airport to Seoul</a>.</li>
+<li>Leave big bags at the airport's luggage storage before you go.</li>
+<li>Pay with a T-money card or WOWPASS; both are sold at airport convenience stores. <a href="money-in-korea.html">Money in Korea</a></li>
+<li>Good short trips from Seoul Station: Namdaemun Market (10 minutes on foot), Myeongdong, or Gyeongbokgung Palace (closed on Tuesdays). <a href="seoul-palaces.html">Palace guide</a></li>
+</ul>
+
+<h2 id="airside">Staying in the airport</h2>
+<p>Incheon is built for long waits: free showers and rest areas in the transit zone, a transit hotel, lounges, Korean culture exhibits and plenty of food. If you're sleeping, set an alarm for boarding: gates in Terminal 1's concourse are a shuttle-train ride away.</p>
+<p>See also: <a href="incheon-airport-to-seoul.html">Incheon Airport to Seoul</a> · <a href="before-you-go.html">Before you go</a> · <a href="k-eta-2027.html">K-ETA</a></p>
+</section>
+"""
+LAYOVER_FAQ = [
+  ("Do I need a K-ETA for a layover in Incheon?", "Not if you stay in the transit area. You need one only if you leave the airport and your country is not exempt from K-ETA."),
+  ("How long does my layover need to be to visit Seoul?", "At least 8 hours to go on your own; 4 hours or more for the free Transit Tour, which brings you back on time."),
+  ("Is the Incheon Airport Transit Tour free?", "Yes. The guide and bus are free for transit passengers with a layover of 24 hours or less; a few tours include small admission fees."),
+  ("Where do I sign up for the Transit Tour?", "Book on the Incheon Airport website, then register at the Transit Tour desk in Terminal 1 or 2 at least 30 minutes before the tour starts, with your passport and boarding passes."),
+]
+LAYOVER_SRC = [("Incheon Airport: Transit Tour guide (official)", "https://www.airport.kr/ap_en/1469/subview.do"),
+  ("Korea Tourism Organization: transit tours at Incheon", "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140667"),
+  ("Ministry of Foreign Affairs: visa-free entry for third-country transit passengers", "https://www.mofa.go.kr/ca-en/brd/m_5238/view.do?page=1&seq=727682")]
+PAGES.insert([p["slug"] for p in PAGES].index("incheon-airport-to-seoul")+1, {"slug": "incheon-layover",
+  "title": "Incheon Layover Guide 2026: Free Transit Tour, Can You Leave the Airport, Seoul in 8 Hours | K-Travel Kit",
+  "desc": "What to do on a layover at Incheon Airport: whether you need a K-ETA, the free Transit Tour for layovers up to 24 hours, how long a trip to Seoul takes, and airside options.",
+  "body": LAYOVER, "faq": LAYOVER_FAQ, "sources": LAYOVER_SRC})
