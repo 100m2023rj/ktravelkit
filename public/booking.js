@@ -237,6 +237,7 @@
       if (TT) n = Math.max(1, cnt.reduce(function (a, b) { return a + b; }, 0));
       var who = TT ? cnt.map(function (k, i) { return k && TT[i] ? k + " " + TT[i].name : ""; }).filter(Boolean).join(", ") : "";
       $("#rq-item", root).hidden = false;
+      var ph = $(".rq-item-ph", root); if (ph && P.photo) { ph.style.backgroundImage = "url(\"" + P.photo + "\")"; ph.style.backgroundSize = "cover"; ph.style.backgroundPosition = "center"; }
       $("#rq-item-name", root).textContent = o.name;
       $("#rq-item-where", root).textContent = P.partner + " · " + P.area;
       if (P.timeLabel) { var tl = form.time.closest("label"); if (tl && tl.firstChild) tl.firstChild.nodeValue = P.timeLabel + " (KST)"; }
@@ -249,6 +250,13 @@
       $("#rq-item-price", root).textContent = won(bt + at) + (P.unit && P.perGroup ? " per " + P.unit : " total") + " · " + (P.pay || "pay at the shop");
       $("#rq-what-wrap", root).hidden = true;
       var wv = P.name + " — " + o.name + (adds.length ? " + " + adds.map(function (a) { return a.name + " (+" + won(a.price) + ")"; }).join(", ") : ""); form.what.appendChild(el("option", null, wv)); form.what.value = wv; form.date.value = q.get("date") || ""; form.time.value = q.get("time") || ""; form.people.value = n;
+      // Date, time/pickup and tickets were picked on the product page and are what gets booked: show them, don't ask again.
+      var dr = form.date.closest(".rq-row"), pl = form.people.closest("label");
+      if (dr) dr.style.display = "none"; if (pl) pl.style.display = "none";
+      form.date.required = false; form.people.required = false;
+      var ch = el("a", { class: "rq-change", href: "p-" + P.slug + ".html" }, "← Change date, " + (P.timeLabel ? P.timeLabel.toLowerCase() : "time") + " or tickets");
+      ch.onclick = function (e) { if (document.referrer.indexOf("p-" + P.slug) >= 0 && history.length > 1) { e.preventDefault(); history.back(); } };
+      $("#rq-item-when", root).parentNode.appendChild(ch);
     } else {
       var pre = q.get("what"); if (pre) form.what.value = pre;
     }

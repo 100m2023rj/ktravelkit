@@ -131,7 +131,7 @@ def _won(n): return "₩{:,}".format(int(n))
 def _public(p):
     keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
             "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople",
-            "addons", "dates", "cutoff", "stockPerDay", "leftByDate", "perGroup", "unit", "timeLabel", "pay", "types", "slotNames"]
+            "addons", "dates", "cutoff", "stockPerDay", "leftByDate", "perGroup", "unit", "timeLabel", "pay", "types", "slotNames", "photo"]
     return {k: p[k] for k in keys if k in p}
 
 def products_json():
