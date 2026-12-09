@@ -75,11 +75,11 @@ PRODUCTS = [
         "badge": "Last-minute", "tint": "#e8f3ec",
         # Shuttle ₩25,000; shuttle + Nami Island ticket (round-trip ferry) ₩42,600. Same price from 36 months old;
         # under 36 months travel free (shuttle and ticket).
-        "types": [{"name": "Adult & child", "note": "36 months and older"}, {"name": "Infant", "note": "Under 36 months · free"}],
+        "types": [{"name": "Adult", "note": "13 and older"}, {"name": "Child", "note": "36 months to 12 years"}, {"name": "Infant", "note": "Under 36 months · free"}],
         "options": [
-            {"name": "Seoul ↔ Nami Island round-trip shuttle bus", "dur": "Shuttle only · Nami Island ticket not included", "hours": 0, "price": 25000, "prices": [25000, 0]},
+            {"name": "Seoul ↔ Nami Island round-trip shuttle bus", "dur": "Shuttle only · Nami Island ticket not included", "hours": 0, "price": 25000, "prices": [25000, 25000, 0]},
             {"name": "Round-trip shuttle + Nami Island ticket (round-trip ferry)", "dur": "Shuttle and Nami Island entry with the ferry", "hours": 0,
-             "price": 42600, "prices": [42600, 0], "was": 44000},
+             "price": 42600, "prices": [42600, 42600, 0], "was": 44000},
         ],
         "mode": "slots", "slots": ["07:00", "07:30", "07:40"],
         "slotNames": {"07:00": "Hongik Univ. Stn (Hongdae) Exit 4", "07:30": "Myeong-dong Stn Exit 2", "07:40": "Dongdaemun History & Culture Park Stn"},

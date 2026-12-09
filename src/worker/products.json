@@ -126,6 +126,7 @@
     "price": 25000,
     "prices": [
      25000,
+     25000,
      0
     ]
    },
@@ -135,6 +136,7 @@
     "hours": 0,
     "price": 42600,
     "prices": [
+     42600,
      42600,
      0
     ],
@@ -158,8 +160,12 @@
   "pay": "Pay now online · PayPal or card",
   "types": [
    {
-    "name": "Adult & child",
-    "note": "36 months and older"
+    "name": "Adult",
+    "note": "13 and older"
+   },
+   {
+    "name": "Child",
+    "note": "36 months to 12 years"
    },
    {
     "name": "Infant",
