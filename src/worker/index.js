@@ -167,7 +167,7 @@ async function book(req, env, origin) {
   const today = kstToday();
   const id = "KTK-" + today.replace(/-/g, "").slice(2) + "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
   const b = {
-    id, option: o.name + (who ? ` (${who})` : ""), addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
+    id, option: o.name + (who ? ` (${who})` : "") + (P.slotNames && P.slotNames[time] ? ` · Pickup: ${P.slotNames[time]}` : ""), addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
     name, email, channel: clean(f.channel, 20) || "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
   };
   const online = payOnline(env, P);

@@ -68,6 +68,39 @@ PRODUCTS = [
             "Staying several days? Ask us about a multi-day discount",
         ],
     },
+    {
+        "slug": "nami-island-shuttle", "cat": "do", "sub": "Seoul ↔ Nami Island · round-trip shuttle",
+        "name": "Nami Island Round-trip Shuttle",
+        "partner": "K-Travel Kit shuttle", "area": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
+        "badge": "Last-minute", "tint": "#e8f3ec",
+        # Shuttle ₩25,000 for everyone. Nami Island ticket (round-trip ferry) ₩17,600 (adult price;
+        # the child ticket uses the same price until a child price is set in /admin).
+        "types": [{"name": "Adult", "note": ""}, {"name": "Child & infant", "note": "Same shuttle price"}],
+        "options": [
+            {"name": "Round-trip shuttle only", "dur": "Seoul ↔ Nami Island wharf", "hours": 0, "price": 25000, "prices": [25000, 25000]},
+            {"name": "Round-trip shuttle + Nami Island ticket (round-trip ferry)", "dur": "Seoul ↔ Nami Island, ferry included", "hours": 0,
+             "price": 42600, "prices": [42600, 42600], "was": 44000},
+        ],
+        "mode": "slots", "slots": ["07:00", "07:30", "07:40"],
+        "slotNames": {"07:00": "Hongik Univ. Stn (Hongdae) Exit 4", "07:30": "Myeong-dong Stn Exit 2", "07:40": "Dongdaemun History & Culture Park Stn"},
+        "timeLabel": "Pickup point",
+        "cutoff": "18:00", "stockPerDay": 9999, "leadDays": 0, "horizonDays": 90, "maxPeople": 10, "perGroup": False, "unit": "seat",
+        "english": "English-speaking staff",
+        "pay": "Pay now online · PayPal or card",
+        "about": "A round-trip shuttle bus from central Seoul to Nami Island, the tree-lined river island east of the city. Pick the stop that suits you, add the Nami Island ticket with the round-trip ferry, and spend the day on the island. Book a departure between December 2026 and February 2027 and you also get a special K-Travel Kit gift worth ₩20,000.",
+        "good": [
+            "Round-trip shuttle bus: ₩25,000 per person, the same for adults, children and infants",
+            "Pick your pickup point: 07:00 Hongik Univ. Stn (Hongdae) Exit 4 · 07:30 Myeong-dong Stn Exit 2 · 07:40 Dongdaemun History & Culture Park Stn",
+            "Add the Nami Island ticket with the round-trip ferry: ₩17,600 per person (usually ₩19,000)",
+            "Winter gift: every guest on a departure between December 2026 and February 2027 gets a special K-Travel Kit gift worth ₩20,000",
+            "Please be at your stop 10 minutes early. The bus leaves on time",
+            "We message you the day before with the bus details and the return time",
+            "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
+            "Pay now online with PayPal or a debit/credit card",
+        ],
+        "voucherMeet": "Be at your pickup point 10 minutes before departure: 07:00 Hongik Univ. Stn (Hongdae) Exit 4, 07:30 Myeong-dong Stn Exit 2, or 07:40 Dongdaemun History & Culture Park Stn.",
+        "voucherNote": "We message you the day before with the bus details and return time. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027.",
+    },
 ]
 
 DEMO = {
@@ -95,7 +128,7 @@ def _won(n): return "₩{:,}".format(int(n))
 def _public(p):
     keys = ["slug", "name", "partner", "area", "options", "mode", "open", "close", "slotMin", "lastStartBeforeClose",
             "slots", "closedDays", "blackout", "leadDays", "horizonDays", "maxPeople",
-            "addons", "dates", "cutoff", "stockPerDay", "leftByDate", "perGroup", "unit", "timeLabel", "pay"]
+            "addons", "dates", "cutoff", "stockPerDay", "leftByDate", "perGroup", "unit", "timeLabel", "pay", "types", "slotNames"]
     return {k: p[k] for k in keys if k in p}
 
 def products_json():
@@ -149,13 +182,13 @@ def product_body(p, demo=False):
 <div class="bk-cal-top"><button type="button" id="bk-prev" aria-label="Previous month">‹</button><b id="bk-month"></b><button type="button" id="bk-next" aria-label="Next month">›</button></div>
 <div class="bk-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
 <div id="bk-days" class="bk-days"></div>
-<p class="bk-legend">{'Book any day up to 60 days ahead, until 18:00 Korea time the day before your trip. Grey days are not available.' if p.get('cutoff') else 'Grey days are closed or fully booked.'}</p>
+<p class="bk-legend">{f"Book any day up to {p.get('horizonDays', 60)} days ahead, until {p.get('cutoff')} Korea time the day before your trip. Grey days are not available." if p.get('cutoff') else 'Grey days are closed or fully booked.'}</p>
 </div>
 <div id="bk-times-wrap">
 <h2>3. {_e(p.get('timeLabel','Pick a preferred time'))}</h2>
 <p class="bk-sub" id="bk-date-label"></p>
 <div id="bk-times" class="bk-times"></div>
-<p class="bk-sub">{'Times are Korea time (KST). Your driver confirms the pickup time the day before.' if p.get('unit') else 'This is a request: the shop confirms the exact time before your visit.'}</p>
+<p class="bk-sub">{'Departure times are Korea time (KST). Please be at your stop 10 minutes early.' if p.get('slotNames') else 'Times are Korea time (KST). Your driver confirms the pickup time the day before.' if p.get('unit') else 'This is a request: the shop confirms the exact time before your visit.'}</p>
 </div>
 <div class="bk-people"><div><h2>People</h2><p class="bk-sub">Up to {int(p.get('maxPeople',6))} {'per car' if p.get('unit') else 'per request'}</p></div>
 <div class="bk-step"><button type="button" id="bk-minus" aria-label="Fewer people">−</button><b id="bk-n">1</b><button type="button" id="bk-plus" aria-label="More people">+</button></div></div>
@@ -219,7 +252,7 @@ def book_body():
 WORKER_KEYS = ["slug", "cat", "sub", "name", "partner", "area", "station", "badge", "tint", "photo", "photo_credit", "english",
                "about", "good", "options", "addons", "mode", "open", "close", "slotMin", "lastStartBeforeClose", "slots",
                "closedDays", "blackout", "dates", "leadDays", "horizonDays", "maxPeople", "cutoff", "cutoffDays", "stockPerDay",
-               "perGroup", "unit", "timeLabel", "pay", "weekdays", "startDate", "endDate", "details"]
+               "perGroup", "unit", "timeLabel", "pay", "weekdays", "startDate", "endDate", "details", "types", "slotNames", "voucherMeet", "voucherNote"]
 def write_worker_products(path):
     """Every product with all its fields: the Worker's defaults until the admin page saves its own copy."""
     with open(path, "w", encoding="utf-8") as f:

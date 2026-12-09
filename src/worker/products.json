@@ -96,5 +96,82 @@
   "unit": "car",
   "timeLabel": "Pickup time",
   "pay": "Nothing charged now · we send a payment link after confirming"
+ },
+ {
+  "slug": "nami-island-shuttle",
+  "cat": "do",
+  "sub": "Seoul ↔ Nami Island · round-trip shuttle",
+  "name": "Nami Island Round-trip Shuttle",
+  "partner": "K-Travel Kit shuttle",
+  "area": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
+  "badge": "Last-minute",
+  "tint": "#e8f3ec",
+  "english": "English-speaking staff",
+  "about": "A round-trip shuttle bus from central Seoul to Nami Island, the tree-lined river island east of the city. Pick the stop that suits you, add the Nami Island ticket with the round-trip ferry, and spend the day on the island. Book a departure between December 2026 and February 2027 and you also get a special K-Travel Kit gift worth ₩20,000.",
+  "good": [
+   "Round-trip shuttle bus: ₩25,000 per person, the same for adults, children and infants",
+   "Pick your pickup point: 07:00 Hongik Univ. Stn (Hongdae) Exit 4 · 07:30 Myeong-dong Stn Exit 2 · 07:40 Dongdaemun History & Culture Park Stn",
+   "Add the Nami Island ticket with the round-trip ferry: ₩17,600 per person (usually ₩19,000)",
+   "Winter gift: every guest on a departure between December 2026 and February 2027 gets a special K-Travel Kit gift worth ₩20,000",
+   "Please be at your stop 10 minutes early. The bus leaves on time",
+   "We message you the day before with the bus details and the return time",
+   "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
+   "Pay now online with PayPal or a debit/credit card"
+  ],
+  "options": [
+   {
+    "name": "Round-trip shuttle only",
+    "dur": "Seoul ↔ Nami Island wharf",
+    "hours": 0,
+    "price": 25000,
+    "prices": [
+     25000,
+     25000
+    ]
+   },
+   {
+    "name": "Round-trip shuttle + Nami Island ticket (round-trip ferry)",
+    "dur": "Seoul ↔ Nami Island, ferry included",
+    "hours": 0,
+    "price": 42600,
+    "prices": [
+     42600,
+     42600
+    ],
+    "was": 44000
+   }
+  ],
+  "mode": "slots",
+  "slots": [
+   "07:00",
+   "07:30",
+   "07:40"
+  ],
+  "leadDays": 0,
+  "horizonDays": 90,
+  "maxPeople": 10,
+  "cutoff": "18:00",
+  "stockPerDay": 9999,
+  "perGroup": false,
+  "unit": "seat",
+  "timeLabel": "Pickup point",
+  "pay": "Pay now online · PayPal or card",
+  "types": [
+   {
+    "name": "Adult",
+    "note": ""
+   },
+   {
+    "name": "Child & infant",
+    "note": "Same shuttle price"
+   }
+  ],
+  "slotNames": {
+   "07:00": "Hongik Univ. Stn (Hongdae) Exit 4",
+   "07:30": "Myeong-dong Stn Exit 2",
+   "07:40": "Dongdaemun History & Culture Park Stn"
+  },
+  "voucherMeet": "Be at your pickup point 10 minutes before departure: 07:00 Hongik Univ. Stn (Hongdae) Exit 4, 07:30 Myeong-dong Stn Exit 2, or 07:40 Dongdaemun History & Culture Park Stn.",
+  "voucherNote": "We message you the day before with the bus details and return time. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027."
  }
 ]

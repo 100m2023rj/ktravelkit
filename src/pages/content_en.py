@@ -767,6 +767,9 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 # Expired deals (book_by in the past) hide themselves automatically.
 # cat: "tour" | "beauty" | "hanbok" | "activity"
 DEALS = [
+  {"city": "seoul", "cat": "tour", "title": "Nami Island round-trip shuttle + free ₩20,000 winter gift", "where": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
+   "when": "Daily 07:00 · gift for Dec–Feb departures", "now": 25000, "from": True,
+   "book_by": "rolling", "url": "p-nami-island-shuttle.html"},
   {"city": "seoul", "cat": "tour", "title": "Private car + driver: airport transfer or day trip (up to 8 people)", "where": "Incheon Airport, Seoul, Nami Island, Seoraksan or Gangneung",
    "when": "Any day · you pick the date and pickup time", "now": 90000, "from": True,
    "book_by": "rolling", "url": "p-seoul-private-car-charter.html"},

@@ -110,12 +110,13 @@
       if (P.mode === "date") { wrap.hidden = true; return; }
       var g = $("#bk-times", root); g.innerHTML = "";
       var lft = st.date ? left(fromIso(st.date)) : null;
-      $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" + (lft ? " · " + lft + " " + (P.unit || "spot") + (lft > 1 ? "s" : "") + " left" : "") : "Pick a date first";
+      $("#bk-date-label", root).textContent = st.date ? nice(st.date) + " · Korea time (KST)" + (lft && lft <= 30 ? " · " + lft + " " + (P.unit || "spot") + (lft > 1 ? "s" : "") + " left" : "") : "Pick a date first";
       if (!st.date) return;
       var now = nowKST(), isToday = st.date === iso(now);
       slots(st.date).forEach(function (t) {
         var hm = t.split(":"), past = isToday && (+hm[0] * 60 + +hm[1]) <= now.getHours() * 60 + now.getMinutes() + 60;
-        var b = el("button", { type: "button", class: "bk-time" + (t === st.time ? " on" : "") + (past ? " off" : "") }, t);
+        var nm = P.slotNames && P.slotNames[t];
+        var b = el("button", { type: "button", class: "bk-time" + (nm ? " named" : "") + (t === st.time ? " on" : "") + (past ? " off" : "") }, nm ? t + " · " + nm : t);
         if (past) b.disabled = true;
         b.onclick = function () { st.time = t; drawTimes(); sum(); };
         g.appendChild(b);
@@ -234,7 +235,7 @@
       $("#rq-item-name", root).textContent = o.name;
       $("#rq-item-where", root).textContent = P.partner + " · " + P.area;
       if (P.timeLabel) { var tl = form.time.closest("label"); if (tl && tl.firstChild) tl.firstChild.nodeValue = P.timeLabel + " (KST)"; }
-      $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" : "") + " · " + (who || n + (n > 1 ? " people" : " person"));
+      $("#rq-item-when", root).textContent = (q.get("date") ? nice(q.get("date")) : "Date to confirm") + (q.get("time") ? " · " + q.get("time") + " KST" + (P.slotNames && P.slotNames[q.get("time")] ? " · " + P.slotNames[q.get("time")] : "") : "") + " · " + (who || n + (n > 1 ? " people" : " person"));
       var adds = (q.get("add") || "").split(".").filter(function (x) { return x !== "" && P.addons && P.addons[+x]; }).map(function (x) { return P.addons[+x]; });
       var at = 0; adds.forEach(function (a) { at += a.price; });
       if (adds.length) $("#rq-item-name", root).textContent = o.name + " + " + adds.map(function (a) { return a.name; }).join(", ");

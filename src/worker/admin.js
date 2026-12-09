@@ -76,6 +76,10 @@ function checkProducts(list) {
     };
     if (out.cutoffDays == null) delete out.cutoffDays;
     if (p.slots && p.slots.length) out.slots = p.slots.filter((t) => HM.test(t));
+    if (out.slots && p.slotNames && typeof p.slotNames === "object") {
+      const names = {}; out.slots.forEach((t) => { const v = str(p.slotNames[t], 80); if (v) names[t] = v; });
+      if (Object.keys(names).length) out.slotNames = names;
+    }
     return out;
   });
 }
