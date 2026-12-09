@@ -923,3 +923,21 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 .bk-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 .bk-gallery img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
 .pg-p-nami-island-shuttle .bk-hero img,a[href*="nami-island-shuttle"] img{object-position:center 72%}
+/* product + booking pages: a bit wider and larger on computers */
+@media(min-width:900px){
+  .bk,.rq{max-width:900px;font-size:18px}
+  .bk-hero{height:330px}
+  .bk h1{font-size:36px}.bk h2{font-size:24px;margin:30px 0 12px}
+  .crumb{font-size:16px}.bk-where{font-size:19px}
+  .pc-tags i,.bk-tags i{font-size:14px;padding:4px 9px}
+  .bk-price{padding:16px 20px}.bk-price b{font-size:30px}.bk-price small,.bk-was small{font-size:14px}
+  .bk-opt{padding:16px 20px;font-size:18px}.bk-opt small{font-size:15px}
+  .bk-time{height:52px;font-size:17px}.bk-time.named{min-height:56px}
+  .bk ul li{margin-bottom:6px}
+  .bk-bar b{font-size:24px}
+}
+/* home: margin 1.5 : main 5 : last-minute 2 : margin 1.5 (wide screens); margins shrink on smaller laptops */
+@media(min-width:1100px){
+  body:has(.home) .wrap,body:has(.home) main.wrap{max-width:none;padding-inline:min(15vw,max(3vw,calc(30vw - 284px)))}
+  .home{grid-template-columns:minmax(0,5fr) minmax(0,2fr);column-gap:1.6vw}
+}
