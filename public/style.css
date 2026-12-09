@@ -941,3 +941,5 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
   body:has(.home) .wrap,body:has(.home) main.wrap{max-width:none;padding-inline:min(15vw,max(3vw,calc(30vw - 284px)))}
   .home{grid-template-columns:minmax(0,5fr) minmax(0,2fr);column-gap:1.6vw}
 }
+.bk-type-p{color:#E8590C;font-weight:800;margin-left:6px}
+.bk-type small{display:block}

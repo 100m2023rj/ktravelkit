@@ -81,11 +81,13 @@
         var l = el("span", { class: "bk-opt-l" });
         l.appendChild(el("b", null, o.name)); if (o.dur) l.appendChild(el("small", null, o.dur));
         b.appendChild(l);
-        var pr = el("span", { class: "bk-opt-p" });
-        if (o.was) pr.appendChild(el("s", null, won(o.was)));
-        if (T) pr.appendChild(document.createTextNode(T.map(function (t, k) { return t.name + " " + (tprice(o, k) ? won(tprice(o, k)) : "free"); }).join(" · ")));
-        else pr.appendChild(document.createTextNode(won(o.price)));
-        b.appendChild(pr);
+        // With adult/child prices the card shows only the service; prices sit in the Tickets rows below.
+        if (!T) {
+          var pr = el("span", { class: "bk-opt-p" });
+          if (o.was) pr.appendChild(el("s", null, won(o.was)));
+          pr.appendChild(document.createTextNode(won(o.price)));
+          b.appendChild(pr);
+        }
         b.onclick = function () { st.opt = i; if (st.time && slots(st.date).indexOf(st.time) < 0) st.time = null; drawOpts(); drawTimes(); sum(); };
         box.appendChild(b);
       });
@@ -164,7 +166,10 @@
       var list = el("div", { class: "bk-types" });
       T.forEach(function (t, i) {
         var row = el("div", { class: "bk-type" }), l = el("div");
-        l.appendChild(el("b", null, t.name)); l.appendChild(el("small", null, (t.note && !/free/i.test(t.note) ? t.note + " · " : (t.note ? t.note.replace(/ · free$/i, "") + " · " : "")) + (tprice(o, i) ? won(tprice(o, i)) : "Free")));
+        var nm = el("b", null, t.name + " ");
+        nm.appendChild(el("span", { class: "bk-type-p" }, tprice(o, i) ? won(tprice(o, i)) : "Free"));
+        l.appendChild(nm);
+        if (t.note) l.appendChild(el("small", null, t.note.replace(/ · free$/i, "")));
         var stp = el("div", { class: "bk-step" });
         var mi = el("button", { type: "button", "aria-label": "Fewer " + t.name }, "−"), pl = el("button", { type: "button", "aria-label": "More " + t.name }, "+");
         mi.onclick = function () { st.counts[i] = Math.max(0, st.counts[i] - 1); sum(); };
