@@ -951,3 +951,8 @@ body.pg-seoul .page-head h1,body.pg-busan .page-head h1,body.pg-jeju .page-head 
 /* booking bar button stays red even before a date/time is picked */
 .bk-bar .qp-btn.off{background:#C8172B;opacity:.92}
 .bk-bar .qp-btn:not(.off){background:#C8172B;box-shadow:0 4px 14px rgba(200,23,43,.35)}
+/* product FAQ */
+.bk-faq{margin:8px 0 18px;border-top:1px solid #e8eaed}
+.bk-faq details{border-bottom:1px solid #e8eaed;padding:12px 2px}
+.bk-faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
+.bk-faq details p{margin:8px 0 0;color:#3c4043}

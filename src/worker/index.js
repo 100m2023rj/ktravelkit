@@ -11,7 +11,7 @@ import { kstToday, addDays, offReason, cutoffText } from "./rules.js";
 import { adminApi, getContent } from "./admin.js";
 import { HOLD_MIN, payOnline, createCheckout, verifyStripe, release, sweep, stripe, provider, paypal, paypalMode, usdRate, toUsd, createPaypalOrder } from "./pay.js";
 import { VOUCHER_DEFAULT, checkVoucher, voucherPdf, voucherEmail } from "./voucher.js";
-import { won, productBody, productTitle, productDesc, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
+import { won, productBody, productTitle, productDesc, productJsonLd, productSocialMeta, llmsTxt, publicProduct, card, dealCard, sideDeals, cityDeals, dealBadge } from "./render.js";
 
 const OWNER = "100m2023rj@gmail.com"; // verified Email Routing destination (info@ktravelkit.com forwards here)
 const FROM = "booking@ktravelkit.com";
@@ -299,7 +299,8 @@ async function productPage(req, env, S, slug, url) {
     .on('meta[name="description"],meta[property="og:description"]', { element(e) { e.setAttribute("content", productDesc(P)); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", productTitle(P)); } })
     .on('link[rel="canonical"],meta[property="og:url"]', { element(e) { e.setAttribute(e.tagName === "link" ? "href" : "content", "https://ktravelkit.com/p-" + P.slug); } })
-    .on("main", { element(e) { e.setInnerContent(productBody(P), { html: true }); } });
+    .on("main", { element(e) { e.setInnerContent(productBody(P), { html: true }); } })
+    .on("head", { element(e) { e.append(productSocialMeta(P) + productJsonLd(P), { html: true }); } });
   const res = new Response(H.transform(shell).body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
   return rewrite(res, S, url.pathname);
 }
@@ -361,6 +362,11 @@ export default {
       try { await sweep(env); return await book(req, env, url.origin); } catch (e) { console.error(e); return json({ error: "Something went wrong. Please try again or email info@ktravelkit.com." }, 500); }
     }
     if (path.startsWith("/api/")) return json({ error: "Not found" }, 404);
+    // Plain-text summary for AI assistants, always from the live product data.
+    if (path === "/llms.txt") {
+      let S; try { S = await site(env); } catch (e) { console.error(e); S = { products: PRODUCTS }; }
+      return new Response(llmsTxt(live(S)), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    }
     if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);
 
     // Pages: only HTML is rewritten, and only when something has been saved in /admin.
@@ -369,7 +375,8 @@ export default {
     let S;
     try { S = await site(env); } catch (e) { console.error(e); return env.ASSETS.fetch(req); }
     const pm = path.match(/^\/p-([a-z0-9-]+?)(?:\.html)?\/?$/);
-    if (pm && S.saved) {
+    // Product pages always go through productPage (saved data or the built-in defaults), so the structured data is always there.
+    if (pm) {
       if (S.products.some((p) => p.slug === pm[1] && p.hidden)) { const nf = await env.ASSETS.fetch(new Request(url.origin + "/404.html")); return new Response(nf.body, { status: 404, headers: nf.headers }); }
       try { const r = await productPage(req, env, S, pm[1], url); if (r) return r; } catch (e) { console.error(e); }
     }

@@ -116,7 +116,7 @@
    "Pick your pickup point: 07:00 Hongik Univ. Stn (Hongdae) Exit 4 · 07:30 Myeong-dong Stn Exit 2 · 07:40 Dongdaemun History & Culture Park Stn",
    "Winter gift: every guest on a departure between December 2026 and February 2027 gets a special K-Travel Kit gift worth ₩20,000",
    "Please be at your stop 10 minutes early. The bus leaves on time",
-   "We message you the day before with the bus details and the return time",
+   "The return bus leaves Nami Island at 16:00 Korea time. Please be back at the bus 10 minutes early. We message you the day before with the bus details",
    "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
    "Pay now online with PayPal"
   ],
@@ -191,6 +191,6 @@
    "07:40": "Dongdaemun History & Culture Park Stn"
   },
   "voucherMeet": "Be at your pickup point 10 minutes before departure: 07:00 Hongik Univ. Stn (Hongdae) Exit 4, 07:30 Myeong-dong Stn Exit 2, or 07:40 Dongdaemun History & Culture Park Stn.",
-  "voucherNote": "We message you the day before with the bus details and return time. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027."
+  "voucherNote": "The return bus leaves Nami Island at 16:00 Korea time. Please be back at the bus 10 minutes early. We message you the day before with the bus details. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027."
  }
 ]

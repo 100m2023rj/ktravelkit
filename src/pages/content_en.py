@@ -773,10 +773,10 @@ NOTFOUND = """<section class="page-head"><h1>Page not found</h1><p>That page doe
 DEALS = [
   {"city": "seoul", "cat": "tour", "title": "Nami Island round-trip shuttle + free ₩20,000 winter gift", "where": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
    "when": "Daily 07:00 · gift for Dec–Feb departures", "now": 25000, "from": True,
-   "book_by": "rolling", "url": "p-nami-island-shuttle.html"},
+   "book_by": "rolling", "url": "p-nami-island-shuttle"},
   {"city": "seoul", "cat": "tour", "title": "Private car + driver: airport transfer or day trip (up to 8 people)", "where": "Incheon Airport, Seoul, Nami Island, Seoraksan or Gangneung",
    "when": "Any day · you pick the date and pickup time", "now": 90000, "from": True,
-   "book_by": "rolling", "url": "p-seoul-private-car-charter.html"},
+   "book_by": "rolling", "url": "p-seoul-private-car-charter"},
   # {"cat": "hanbok", "title": "Hanbok rental, 4 hours", "where": "Near Gyeongbokgung",
   #  "when": "Dec 3, 10:00–14:00", "was": 30000, "now": 15000, "left": 4,
   #  "book_by": "2026-12-03T09:00:00+09:00", "url": "https://..."},
@@ -808,7 +808,7 @@ PROMO = '' if not _os.path.exists(_PROMO_IMG) else ('<a class="promo" href="last
 _GIFT_IMG = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'public', 'img', 'promo-winter-gift.jpg')
 def _gift_promo(cls):
     if not _os.path.exists(_GIFT_IMG): return ""
-    return (f'<a class="gift-promo {cls}" href="p-nami-island-shuttle.html"><img src="img/promo-winter-gift.jpg" width="1080" height="1080" decoding="async" '
+    return (f'<a class="gift-promo {cls}" href="p-nami-island-shuttle"><img src="img/promo-winter-gift.jpg" width="1080" height="1080" decoding="async" '
             'alt="Free ₩20,000 winter gift for every guest on departures from December 2026 to February 2027"></a>')
 
 
@@ -1914,7 +1914,7 @@ SKI = head("Skiing in Korea", "Which ski resort fits a day trip or an overnight 
 <li><b>Ski shuttle buses</b> run daily in season from central Seoul (for example Hongdae, Myeongdong and Dongdaemun) to Yongpyong, Alpensia, High1 and other resorts. Some lines also run from Incheon Airport. Book a seat ahead online.</li>
 <li><b>Ski packages</b> bundle the shuttle with a lift pass, clothing and equipment rental, and optional lessons. They're the simplest option for a first ski day.</li>
 <li><b>Train:</b> the KTX reaches Jinbu (for Yongpyong) and Pyeongchang (for Alpensia) in about two hours from Seoul. Check how you'll get from the station to the slopes: some resort shuttles are for hotel guests only.</li>
-<li><b>Private car:</b> handy for a group of 4–8 with luggage and gear. See our <a href="p-seoul-private-car-charter.html">private car with driver</a>.</li>
+<li><b>Private car:</b> handy for a group of 4–8 with luggage and gear. See our <a href="p-seoul-private-car-charter">private car with driver</a>.</li>
 </ul>
 """ + tour("Ski or snowboard day trip from Seoul", ["Full day", "Beginners welcome", "Dec – early Mar"],
     "Shuttle, lift pass, clothing and equipment rental in one booking, with optional lessons in English. Compare what each package includes before you book.", links=TOUR_LINKS["Ski"]) + """
@@ -1986,7 +1986,7 @@ AIRPORT = head("Incheon Airport to Seoul", "How to get from Incheon Airport (ICN
 <h2>Private transfer</h2>
 <p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name, which helps most after a late landing or with kids and luggage.</p>
 """ + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
-<p>Travelling as a group of up to 8? Our <a href="p-seoul-private-car-charter.html">private car with driver</a> can add an Incheon Airport pickup or drop-off to a day of sightseeing.</p>
+<p>Travelling as a group of up to 8? Our <a href="p-seoul-private-car-charter">private car with driver</a> can add an Incheon Airport pickup or drop-off to a day of sightseeing.</p>
 
 <h2>Before you leave the airport</h2>
 <ul>
@@ -2111,7 +2111,7 @@ SEOUL = head("Seoul Travel Guide", "Korea's capital in one guide: the sights wor
 <li><b>Ski resorts:</b> December to early March. See the <a href="ski-korea.html">ski guide</a>.</li>
 <li><b>Everland theme park:</b> see <a href="everland-q-pass.html">Everland Q-Pass</a>.</li>
 </ul>
-<p>Compare tours: <a href="tours.html">day tours from Seoul</a>. Travelling as a group? Our <a href="p-seoul-private-car-charter.html">private car with driver</a> covers Seoul, Nami Island and Seoraksan.</p>
+<p>Compare tours: <a href="tours.html">day tours from Seoul</a>. Travelling as a group? Our <a href="p-seoul-private-car-charter">private car with driver</a> covers Seoul, Nami Island and Seoraksan.</p>
 
 <h2 id="more">Eat, shop and save</h2>
 <div class="hub">
@@ -2315,7 +2315,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="incheon-layover.html"><span>⏱️</span><b>Layover in Incheon</b><small>Free Transit Tour, Seoul in 8 hours</small></a>
 <a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
-<a class="hub-card" href="p-seoul-private-car-charter.html"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
+<a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
 <div class="hub">

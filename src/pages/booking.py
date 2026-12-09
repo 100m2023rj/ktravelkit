@@ -97,12 +97,12 @@ PRODUCTS = [
             "Pick your pickup point: 07:00 Hongik Univ. Stn (Hongdae) Exit 4 · 07:30 Myeong-dong Stn Exit 2 · 07:40 Dongdaemun History & Culture Park Stn",
             "Winter gift: every guest on a departure between December 2026 and February 2027 gets a special K-Travel Kit gift worth ₩20,000",
             "Please be at your stop 10 minutes early. The bus leaves on time",
-            "We message you the day before with the bus details and the return time",
+            "The return bus leaves Nami Island at 16:00 Korea time. Please be back at the bus 10 minutes early. We message you the day before with the bus details",
             "Book by 18:00 Korea time the day before. Free cancellation up to 24 hours before",
             "Pay now online with PayPal",
         ],
         "voucherMeet": "Be at your pickup point 10 minutes before departure: 07:00 Hongik Univ. Stn (Hongdae) Exit 4, 07:30 Myeong-dong Stn Exit 2, or 07:40 Dongdaemun History & Culture Park Stn.",
-        "voucherNote": "We message you the day before with the bus details and return time. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027.",
+        "voucherNote": "The return bus leaves Nami Island at 16:00 Korea time. Please be back at the bus 10 minutes early. We message you the day before with the bus details. Your K-Travel Kit winter gift (worth KRW 20,000) is for departures between December 2026 and February 2027.",
     },
 ]
 
@@ -147,7 +147,7 @@ def cards(cat):
         img = f'<img src="{_e(p["photo"])}" alt="" loading="lazy">' if p.get("photo") else ""
         was = f'<s>{_won(o["was"])}</s>' if o.get("was") else ""
         badge = f'<span class="pc-badge">{_e(p["badge"])}</span>' if p.get("badge") else ""
-        out.append(f'<a class="pc" href="p-{_e(p["slug"])}.html"><div class="pc-img" style="background:{_e(p.get("tint","#eef2f5"))}">{img}{badge}</div>'
+        out.append(f'<a class="pc" href="p-{_e(p["slug"])}"><div class="pc-img" style="background:{_e(p.get("tint","#eef2f5"))}">{img}{badge}</div>'
                    f'<div class="pc-b"><small>{_e(p.get("sub",""))} · {_e(p["area"])}</small><b>{_e(p["name"])}</b>'
                    f'<span class="pc-price">from {_won(o["price"])} {was}</span><span class="pc-tags"><i>Local price</i><i>{_e(p.get("english","English OK"))}</i></span></div></a>')
     return f'<section class="body" data-slot="cards" data-cat="{cat}"><h2>Book with our partners</h2><div class="pc-grid">' + "".join(out) + "</div></section>"
@@ -274,6 +274,6 @@ def pages():
     out.append({"slug": "p-" + DEMO["slug"], "title": "Booking demo | K-Travel Kit", "desc": "Demo of a K-Travel Kit booking request.",
                 "body": product_body(DEMO, demo=True), "noindex": True})
     out.append({"slug": "book", "title": "Send a booking request — salons, spas, hanbok, Q-Pass & more | K-Travel Kit",
-                "desc": "Ask a local to book Korean salons, head spas, hanbok rental, Everland Q-Pass and more. Nothing charged; pay at the shop.",
-                "body": book_body()})
+                "desc": "Ask a local to book Korean salons, head spas, hanbok rental, Everland Q-Pass and more.",
+                "body": book_body(), "noindex": True})
     return out

@@ -8,7 +8,7 @@
   "now": 25000,
   "from": true,
   "book_by": "rolling",
-  "url": "p-nami-island-shuttle.html"
+  "url": "p-nami-island-shuttle"
  },
  {
   "city": "seoul",
@@ -19,6 +19,6 @@
   "now": 90000,
   "from": true,
   "book_by": "rolling",
-  "url": "p-seoul-private-car-charter.html"
+  "url": "p-seoul-private-car-charter"
  }
 ]
