@@ -306,7 +306,13 @@ function drawRules(v) {
     + '<div class="grid">' + field("오늘부터 며칠 뒤부터 예약 가능", "leadDays", p.leadDays || 0, "number", "0 = 오늘부터") + field("최대 며칠 뒤까지 예약 가능", "horizonDays", p.horizonDays || 60, "number") + '</div>'
     + '<h3>시간 선택</h3><div class="grid"><label>예약 방식<select data-k="mode"><option value="slots">날짜 + 시간</option><option value="date">날짜만</option></select></label>'
     + field("시간 선택 제목", "timeLabel", p.timeLabel, "text", "예: Pickup time") + field("운영 시작", "open", p.open || "09:00", "time") + field("운영 종료", "close", p.close || "18:00", "time")
-    + field("시간 간격(분)", "slotMin", p.slotMin || 60, "number") + field("고정 시작 시간 (선택)", "slotsText", (p.slots || []).join(", "), "text", "예: 09:00, 14:00 (쓰면 위 운영시간 대신 이 시간만 보여요)") + '</div>'
+    + field("시간 간격(분)", "slotMin", p.slotMin || 60, "number") + '</div>'
+    + '<h3>출발 시간·탑승 장소 (선택)</h3><p class="hint">여기에 넣으면 위 운영시간 대신 이 시간들만 손님에게 보여요. 장소는 손님이 읽으니 영어로 쓰세요 (예: Myeong-dong Stn Exit 2). 장소를 비우면 시간만 보여요.</p>'
+    + '<div id="slotRows">' + (p.slots || []).map(function (t, i) {
+        return '<div class="row slotrow" style="margin-bottom:8px"><input type="time" data-st="' + i + '" value="' + esc(t) + '" style="max-width:130px">'
+          + '<input type="text" data-sn="' + i + '" value="' + esc((p.slotNames || {})[t] || "") + '" placeholder="탑승 장소 (영어)" style="flex:1;min-width:180px">'
+          + '<button class="btn sm danger" data-sdel="' + i + '">삭제</button></div>';
+      }).join("") + '</div><button class="btn sm" id="slotAdd">+ 시간·장소 추가</button>'
     + '<h3>재고</h3><div class="grid">' + field("하루 기본 재고", "stockPerDay", p.stockPerDay == null ? "" : p.stockPerDay, "number", "비우면 재고 제한 없이 '예약 요청' 방식으로 받아요. 숫자를 넣으면 실시간 예약 + 자동 차감") + '</div></div>';
   h += '<div class="card"><div class="row" style="justify-content:space-between"><h2>날짜별 재고</h2><div class="row"><button class="btn sm" id="calPrev">‹</button><b id="calTitle"></b><button class="btn sm" id="calNext">›</button></div></div>'
     + '<p class="hint">날짜를 누르면 그날 재고를 바꿀 수 있어요 (0 = 그날만 마감, 빈칸 = 기본 재고). 운영 규칙은 저장 후에 달력에 반영돼요.</p>'
@@ -330,6 +336,18 @@ function drawRules(v) {
       markDirty("products"); if (k === "cutoff") cutText(); drawCal();
     };
   });
+  // departure times + pickup points
+  function saveSlots() {
+    var rows = [], names = {};
+    v.querySelectorAll(".slotrow").forEach(function (r) {
+      var t = r.querySelector("[data-st]").value, n = r.querySelector("[data-sn]").value.trim();
+      if (/^\d{2}:\d{2}$/.test(t) && rows.indexOf(t) < 0) { rows.push(t); if (n) names[t] = n; }
+    });
+    rows.sort(); p.slots = rows; p.slotNames = names; markDirty("products");
+  }
+  v.querySelectorAll("[data-st],[data-sn]").forEach(function (inp) { inp.oninput = inp.onchange = saveSlots; });
+  v.querySelectorAll("[data-sdel]").forEach(function (b) { b.onclick = function () { b.closest(".slotrow").remove(); saveSlots(); draw(); }; });
+  $("#slotAdd", v).onclick = function () { p.slots = (p.slots || []).concat([""]); draw(); };
   v.querySelectorAll("[data-cd]").forEach(function (b) { b.onclick = function () { p.closedDates = p.closedDates.filter(function (d) { return d !== b.dataset.cd; }); markDirty("products"); draw(); }; });
   $("#cdAdd", v).onclick = function () { var d = $("#cdNew", v).value; if (!d) return; if (p.closedDates.indexOf(d) < 0) p.closedDates.push(d); markDirty("products"); draw(); };
   if (!calMonth) calMonth = kstToday().slice(0, 7);
