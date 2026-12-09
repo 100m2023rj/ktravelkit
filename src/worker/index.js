@@ -154,6 +154,7 @@ async function book(req, env, origin) {
   }
   const adds = String(f.add || "").split(".").filter((x) => x !== "" && P.addons?.[+x]).map((x) => P.addons[+x]);
   const total = base + adds.reduce((s, a) => s + a.price, 0);
+  if (total <= 0) return json({ error: "Add at least one paid ticket (infants travel free with a paying guest)." }, 400);
   const who = types ? counts.map((n, i) => (n ? `${n} ${types[i].name}` : "")).filter(Boolean).join(", ") : "";
   const name = clean(f.name, 80), email = clean(f.email, 120);
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter your name and a valid email" }, 400);

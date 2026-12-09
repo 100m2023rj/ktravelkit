@@ -73,13 +73,13 @@ PRODUCTS = [
         "name": "Nami Island Round-trip Shuttle",
         "partner": "K-Travel Kit shuttle", "area": "Pickup at Hongdae, Myeong-dong or Dongdaemun",
         "badge": "Last-minute", "tint": "#e8f3ec",
-        # Shuttle ₩25,000 for everyone. Nami Island ticket (round-trip ferry) ₩17,600 (adult price;
-        # the child ticket uses the same price until a child price is set in /admin).
-        "types": [{"name": "Adult", "note": ""}, {"name": "Child & infant", "note": "Same shuttle price"}],
+        # Shuttle ₩25,000; shuttle + Nami Island ticket (round-trip ferry) ₩42,600. Same price from 36 months old;
+        # under 36 months travel free (shuttle and ticket).
+        "types": [{"name": "Adult & child", "note": "36 months and older"}, {"name": "Infant", "note": "Under 36 months · free"}],
         "options": [
-            {"name": "Round-trip shuttle only", "dur": "Seoul ↔ Nami Island wharf", "hours": 0, "price": 25000, "prices": [25000, 25000]},
-            {"name": "Round-trip shuttle + Nami Island ticket (round-trip ferry)", "dur": "Seoul ↔ Nami Island, ferry included", "hours": 0,
-             "price": 42600, "prices": [42600, 42600], "was": 44000},
+            {"name": "Seoul ↔ Nami Island round-trip shuttle bus", "dur": "Shuttle only · Nami Island ticket not included", "hours": 0, "price": 25000, "prices": [25000, 0]},
+            {"name": "Round-trip shuttle + Nami Island ticket (round-trip ferry)", "dur": "Shuttle and Nami Island entry with the ferry", "hours": 0,
+             "price": 42600, "prices": [42600, 0], "was": 44000},
         ],
         "mode": "slots", "slots": ["07:00", "07:30", "07:40"],
         "slotNames": {"07:00": "Hongik Univ. Stn (Hongdae) Exit 4", "07:30": "Myeong-dong Stn Exit 2", "07:40": "Dongdaemun History & Culture Park Stn"},
@@ -87,11 +87,11 @@ PRODUCTS = [
         "cutoff": "18:00", "stockPerDay": 9999, "leadDays": 0, "horizonDays": 90, "maxPeople": 10, "perGroup": False, "unit": "seat",
         "english": "English-speaking staff",
         "pay": "Pay now online · PayPal or card",
-        "about": "A round-trip shuttle bus from central Seoul to Nami Island, the tree-lined river island east of the city. Pick the stop that suits you, add the Nami Island ticket with the round-trip ferry, and spend the day on the island. Book a departure between December 2026 and February 2027 and you also get a special K-Travel Kit gift worth ₩20,000.",
+        "about": "A round-trip shuttle bus from central Seoul to Nami Island, the tree-lined river island east of the city. Pick the stop that suits you, take the shuttle only or add the Nami Island ticket with the round-trip ferry, and spend the day on the island. Infants under 36 months go free. Book a departure between December 2026 and February 2027 and you also get a special K-Travel Kit gift worth ₩20,000.",
         "good": [
-            "Round-trip shuttle bus: ₩25,000 per person, the same for adults, children and infants",
+            "Two choices: the round-trip shuttle bus only (₩25,000), or the shuttle plus the Nami Island ticket with the round-trip ferry (₩42,600)",
+            "Same price for adults and children from 36 months old. Infants under 36 months ride and enter free",
             "Pick your pickup point: 07:00 Hongik Univ. Stn (Hongdae) Exit 4 · 07:30 Myeong-dong Stn Exit 2 · 07:40 Dongdaemun History & Culture Park Stn",
-            "Add the Nami Island ticket with the round-trip ferry: ₩17,600 per person (usually ₩19,000)",
             "Winter gift: every guest on a departure between December 2026 and February 2027 gets a special K-Travel Kit gift worth ₩20,000",
             "Please be at your stop 10 minutes early. The bus leaves on time",
             "We message you the day before with the bus details and the return time",
