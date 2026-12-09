@@ -253,7 +253,8 @@
       // Date, time/pickup and tickets were picked on the product page and are what gets booked: show them, don't ask again.
       var dr = form.date.closest(".rq-row"), pl = form.people.closest("label");
       if (dr) dr.style.display = "none"; if (pl) pl.style.display = "none";
-      form.date.required = false; form.people.required = false;
+      // These fields are hidden here; switch them off so their browser checks (15-minute steps, min date, max people) can't block payment.
+      [form.date, form.time, form.people].forEach(function (f) { f.required = false; f.disabled = true; });
       form.notes.placeholder = "e.g. flight number, allergies, special requests";
       var chg = el("a", { class: "rq-change", href: "p-" + P.slug + ".html" }, "← Change date, " + (P.timeLabel ? P.timeLabel.toLowerCase() : "time") + " or tickets");
       chg.onclick = function (e) { if (document.referrer.indexOf("p-" + P.slug) >= 0 && history.length > 1) { e.preventDefault(); history.back(); } };
@@ -344,7 +345,12 @@
           onClick: function (d, actions) {
             err.hidden = true;
             var say = function (m) { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: "center", behavior: "smooth" }); };
-            if (!form.reportValidity()) { say("Please fill in your name, email and contact details first."); return actions.reject(); }
+            if (!form.reportValidity()) {
+              var bad = [].filter.call(form.elements, function (f) { return f.willValidate && !f.checkValidity(); })[0];
+              var lab = bad && bad.closest("label"), what = lab ? lab.firstChild.nodeValue.trim() : "your details";
+              say("Please check: " + what + (bad && bad.validationMessage ? " (" + bad.validationMessage + ")" : "") + ".");
+              return actions.reject();
+            }
             if (!form.contact.value && ch !== "Email") { form.contact.focus(); say("Please add your " + ch + " number or ID so we can reach you."); return actions.reject(); }
             return actions.resolve();
           },
