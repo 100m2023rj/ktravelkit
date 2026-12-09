@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 7, 2026"
+CHECKED = "Last checked: December 9, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -143,8 +143,10 @@ EVENTS = [
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route.", "link": "winter.html"},
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
   {"start": "2026-12-17", "end": "2026-12-31", "name": "Seoul Light DDP (winter)", "where": "Dongdaemun Design Plaza (DDP)", "type": "festival", "price": "Free", "note": "Media art projected on DDP's 222 m curved facade every evening, with a New Year countdown on Dec 31. Station: Dongdaemun History & Culture Park.", "link": "winter.html"},
+  {"start": "2026-12-04", "end": "2027-03-07", "name": "Michel Delacroix retrospective", "where": "Lotte Museum of Art, Lotte World Tower 7F, Jamsil", "type": "exhibition", "price": "₩20,000 (cheaper early-bird tickets online)", "note": "About 250 paintings of Paris street life by the French painter, including some 70 new works shown for the first time, marking 140 years of Korea–France ties. Open 10:30–19:00 (last entry 18:30), closed one day a month. Easy to pair with Seoul Sky in the same tower.", "link": "attraction-tickets.html"},
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines.", "link": "save-money.html"},
+  {"start": "2026-12-18", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Can close for bad weather or fine-dust alerts. Other Seoul sledding hills open later in December, including Yangjae Stream (from Dec 12) and Seoul Leisure Park Children's Hall (from Dec 19).", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
@@ -153,7 +155,7 @@ EVENTS = [
   {"start": "2027-01-16", "end": "2027-02-14", "name": "Cheorwon Hantan River ice trekking", "where": "Cheorwon, Gangwon-do", "type": "festival", "price": "Free", "note": "Walk on the frozen river between basalt cliffs. Conditions depend on the ice.", "link": "winter.html"},
   {"start": "2027-02-06", "end": "2027-02-09", "name": "Seollal (Lunar New Year)", "where": "Nationwide", "type": "holiday", "price": "", "note": "The biggest holiday of the year (main day Feb 7). Some shops and restaurants close, and trains sell out.", "link": "winter.html"},
 ]
-TYPE_LABEL = {"festival": "Festival", "holiday": "Holiday", "sale": "Sale", "seasonal": "Seasonal"}
+TYPE_LABEL = {"exhibition": "Exhibition", "festival": "Festival", "holiday": "Holiday", "sale": "Sale", "seasonal": "Seasonal"}
 def _fmt(d):
     import datetime as _d
     x = _d.date.fromisoformat(d); return x.strftime("%b ") + str(x.day)
@@ -403,6 +405,7 @@ BEFORE = head("Before You Fly", "Everything to sort out before your flight: entr
 <tr><td>Pre-booked private transfer</td><td>About 1 hour, door to door</td><td>Families, lots of luggage, late-night flights</td></tr>
 </tbody></table></div>
 <p><a href="incheon-airport-to-seoul.html">Full airport guide: late-night buses after the last train, taxi night rates and which terminal you land at →</a></p>
+<p>Only changing planes? See the <a href="incheon-layover.html">Incheon layover guide</a>.</p>
 <p>A pre-booked transfer means a fixed price and a driver waiting at arrivals with your name. For example, Welcome Pickups lists Incheon to central Seoul from about €98 (more at night), for up to 3 people in a sedan.</p>
 """ + plink(("Welcome Pickups", "Book an airport transfer (Welcome Pickups)"), ("Kiwitaxi", "Compare transfers on Kiwitaxi")) + """
 
@@ -537,6 +540,7 @@ WEAR = head("What to Wear", "Korea has four strong seasons. Winters are cold and
 <li>Warm socks and waterproof shoes with good grip for icy pavements</li>
 <li>Hand warmers ("hot packs") — cheap at any convenience store</li>
 <li>Lip balm and moisturiser: winter air is very dry</li>
+<li>A plug adapter if you need one: Korea uses 220 V, 60 Hz with round two-pin sockets (types C and F, the same as most of Europe). Phone and laptop chargers usually handle 100–240 V; hair dryers and straighteners from the US or Japan often do not.</li>
 </ul>
 <div class="note">Going skiing? See our <a href="ski-korea.html">Korea ski guide</a>. You don't need to pack ski gear. Resorts and nearby rental shops rent jackets, pants and equipment, and many day tours include rental.</div>
 </section>
@@ -862,7 +866,7 @@ TICKETS = head("Seoul Attraction Tickets", "Palaces, observation decks, theme pa
 <section class="body">
 <h2>The big ones</h2>
 <div class="scroll"><table><thead><tr><th>Attraction</th><th>What it is</th><th>Tip</th></tr></thead><tbody>
-<tr><td>Gyeongbokgung Palace</td><td>Seoul's grandest Joseon palace</td><td>Free entry in hanbok. Closed Tuesdays. The integrated palace ticket covers five palaces.</td></tr>
+<tr><td>Gyeongbokgung Palace</td><td>Seoul's grandest Joseon palace</td><td>Free entry in hanbok. Closed Tuesdays. The ₩6,000 integrated ticket covers four palaces and Jongmyo Shrine. <a href="seoul-palaces.html">All five palaces compared</a></td></tr>
 <tr><td>N Seoul Tower</td><td>Observation deck on Namsan mountain</td><td><b>Closed January to March 2027 for renovation</b> (the restaurants at the base stay open). Visiting in December? Go at sunset; the cable car queue is shorter on weekdays.</td></tr>
 <tr><td>Seoul Sky (Lotte World Tower)</td><td>Korea's tallest observation deck</td><td>Combo tickets with Lotte World or the aquarium usually save money.</td></tr>
 <tr><td>Lotte World</td><td>Indoor and outdoor theme park in Jamsil</td><td>The indoor half makes it a good winter or rainy-day pick.</td></tr>
@@ -2034,7 +2038,7 @@ DESTINATIONS = head("Seoul, Busan or Jeju?", "Where to go in Korea and how the t
 # ── Seoul ──
 SEOUL_SIGHTS = [
     ("gyeongbokgung", "Gyeongbokgung Palace", "Jongno · Gyeongbokgung Station (Line 3) · closed Tuesdays",
-     "The largest of Seoul's five Joseon-dynasty palaces, with the throne hall, a lotus-pond pavilion and the changing of the guard at the main gate. Entry is free if you wear hanbok, so many visitors rent one nearby. The National Folk Museum is inside the grounds."),
+     "The largest of Seoul's five Joseon-dynasty palaces, with the throne hall, a lotus-pond pavilion and the changing of the guard at the main gate. Entry is free if you wear hanbok, so many visitors rent one nearby. The National Folk Museum is inside the grounds. <a href='seoul-palaces.html'>Compare all five palaces and the integrated ticket</a>"),
     ("changdeokgung", "Changdeokgung Palace and Secret Garden", "Jongno · Anguk Station (Line 3) · closed Mondays",
      "A UNESCO World Heritage palace that follows the hills instead of a grid. The Secret Garden behind it can only be visited on a timed guided tour, so book or arrive early."),
     ("bukchon", "Bukchon Hanok Village", "Jongno · Anguk Station · visiting hours in the core lanes 10:00–17:00",
@@ -2273,7 +2277,8 @@ INTERESTS = head("Korea by Interest", "Pick what you love: food, beauty, shoppin
 <a class="hub-card" href="kfood.html"><span>🍜</span><b>Food</b><small>What to eat, how to book and order</small></a>
 <a class="hub-card" href="glow.html"><span>✨</span><b>Beauty</b><small>Hair salons, spas, skin clinics</small></a>
 <a class="hub-card" href="kbeauty.html"><span>🛍️</span><b>Shopping</b><small>Olive Young, markets, tax refunds</small></a>
-<a class="hub-card" href="attraction-tickets.html"><span>🏯</span><b>Palaces and sights</b><small>Tickets for palaces, towers, theme parks</small></a>
+<a class="hub-card" href="seoul-palaces.html"><span>🏯</span><b>Palaces</b><small>Seoul's five palaces compared: tickets, hours, Secret Garden</small></a>
+<a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets and sights</b><small>Towers, theme parks and shows for less</small></a>
 <a class="hub-card" href="hanbok-rental.html"><span>👘</span><b>Hanbok</b><small>Rent one and enter palaces free</small></a>
 <a class="hub-card" href="ski-korea.html"><span>⛷️</span><b>Skiing</b><small>Resorts near Seoul, season dates</small></a>
 <a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>DMZ, Nami Island, ski days</small></a>
@@ -2298,6 +2303,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <h2>Arriving and getting around</h2>
 <div class="hub">
 <a class="hub-card" href="incheon-airport-to-seoul.html"><span>✈️</span><b>Airport to Seoul</b><small>AREX, buses, late-night options</small></a>
+<a class="hub-card" href="incheon-layover.html"><span>⏱️</span><b>Layover in Incheon</b><small>Free Transit Tour, Seoul in 8 hours</small></a>
 <a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter.html"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
@@ -2357,3 +2363,126 @@ for _p in reversed([
    "desc": "Korea trip planning in one place: K-ETA, e-arrival card, Incheon Airport transfers, transit cards, passes, money, what to wear and emergency help.", "body": PLAN},
 ]):
     PAGES.insert(_after, _p)
+
+# ── Seoul's five palaces (added 2026-12-08) ──
+PALACES = head("Seoul's five palaces compared: tickets, hours and which to visit", "Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Gyeonghuigung, plus Jongmyo Shrine: what each is like, what it costs, when it is closed, and how to see them in a day.") + facts(
+    ("Gyeongbokgung adult ticket", "₩3,000", "free in hanbok"),
+    ("Integrated ticket", "₩6,000", "4 palaces + Jongmyo, 6 months"),
+    ("Secret Garden", "+₩5,000", "guided tour only, book ahead"),
+    ("Closed", "Mon or Tue", "depends on the palace")) + _toc([("compare","Compare"),("tickets","Tickets"),("hours","Winter hours"),("route","One-day route"),("changes","2027 fee changes")]) + """
+<section class="body">
+<h2 id="compare">Which palace is which</h2>
+<div class="scroll"><table><thead><tr><th>Palace</th><th>Adult ticket</th><th>Closed</th><th>Best for</th></tr></thead><tbody>
+<tr><td><b>Gyeongbokgung</b><br><small>Gyeongbokgung Stn, Line 3</small></td><td>₩3,000</td><td>Tuesdays</td><td>The biggest and grandest. Throne hall, Gyeonghoeru pavilion on its pond, and the guard ceremony at Gwanghwamun gate. Busiest from late morning.</td></tr>
+<tr><td><b>Changdeokgung</b><br><small>Anguk Stn, Line 3</small></td><td>₩3,000<br>Secret Garden +₩5,000</td><td>Mondays</td><td>UNESCO World Heritage. Buildings follow the hills, and the Secret Garden (Huwon) behind them is the most beautiful part, seen only on a timed guided tour.</td></tr>
+<tr><td><b>Changgyeonggung</b><br><small>Hyehwa Stn, Line 4</small></td><td>₩1,000</td><td>Mondays</td><td>Quiet, with a white glass greenhouse from 1909 and a pond. Open until 21:00, so it is a good evening walk. Connected to Changdeokgung and to Jongmyo.</td></tr>
+<tr><td><b>Deoksugung</b><br><small>City Hall Stn, Lines 1 &amp; 2</small></td><td>₩1,000</td><td>Mondays</td><td>Small and central, with stone Western-style halls next to Korean ones. Open until 21:00; the stone-wall road outside is a classic walk.</td></tr>
+<tr><td><b>Gyeonghuigung</b><br><small>Gwanghwamun or Seodaemun Stn, Line 5</small></td><td>Free</td><td>Mondays</td><td>Partly rebuilt and rarely crowded. Worth it only if you have time or want peace and quiet.</td></tr>
+<tr><td><b>Jongmyo Shrine</b><br><small>Jongno 3-ga Stn</small></td><td>₩1,000</td><td>Tuesdays</td><td>The royal ancestral shrine, a UNESCO site with one of the longest wooden halls in Asia. On most weekdays you join a timed guided tour (English tours run several times a day); free walking is usually allowed at weekends and on holidays.</td></tr>
+</tbody></table></div>
+
+<h2 id="tickets">Tickets: what's worth buying</h2>
+<ul>
+<li><b>Integrated palace ticket, ₩6,000:</b> one visit each to Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung and Jongmyo, valid for 6 months from purchase. Separately those cost ₩9,000, so it pays off if you visit at least the two big palaces plus one more. It does <b>not</b> include the Secret Garden. Buy it at any of the ticket offices.</li>
+<li><b>Secret Garden (Huwon):</b> ₩5,000 on top of the Changdeokgung ticket, guided tours only, with a daily cap. Book online on the Royal Palaces site; some tickets are sold on the day at the palace, but they go fast in spring and autumn.</li>
+<li><b>Free entry</b> if you wear hanbok (a full outfit, top and bottom), and for foreign visitors aged 18 and under or 65 and over. Palaces are also often free for a few days around Seollal and Chuseok; this is announced each year. <a href="hanbok-rental.html">Hanbok rental guide</a></li>
+<li>Some city passes include palace entry. Before buying one, compare it with the ₩6,000 ticket in our <a href="korea-passes.html">passes guide</a>.</li>
+</ul>
+
+<h2 id="hours">Winter opening hours (December to February)</h2>
+<div class="scroll"><table><thead><tr><th>Palace</th><th>Open</th><th>Last entry</th></tr></thead><tbody>
+<tr><td>Gyeongbokgung</td><td>09:00–17:00</td><td>16:00</td></tr>
+<tr><td>Changdeokgung</td><td>09:00–17:30 (Dec–Jan), 18:00 from Feb</td><td>1 hour before closing</td></tr>
+<tr><td>Changgyeonggung</td><td>09:00–21:00</td><td>20:00</td></tr>
+<tr><td>Deoksugung</td><td>09:00–21:00</td><td>20:00</td></tr>
+</tbody></table></div>
+<p>Hours are longer in summer. Night openings at Gyeongbokgung and moonlight tours at Changdeokgung run in spring and autumn only and sell out in minutes.</p>
+
+<h2 id="route">One-day palace route</h2>
+<ol>
+<li><b>09:00 Gyeongbokgung.</b> Arrive at opening, before the tour groups. Rent hanbok near Gyeongbokgung Station if you want free entry all day. The guard ceremony happens at Gwanghwamun gate in the morning and early afternoon (not on Tuesdays).</li>
+<li><b>11:30 Bukchon Hanok Village</b> on foot (15 minutes). The core lanes are open to visitors 10:00–17:00 only.</li>
+<li><b>13:00 Lunch</b> in Anguk or Ikseon-dong.</li>
+<li><b>14:00 Changdeokgung and the Secret Garden</b> (book the garden tour for the afternoon).</li>
+<li><b>16:30 Changgyeonggung</b> through the connecting gate, then the greenhouse and pond at dusk. Finish at Gwangjang Market for dinner.</li>
+</ol>
+<p>On a Monday, swap the order: Gyeongbokgung is open and the other palaces are closed. On a Tuesday, skip Gyeongbokgung and Jongmyo.</p>
+
+<h2 id="changes">Will prices go up in 2027?</h2>
+<p>Korea's heritage agency (KHS) planned to raise palace and royal-tomb fees from January 1, 2027, the first rise in about 20 years. In October 2026 it told the National Assembly that the timing of the new fees was undecided, and that it was also reviewing the free entry for visitors in hanbok. Until a new rule is announced, the prices on this page apply. We will update this page as soon as anything changes.</p>
+<p>See also: <a href="seoul.html">Seoul travel guide</a> · <a href="attraction-tickets.html">Attraction tickets</a> · <a href="save-money.html">Travel for less</a></p>
+</section>
+"""
+PALACES_FAQ = [
+  ("Which Seoul palace should I visit if I only have time for one?", "Gyeongbokgung for size and the guard ceremony, or Changdeokgung if you can book the Secret Garden tour. Both are ₩3,000, or free in hanbok."),
+  ("Is the integrated palace ticket worth it?", "It costs ₩6,000 and covers four palaces plus Jongmyo Shrine, one visit each within 6 months. The same five tickets cost ₩9,000 separately. It does not include the Secret Garden."),
+  ("Do I need to book the Changdeokgung Secret Garden?", "Yes, if you can. It is a guided tour with a daily cap (₩5,000 extra). Book on the Royal Palaces website; a share of tickets is sold at the palace on the day."),
+  ("Which palaces are open on Mondays and Tuesdays?", "On Mondays only Gyeongbokgung and Jongmyo are open. On Tuesdays Gyeongbokgung and Jongmyo are closed, and the others are open."),
+  ("Are palace prices going up in 2027?", "A fee rise was planned for January 2027, but in October 2026 the heritage agency said the timing was undecided. The free entry for visitors in hanbok is also under review. Current prices still apply."),
+]
+PALACES_SRC = [("Royal Palaces and Tombs Center, KHS (official)", "https://royal.khs.go.kr/"),
+  ("Seoul Metropolitan Government: integrated palace ticket (Korean)", "https://mediahub.seoul.go.kr/archives/2011526"),
+  ("SBS Biz: palace fee rise timing undecided, Oct 8, 2026 (Korean)", "https://biz.sbs.co.kr/amp/article/20000339020")]
+PAGES.insert([p["slug"] for p in PAGES].index("seoul")+1, {"slug": "seoul-palaces",
+  "title": "Seoul's 5 Palaces Compared 2026–27: Tickets, Hours, Secret Garden & One-Day Route | K-Travel Kit",
+  "desc": "Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksugung, Gyeonghuigung and Jongmyo compared: prices, closing days, winter hours, the ₩6,000 integrated ticket and 2027 fee plans.",
+  "body": PALACES, "faq": PALACES_FAQ, "sources": PALACES_SRC})
+
+# ── Incheon layover guide (added 2026-12-09) ──
+LAYOVER = head("Layover in Incheon: what you can do with 4, 8 or 20 hours", "Whether you can leave the airport, the free Incheon Airport Transit Tour, how long a trip into Seoul really takes, and what to do if you stay airside.") + facts(
+    ("Free Transit Tour", "Layover 24 h or less", "guided bus tours, about 1–5 hours"),
+    ("Register", "30 min before", "Transit Tour desk, T1 or T2"),
+    ("To Seoul Station", "43–51 min", "AREX express"),
+    ("Stay airside", "No K-ETA needed", "if you don't pass immigration")) + _toc([("can-i-leave","Can I leave?"),("how-long","How long is enough?"),("transit-tour","Free Transit Tour"),("seoul","Going into Seoul"),("airside","Staying in the airport")]) + """
+<section class="body">
+<h2 id="can-i-leave">Can I leave the airport?</h2>
+<ul>
+<li><b>Staying airside</b> (you don't go through immigration): you need only your passport and onward boarding pass. No visa, no K-ETA and no e-Arrival Card.</li>
+<li><b>Leaving the airport</b> means entering Korea. If your passport is visa-free for Korea, normal entry rules apply: an <a href="k-eta-2027.html">approved K-ETA</a> unless your country is exempt, or the <a href="e-arrival-card.html">e-Arrival Card</a> if it is.</li>
+<li><b>If you normally need a Korean visa</b>, you may still be able to enter for up to 30 days when you hold a visa or residence permit from the US, Canada, Australia, New Zealand or a European country and are travelling to or from that country via Korea. There are conditions (for example, not flying back to where you came from), so check with the Korean embassy before you rely on it.</li>
+<li>Separate tickets: if your bags are not checked through, you must enter Korea to collect and re-check them, so the entry rules above apply to you.</li>
+</ul>
+
+<h2 id="how-long">How long is enough?</h2>
+<div class="scroll"><table><thead><tr><th>Layover</th><th>Best plan</th></tr></thead><tbody>
+<tr><td>Under 4 hours</td><td>Stay airside. Immigration, security and the walk to your gate can easily take 90 minutes or more.</td></tr>
+<tr><td>4–8 hours</td><td>A free Transit Tour. The guide and bus bring you back on time, which is safer than going alone.</td></tr>
+<tr><td>8–12 hours</td><td>Seoul on your own by AREX express: one area, such as Gyeongbokgung Palace and Bukchon, or Myeongdong and Namdaemun Market.</td></tr>
+<tr><td>12–24 hours</td><td>A full day in Seoul, or a night in a hotel near the airport. Be back at the airport 3 hours before departure.</td></tr>
+</tbody></table></div>
+<p>Rule of thumb: count 1 hour to get out (immigration, finding the train), 1 hour each way to central Seoul, and be back at the airport 2½–3 hours before your next flight. Whatever is left is your time in the city.</p>
+
+<h2 id="transit-tour">Incheon Airport's free Transit Tour</h2>
+<ul>
+<li><b>Who can join:</b> transit passengers whose layover is 24 hours or less. You still need to be allowed to enter Korea (see above), or qualify through the third-country visa rule.</li>
+<li><b>What it is:</b> guided tours by bus to sights in Seoul and Incheon, from about an hour to about five hours. The list changes by season and some tours run only on certain days. A few include small admission fees.</li>
+<li><b>How to book:</b> reserve on the Incheon Airport website, then register at the Transit Tour desk in Terminal 1 or 2 at least 30 minutes before the start, with your passport and boarding passes. Seats not claimed 30 minutes before go to the waiting list, so a reservation is not a guarantee.</li>
+<li>Layovers of 24–72 hours: Korea has run "K-Stopover" packages for this group. Offers change, so check what is on when you book your flight.</li>
+</ul>
+
+<h2 id="seoul">Going into Seoul on your own</h2>
+<ul>
+<li>The AREX express runs non-stop to Seoul Station in 43 minutes from Terminal 1 and 51 minutes from Terminal 2. The all-stop train takes about an hour and costs less. Full prices and options: <a href="incheon-airport-to-seoul.html">Incheon Airport to Seoul</a>.</li>
+<li>Leave big bags at the airport's luggage storage before you go.</li>
+<li>Pay with a T-money card or WOWPASS; both are sold at airport convenience stores. <a href="money-in-korea.html">Money in Korea</a></li>
+<li>Good short trips from Seoul Station: Namdaemun Market (10 minutes on foot), Myeongdong, or Gyeongbokgung Palace (closed on Tuesdays). <a href="seoul-palaces.html">Palace guide</a></li>
+</ul>
+
+<h2 id="airside">Staying in the airport</h2>
+<p>Incheon is built for long waits: free showers and rest areas in the transit zone, a transit hotel, lounges, Korean culture exhibits and plenty of food. If you're sleeping, set an alarm for boarding: gates in Terminal 1's concourse are a shuttle-train ride away.</p>
+<p>See also: <a href="incheon-airport-to-seoul.html">Incheon Airport to Seoul</a> · <a href="before-you-go.html">Before you go</a> · <a href="k-eta-2027.html">K-ETA</a></p>
+</section>
+"""
+LAYOVER_FAQ = [
+  ("Do I need a K-ETA for a layover in Incheon?", "Not if you stay in the transit area. You need one only if you leave the airport and your country is not exempt from K-ETA."),
+  ("How long does my layover need to be to visit Seoul?", "At least 8 hours to go on your own; 4 hours or more for the free Transit Tour, which brings you back on time."),
+  ("Is the Incheon Airport Transit Tour free?", "Yes. The guide and bus are free for transit passengers with a layover of 24 hours or less; a few tours include small admission fees."),
+  ("Where do I sign up for the Transit Tour?", "Book on the Incheon Airport website, then register at the Transit Tour desk in Terminal 1 or 2 at least 30 minutes before the tour starts, with your passport and boarding passes."),
+]
+LAYOVER_SRC = [("Incheon Airport: Transit Tour guide (official)", "https://www.airport.kr/ap_en/1469/subview.do"),
+  ("Korea Tourism Organization: transit tours at Incheon", "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140667"),
+  ("Ministry of Foreign Affairs: visa-free entry for third-country transit passengers", "https://www.mofa.go.kr/ca-en/brd/m_5238/view.do?page=1&seq=727682")]
+PAGES.insert([p["slug"] for p in PAGES].index("incheon-airport-to-seoul")+1, {"slug": "incheon-layover",
+  "title": "Incheon Layover Guide 2026: Free Transit Tour, Can You Leave the Airport, Seoul in 8 Hours | K-Travel Kit",
+  "desc": "What to do on a layover at Incheon Airport: whether you need a K-ETA, the free Transit Tour for layovers up to 24 hours, how long a trip to Seoul takes, and airside options.",
+  "body": LAYOVER, "faq": LAYOVER_FAQ, "sources": LAYOVER_SRC})
