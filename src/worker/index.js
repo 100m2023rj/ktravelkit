@@ -172,9 +172,10 @@ async function book(req, env, origin) {
     name, email, channel: clean(f.channel, 20) || "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
   };
   const online = payOnline(env, P);
-  await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at, pay_status, hold_until, units) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+  await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at, pay_status, hold_until, units, option_base, counts_json, pickup) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
     .bind(id, P.slug, b.option, b.addons, date, time, people, total, name, email, b.channel, b.contact, b.notes, online ? "awaiting_payment" : "pending", new Date().toISOString(),
-      online ? "unpaid" : null, online ? new Date(Date.now() + HOLD_MIN * 60e3).toISOString() : null, units).run();
+      online ? "unpaid" : null, online ? new Date(Date.now() + HOLD_MIN * 60e3).toISOString() : null, units,
+      o.name, types ? JSON.stringify(Object.fromEntries(types.map((t, i) => [t.name, counts[i]]).filter((x) => x[1]))) : null, (P.slotNames && P.slotNames[time]) || null).run();
   if (online && provider(env) === "paypal") {
     try {
       const usd = toUsd(total, await usdRate(env));
@@ -313,7 +314,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname;
     if (path.startsWith("/api/admin/")) {
-      try { return await adminApi(req, env, url, DEFAULTS, { preview: voucherPreview, pdfFor: (e, id) => voucherFor(e, id), send: sendVoucher }); } catch (e) { console.error(e); return json({ error: "서버 오류: " + String(e).slice(0, 200) }, 500); }
+      try { return await adminApi(req, env, url, DEFAULTS, { products: async (e) => (await site(e)).products, preview: voucherPreview, pdfFor: (e, id) => voucherFor(e, id), send: sendVoucher }); } catch (e) { console.error(e); return json({ error: "서버 오류: " + String(e).slice(0, 200) }, 500); }
     }
     if (path.startsWith("/media/")) return media(env, path.slice(7).replace(/[^a-z0-9-]/g, ""));
     if (path === "/api/stock" && req.method === "GET") {

@@ -1,6 +1,7 @@
 // /api/admin/*: the owner's editor. One password (Worker secret ADMIN_PASSWORD), a signed cookie for 7 days.
 import { kstToday, addDays } from "./rules.js";
 import { checkVoucher } from "./voucher.js";
+import { xlsx } from "./xlsx.js";
 
 const COOKIE = "ktk_admin";
 const WEEK = 7 * 86400;
@@ -101,6 +102,60 @@ function checkPhotos(map) {
 const CHECK = { products: checkProducts, deals: checkDeals, photos: checkPhotos, voucher: checkVoucher };
 
 // ---------- routes ----------
+// ---------- bookings: filter + Excel ----------
+const LIMIT = 2000, DAY = /^\d{4}-\d{2}-\d{2}$/;
+const STATUS_KO = { paid: "결제 완료", confirmed: "확정", pending: "확인 필요", awaiting_payment: "결제 중", expired: "결제 안 됨" };
+async function findBookings(env, q) {
+  const where = [], args = [];
+  const by = q.get("by") === "booked" ? "booked" : "travel";
+  const day = by === "booked" ? "date(datetime(created_at, '+9 hours'))" : "date";
+  const from = q.get("from") || "", to = q.get("to") || "";
+  if (DAY.test(from)) { where.push(`${day} >= ?`); args.push(from); }
+  if (DAY.test(to)) { where.push(`${day} <= ?`); args.push(to); }
+  const st = q.get("status") || "active";
+  if (st === "active") where.push("status IN ('paid', 'confirmed', 'pending')");
+  else if (STATUS_KO[st]) { where.push("status = ?"); args.push(st); }
+  const s = (q.get("q") || "").trim().slice(0, 80);
+  if (s) { where.push("(id LIKE ? OR name LIKE ? OR email LIKE ? OR contact LIKE ?)"); const l = `%${s}%`; args.push(l, l, l, l); }
+  const order = by === "booked" ? "created_at DESC" : "date ASC, time ASC, created_at ASC";
+  const sql = `SELECT * FROM bookings ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY ${order} LIMIT ${LIMIT}`;
+  return (await env.DB.prepare(sql).bind(...args).all()).results || [];
+}
+// "Option (2 Adult, 1 Child) · Pickup: X" -> option, counts, pickup (older bookings only kept the text).
+export function splitOption(r) {
+  let counts = null, base = r.option_base || "", pickup = r.pickup || "";
+  try { if (r.counts_json) counts = JSON.parse(r.counts_json); } catch {}
+  let s = String(r.option_name || "");
+  const pm = / · Pickup: (.+)$/.exec(s); if (pm) { if (!pickup) pickup = pm[1]; s = s.slice(0, pm.index); }
+  const cm = /\s\((\d+ [^()]+?(?:, \d+ [^()]+?)*)\)$/.exec(s);
+  if (cm) { if (!counts) { counts = {}; cm[1].split(", ").forEach((x) => { const m = /^(\d+) (.+)$/.exec(x); if (m) counts[m[2]] = +m[1]; }); } s = s.slice(0, cm.index); }
+  return { option: base || s, counts: counts || {}, pickup };
+}
+const kst = (iso) => { const t = Date.parse(iso || ""); return isNaN(t) ? "" : new Date(t + 9 * 3600e3).toISOString().replace("T", " ").slice(0, 16); };
+function exportXlsx(rows, q) {
+  const types = []; rows.forEach((r) => Object.keys(r.counts).forEach((k) => { if (!types.includes(k)) types.push(k); }));
+  const order = ["Adult", "Child", "Infant"]; types.sort((a, b) => (order.indexOf(a) + 1 || 9) - (order.indexOf(b) + 1 || 9));
+  const cols = [
+    { title: "예약번호", width: 18 }, { title: "상태", width: 11 }, { title: "예약한 날짜", width: 12 }, { title: "예약한 시각 (KST)", width: 17 },
+    { title: "여행 날짜", width: 12 }, { title: "출발·이용 시간", width: 12 }, { title: "상품", width: 30 }, { title: "옵션", width: 40 }, { title: "탑승 장소", width: 30 },
+    ...types.map((t) => ({ title: `수량: ${t}`, width: 11 })), { title: "총 인원", width: 9 }, { title: "추가 옵션", width: 24 },
+    { title: "금액 (원)", width: 13, money: true }, { title: "결제 금액", width: 13 }, { title: "결제 정보", width: 26 },
+    { title: "이름", width: 18 }, { title: "이메일", width: 28 }, { title: "연락 방법", width: 11 }, { title: "연락처", width: 20 }, { title: "요청사항", width: 36 }, { title: "바우처 보낸 시각 (KST)", width: 19 },
+  ];
+  const data = rows.map((r) => {
+    const at = kst(r.created_at);
+    return [r.id, STATUS_KO[r.status] || r.status, at.slice(0, 10), at, r.date, r.time || "", r.product, r.option, r.pickup,
+      ...types.map((t) => r.counts[t] ?? 0), Number(r.people) || 0, r.addons || "", Number(r.total) || 0, r.pay_amount || "", r.pay_status || "",
+      r.name, r.email, r.channel, r.contact, r.notes || "", kst(r.voucher_at)];
+  });
+  const by = q.get("by") === "booked" ? "예약일" : "여행일";
+  const range = [q.get("from"), q.get("to")].filter((d) => DAY.test(d || "")).join("_") || "전체";
+  const name = `KTK-예약-${by}-${range}.xlsx`;
+  return new Response(xlsx("예약", cols, data), { headers: {
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "cache-control": "no-store",
+    "content-disposition": `attachment; filename="KTK-bookings.xlsx"; filename*=UTF-8''${encodeURIComponent(name)}` } });
+}
+
 export async function adminApi(req, env, url, defaults, V = {}) {
   const path = url.pathname.slice("/api/admin".length);
   if (path === "/login" && req.method === "POST") {
@@ -153,9 +208,12 @@ export async function adminApi(req, env, url, defaults, V = {}) {
     await env.DB.prepare("INSERT INTO stock (item, date, booked, cap) VALUES (?, ?, 0, ?) ON CONFLICT(item, date) DO UPDATE SET cap = excluded.cap").bind(f.item, f.date, cap).run();
     return json({ ok: true });
   }
-  if (path === "/bookings" && req.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, pay_status, pay_amount, voucher_at, voucher_err, created_at FROM bookings ORDER BY created_at DESC LIMIT 200").all();
-    return json({ rows: results });
+  if ((path === "/bookings" || path === "/bookings/export") && req.method === "GET") {
+    const rows = await findBookings(env, url.searchParams);
+    const names = {}; ((V.products ? await V.products(env) : defaults.products) || []).forEach((p) => { names[p.slug] = p.name; });
+    rows.forEach((r) => { Object.assign(r, splitOption(r)); r.product = names[r.item] || r.item; });
+    if (path === "/bookings") return json({ rows, more: rows.length >= LIMIT });
+    return exportXlsx(rows, url.searchParams);
   }
   // vouchers
   const pdf = (bytes, name) => new Response(bytes, { headers: { "content-type": "application/pdf", "content-disposition": `inline; filename="${name}.pdf"`, "cache-control": "no-store" } });
