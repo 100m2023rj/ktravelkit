@@ -169,7 +169,7 @@ async function book(req, env, origin) {
   const id = "KTK-" + today.replace(/-/g, "").slice(2) + "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
   const b = {
     id, option: o.name + (who ? ` (${who})` : "") + (P.slotNames && P.slotNames[time] ? ` · Pickup: ${P.slotNames[time]}` : ""), addons: adds.map((a) => `${a.name} (+${won(a.price)})`).join(", "), date, time, people, total,
-    name, email, channel: clean(f.channel, 20) || "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
+    name, email, channel: ["WhatsApp", "KakaoTalk", "LINE", "WeChat", "Email"].includes(f.channel) ? f.channel : "Email", contact: clean(f.contact, 80), notes: clean(f.notes, 1000),
   };
   const online = payOnline(env, P);
   await env.DB.prepare("INSERT INTO bookings (id, item, option_name, addons, date, time, people, total, name, email, channel, contact, notes, status, created_at, pay_status, hold_until, units, option_base, counts_json, pickup) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")

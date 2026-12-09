@@ -255,9 +255,9 @@
       if (dr) dr.style.display = "none"; if (pl) pl.style.display = "none";
       form.date.required = false; form.people.required = false;
       form.notes.placeholder = "e.g. flight number, allergies, special requests";
-      var ch = el("a", { class: "rq-change", href: "p-" + P.slug + ".html" }, "← Change date, " + (P.timeLabel ? P.timeLabel.toLowerCase() : "time") + " or tickets");
-      ch.onclick = function (e) { if (document.referrer.indexOf("p-" + P.slug) >= 0 && history.length > 1) { e.preventDefault(); history.back(); } };
-      $("#rq-item-when", root).parentNode.appendChild(ch);
+      var chg = el("a", { class: "rq-change", href: "p-" + P.slug + ".html" }, "← Change date, " + (P.timeLabel ? P.timeLabel.toLowerCase() : "time") + " or tickets");
+      chg.onclick = function (e) { if (document.referrer.indexOf("p-" + P.slug) >= 0 && history.length > 1) { e.preventDefault(); history.back(); } };
+      $("#rq-item-when", root).parentNode.appendChild(chg);
     } else {
       var pre = q.get("what"); if (pre) form.what.value = pre;
     }
@@ -343,8 +343,9 @@
           style: { layout: "vertical", shape: "pill", label: "pay" },
           onClick: function (d, actions) {
             err.hidden = true;
-            if (!form.reportValidity()) return actions.reject();
-            if (!form.contact.value && ch !== "Email") { form.contact.focus(); return actions.reject(); }
+            var say = function (m) { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: "center", behavior: "smooth" }); };
+            if (!form.reportValidity()) { say("Please fill in your name, email and contact details first."); return actions.reject(); }
+            if (!form.contact.value && ch !== "Email") { form.contact.focus(); say("Please add your " + ch + " number or ID so we can reach you."); return actions.reject(); }
             return actions.resolve();
           },
           createOrder: function () {
@@ -362,7 +363,7 @@
             if (bookingId) fetch("/api/pay-cancel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: bookingId, s: data.orderID }) });
             err.textContent = "Payment cancelled. Nothing was charged; you can try again."; err.hidden = false;
           },
-          onError: function (x) { err.textContent = (x && x.message) || "Something went wrong with PayPal. Please try again."; err.hidden = false; }
+          onError: function (x) { var m = (x && x.message) || ""; err.textContent = /popup|window/i.test(m) ? "Your browser blocked the PayPal window. Please allow pop-ups for ktravelkit.com and try again." : (m || "Something went wrong with PayPal. Please try again."); err.hidden = false; err.scrollIntoView({ block: "center", behavior: "smooth" }); }
         }).render(box);
       };
       document.head.appendChild(sc);
