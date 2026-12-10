@@ -1,5 +1,6 @@
 // HTML pieces the Worker writes into pages, from what the admin page saved. Mirrors the Python templates.
 import { cutoffText } from "./rules.js";
+import BIZ from "./business.json";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const won = (n) => "₩" + Number(n || 0).toLocaleString("en-US");
@@ -99,10 +100,7 @@ export function productJsonLd(p) {
     arrivalBusStop: { "@type": "BusStop", name: "Seoul" } });
   const crumb = CRUMB[p.cat];
   const graph = [
-    // Same values as BIZ / ORG_LD in src/build.py.
-    { "@type": "TravelAgency", "@id": ORG_ID, name: "K-Travel Kit", legalName: "케이트립시그니처", url: SITE + "/", email: "info@ktravelkit.com",
-      taxID: "751-52-00785", identifier: { "@type": "PropertyValue", propertyID: "Korean business registration number", value: "751-52-00785" },
-      areaServed: { "@type": "Country", name: "South Korea" }, availableLanguage: ["en"] },
+    orgLd(),
     product,
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
@@ -112,6 +110,17 @@ export function productJsonLd(p) {
   if ((x.faq || []).length) graph.push({ "@type": "FAQPage", "@id": url + "#faq",
     mainEntity: x.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+}
+
+// The business (src/worker/business.json, same source as the footer and homepage data in build.py).
+function orgLd() {
+  const o = { "@type": "TravelAgency", "@id": ORG_ID, name: BIZ.name, legalName: `${BIZ.legalName} (${BIZ.legalNameEn})`, alternateName: BIZ.legalNameEn,
+    url: SITE + "/", email: BIZ.email, taxID: BIZ.brn, foundingDate: BIZ.foundingDate,
+    identifier: { "@type": "PropertyValue", propertyID: "Korean business registration number", value: BIZ.brn },
+    address: { "@type": "PostalAddress", streetAddress: BIZ.streetAddress, addressLocality: BIZ.addressLocality, addressRegion: BIZ.addressRegion, addressCountry: BIZ.addressCountry },
+    areaServed: { "@type": "Country", name: "South Korea" }, availableLanguage: ["en"] };
+  if (BIZ.phone) o.telephone = BIZ.phone;
+  return o;
 }
 
 // Picture shown when the page is shared on KakaoTalk, WhatsApp, X…

@@ -11,12 +11,28 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
 sys.path.insert(0, SRC)
 
-# The business behind the site. Shown in every footer and in the structured data (src/worker/render.js uses the same values).
-BIZ = {"name": "K-Travel Kit", "legalName": "케이트립시그니처", "brn": "751-52-00785", "email": "info@ktravelkit.com"}
-ORG_LD = {"@type": "TravelAgency", "@id": "https://ktravelkit.com/#org", "name": BIZ["name"], "legalName": BIZ["legalName"],
-          "url": "https://ktravelkit.com/", "email": BIZ["email"], "taxID": BIZ["brn"],
-          "identifier": {"@type": "PropertyValue", "propertyID": "Korean business registration number", "value": BIZ["brn"]},
-          "areaServed": {"@type": "Country", "name": "South Korea"}, "availableLanguage": ["en"]}
+# The business behind the site (from the business registration certificate). Edit src/worker/business.json only:
+# the footer, the homepage structured data and the Worker's product structured data all read it.
+BIZ = json.load(open(os.path.join(os.path.dirname(__file__), "worker", "business.json"), encoding="utf-8"))
+def org_ld():
+    o = {"@type": "TravelAgency", "@id": "https://ktravelkit.com/#org", "name": BIZ["name"],
+         "legalName": f'{BIZ["legalName"]} ({BIZ["legalNameEn"]})', "alternateName": BIZ["legalNameEn"],
+         "url": "https://ktravelkit.com/", "email": BIZ["email"], "taxID": BIZ["brn"], "foundingDate": BIZ["foundingDate"],
+         "identifier": {"@type": "PropertyValue", "propertyID": "Korean business registration number", "value": BIZ["brn"]},
+         "address": {"@type": "PostalAddress", "streetAddress": BIZ["streetAddress"], "addressLocality": BIZ["addressLocality"],
+                     "addressRegion": BIZ["addressRegion"], "addressCountry": BIZ["addressCountry"]},
+         "areaServed": {"@type": "Country", "name": "South Korea"}, "availableLanguage": ["en"]}
+    if BIZ.get("phone"): o["telephone"] = BIZ["phone"]
+    return o
+ORG_LD = org_ld()
+def biz_footer():
+    parts = [f'{BIZ["legalNameEn"]} ({BIZ["legalName"]})', f'Representative: {BIZ["representative"]}',
+             f'Business registration no. {BIZ["brn"]}']
+    if BIZ.get("mailOrderNo"): parts.append(f'Mail-order business no. {BIZ["mailOrderNo"]}')
+    parts.append(f'Address: {BIZ["addressKo"]}')
+    if BIZ.get("phone"): parts.append(f'Tel. {BIZ["phone"]}')
+    parts.append(f'<a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>')
+    return " · ".join(parts)
 
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
@@ -104,7 +120,7 @@ def foot(lang):
 <nav>{nav}</nav>
 <p class="fine">Prices in ₩ show an approximate conversion (<span class="fx-rate nofx"></span>), updated daily. Your card or exchange rate will differ.</p>
 <p class="fine">{c['fine']}</p>
-<p class="fine">Operated by {BIZ["legalName"]} · Korean business registration no. {BIZ["brn"]} · <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></p>
+<p class="fine biz">{biz_footer()}</p>
 </div></footer>
 <script src="{c['asset']}fx.js" defer></script>
 """
