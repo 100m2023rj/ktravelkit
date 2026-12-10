@@ -42,3 +42,12 @@ Pushing to `main` auto-deploys to ktravelkit.com via Cloudflare Workers Builds.
   `checkout.session.expired`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`.
 - Flow: /api/book holds the stock and returns a Checkout URL (KRW, 30-minute hold) → paid webhook sets status `paid`
   and emails the owner → expired / cancelled releases the stock. Products can opt out (`payNow: false`) in /admin.
+
+## Search engine pings (IndexNow)
+
+- `https://ktravelkit.com/api/indexnow` sends every sitemap URL to IndexNow (api.indexnow.org, Naver, Yandex, Bing).
+  Engines share submissions, so one `200`/`202` is enough (`"accepted": true`).
+- Bing usually answers `429` to this call: the Worker runs on Cloudflare's shared IPs and other sites use up Bing's per-IP quota.
+  It is not about this site. To send to Bing directly, open this in a normal browser (your own IP), one URL at a time:
+  `https://www.bing.com/indexnow?url=<page URL>&key=cd183977b2674659b8e9ef535561d46f`
+  or submit in Bing Webmaster Tools → URL Submission.

@@ -329,12 +329,19 @@ export default {
       const sm = await (await env.ASSETS.fetch(new Request(url.origin + "/sitemap.xml"))).text();
       const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
       const body = JSON.stringify({ host: "ktravelkit.com", key: INDEXNOW_KEY, keyLocation: `https://ktravelkit.com/${INDEXNOW_KEY}.txt`, urlList });
+      // IndexNow engines share submissions with each other, so one accepted call reaches Bing too.
+      // Bing answers 429 to Cloudflare Workers' shared IPs (other sites use up the per-IP quota), so a Bing 429 from here
+      // is not about this site. To reach Bing directly, submit from a normal connection (see README) or Bing Webmaster Tools.
       const out = {};
-      for (const ep of ["https://searchadvisor.naver.com/indexnow", "https://yandex.com/indexnow", "https://www.bing.com/indexnow"]) {
-        try { const r = await fetch(ep, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body }); out[ep] = r.status; }
-        catch (e) { out[ep] = String(e).slice(0, 80); }
+      for (const ep of ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow", "https://yandex.com/indexnow", "https://www.bing.com/indexnow"]) {
+        try {
+          const r = await fetch(ep, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+          out[ep] = r.ok ? r.status : `${r.status} ${(await r.text()).replace(/\s+/g, " ").slice(0, 120)}`;
+        } catch (e) { out[ep] = String(e).slice(0, 80); }
       }
-      return json({ submitted: urlList.length, results: out });
+      const accepted = Object.values(out).some((v) => v === 200 || v === 202);
+      return json({ submitted: urlList.length, accepted, results: out,
+        note: accepted ? "Accepted by at least one IndexNow engine; engines share submissions." : "No engine accepted; retry later." });
     }
     if (path === "/api/config") {
       const pv = provider(env), out = { payOnline: !!pv, provider: pv };
