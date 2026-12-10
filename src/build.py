@@ -11,6 +11,13 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
 sys.path.insert(0, SRC)
 
+# The business behind the site. Shown in every footer and in the structured data (src/worker/render.js uses the same values).
+BIZ = {"name": "K-Travel Kit", "legalName": "케이트립시그니처", "brn": "751-52-00785", "email": "info@ktravelkit.com"}
+ORG_LD = {"@type": "TravelAgency", "@id": "https://ktravelkit.com/#org", "name": BIZ["name"], "legalName": BIZ["legalName"],
+          "url": "https://ktravelkit.com/", "email": BIZ["email"], "taxID": BIZ["brn"],
+          "identifier": {"@type": "PropertyValue", "propertyID": "Korean business registration number", "value": BIZ["brn"]},
+          "areaServed": {"@type": "Country", "name": "South Korea"}, "availableLanguage": ["en"]}
+
 L = {
   "en": dict(dir="", asset="", module="content_en", locale="en_US", html_lang="en",
              nav=[("destinations", "Destinations"), ("interests", "Interests"), ("plan-a-trip", "Plan a trip"), ("whats-on", "What's on"), ("last-minute-deals", "Deals"), ("emergency", "SOS")],
@@ -30,6 +37,10 @@ def head(p, lang):
         ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in p["faq"]]},
              ensure_ascii=False) + "</script>\n"
+    if p["slug"] == "index":
+        ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [ORG_LD,
+              {"@type": "WebSite", "@id": "https://ktravelkit.com/#website", "name": BIZ["name"], "url": "https://ktravelkit.com/", "publisher": {"@id": ORG_LD["@id"]}}]},
+              ensure_ascii=False) + "</script>\n"
     nav = "".join(f'<a href="{s}.html"' + (' aria-current="page"' if s == p["slug"] else "") + (' class="sos"' if s == "emergency" else "") + f">{n}</a>" for s, n in c["nav"])
     return f"""<!DOCTYPE html>
 <html lang="{c['html_lang']}">
@@ -93,6 +104,7 @@ def foot(lang):
 <nav>{nav}</nav>
 <p class="fine">Prices in ₩ show an approximate conversion (<span class="fx-rate nofx"></span>), updated daily. Your card or exchange rate will differ.</p>
 <p class="fine">{c['fine']}</p>
+<p class="fine">Operated by {BIZ["legalName"]} · Korean business registration no. {BIZ["brn"]} · <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a></p>
 </div></footer>
 <script src="{c['asset']}fx.js" defer></script>
 """

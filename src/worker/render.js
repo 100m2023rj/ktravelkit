@@ -99,7 +99,9 @@ export function productJsonLd(p) {
     arrivalBusStop: { "@type": "BusStop", name: "Seoul" } });
   const crumb = CRUMB[p.cat];
   const graph = [
-    { "@type": "TravelAgency", "@id": ORG_ID, name: "K-Travel Kit", url: SITE + "/", email: "info@ktravelkit.com",
+    // Same values as BIZ / ORG_LD in src/build.py.
+    { "@type": "TravelAgency", "@id": ORG_ID, name: "K-Travel Kit", legalName: "케이트립시그니처", url: SITE + "/", email: "info@ktravelkit.com",
+      taxID: "751-52-00785", identifier: { "@type": "PropertyValue", propertyID: "Korean business registration number", value: "751-52-00785" },
       areaServed: { "@type": "Country", name: "South Korea" }, availableLanguage: ["en"] },
     product,
     { "@type": "BreadcrumbList", itemListElement: [
