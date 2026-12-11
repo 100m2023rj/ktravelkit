@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 10, 2026"
+CHECKED = "Last checked: December 11, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -151,6 +151,7 @@ EVENTS = [
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
+  {"start": "2026-12-31", "end": "2026-12-31", "name": "Lotte World Tower New Year countdown and fireworks", "where": "Lotte World Tower and Seokchon Lake, Jamsil", "type": "festival", "price": "Free to watch outside", "note": "Fireworks over Seokchon Lake's east side start a few minutes before midnight, then the tower counts down to 2027 with fireworks and lasers until about 00:10. The tower, mall and parts of the lake path are closed to the public during the show, so watch from the lake's west side or the Olympic-ro area and leave plenty of time to get home: Jamsil Station gets extremely crowded. In Myeongdong, Lotte Department Store also plans a countdown on its new media facade.", "link": "winter.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "New Year's Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Sunrise spots on the east coast fill up the night before.", "link": "winter.html"},
   {"start": "2027-01-09", "end": "2027-01-31", "name": "Hwacheon Sancheoneo Ice Festival", "where": "Hwacheon, Gangwon-do", "type": "festival", "price": "Paid programs", "note": "Fish through holes in a frozen river, then grill your catch. Day tours run from Seoul.", "link": "tours.html"},
   {"start": "2027-01-16", "end": "2027-02-14", "name": "Cheorwon Hantan River ice trekking", "where": "Cheorwon, Gangwon-do", "type": "festival", "price": "Free", "note": "Walk on the frozen river between basalt cliffs. Conditions depend on the ice.", "link": "winter.html"},
