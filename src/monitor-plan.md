@@ -154,3 +154,9 @@ C. 제휴 프로그램: 신규 사이트도 받는 경로 조사(예: Travelpayo
 - 구글 색인 요청(5-1) 성공 10건 — 내장 브라우저 연결됨: seoul-palaces, incheon-layover, busan, jeju(미등록 상태였음), destinations, seoul-neighborhoods, interests, plan-a-trip, index(/), whats-on. 모두 '색인 생성 요청됨'. 서치콘솔 개요: 최근 웹 검색 클릭 7회.
 - 방문자(12/12 KST, 봇 제외): ① 우리 작업 0 ② 홈 한 장 미확인 접속 1(미국 PC 엣지) ③ 두 페이지 이상 본 외부 방문자 1명 = 영국, 휴대폰, 구글 검색으로 홈 → 제주 페이지 이동(첫 실제 검색 손님으로 보임) ④ 실제 예약 0.
 - 다음 점검: #15 Creatrip 재점검, #16 visitseoul.net. 보강 후보: K-POP 공연 예매, 서울 근교 겨울 축제, 어비계곡, 퍼스널컬러, 무슬림 친화 여행, 제주 렌터카, SES, 관광택시 앱. 다음 색인 우선순위: seoul, kfood, before-you-go, korea-passes, winter, faq, last-minute-deals, p-seoul-private-car-charter, p-nami-island-shuttle, money-in-korea.
+- 2026-12-14: #15 Creatrip 재점검(검색 결과 기준). 최근 글: 입국 경로(무비자·K-ETA·C-3-9), 12월 가이드, 짐 보관, 피부과, 환전, 택시, 한복 대여 비교. 오류 발견(그쪽): 12/12경 글에서 K-ETA 한시 면제를 '2026.12.31까지'로 안내 — 법무부 11/23 발표로 2027.12.31까지 연장(외교부·VISITKOREA·korea.net 확인). 우리 사이트는 이미 2027.12.31로 정확 → 변경 없음(우리 강점).
+- 인스타(12/14): 서울호랭이(명동 팥 디저트, 12/12 오픈), 김포 자투라, 남양주 크리스마스 카페, 월미도 불꽃축제 추진(2027.10.21 목표, 미확정), 리센느 콘서트(2027.2.19~21 올림픽홀, 쿠팡플레이 단독), 김밥 맛집 9곳. 반영 없음(미확정·국내용). K-POP 공연 예매 가이드 작성 시 '쿠팡플레이 단독 예매' 사례 참고. 마지막 게시물: seoultravel 2026-12-14T01:00Z / samdori 2026-12-13T08:22Z.
+- 제휴 업체: 르픽 청담, Creatrip 환전 추가 = 46행. 호텔배송(B): 변동 없음.
+- 구글 색인 요청: 내장 브라우저 도구 없음(PC 앱 꺼짐) → 건너뜀.
+- 방문자(12/13 KST, 봇 제외): ① 우리 작업 0 ② 홈 한 장 미확인 1(미국 PC 엣지 — 3일째 같은 패턴, 봇 의심) ③ 두 페이지 이상 외부 0 ④ 실제 예약 0.
+- 다음 점검: #16 visitseoul.net. 다음 색인 우선순위: seoul, kfood, before-you-go, korea-passes, winter, faq, last-minute-deals, p-seoul-private-car-charter, p-nami-island-shuttle, money-in-korea.
