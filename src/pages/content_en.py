@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 13, 2026"
+CHECKED = "Last checked: December 15, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -138,7 +138,7 @@ apply();}})();</script>
 # start/end ISO dates (Korea time). type: festival | holiday | sale | seasonal
 SEASON_LABEL = "December 2026 – February 2027"
 EVENTS = [
-  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates.", "link": "winter.html"},
+  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates. The Gwanghwamun Square light show and Santa-village Christmas market close earlier, on January 10.", "link": "winter.html"},
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "₩1,000 per session", "note": "Skates and helmet included. Open Sun–Thu 10:00–21:30 and Fri–Sat until 00:30; on December 24 and 31 it stays open until 01:00. Half the tickets are sold online (Naver booking, Korean only), half at the rink, and they go fast at weekends. Bring a ₩500 coin for the lockers and gloves (sold on site for cash).", "link": "activities.html"},
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route. Opening weekend was packed, especially around the Pokémon tree; go on a weekday evening or after 21:00 if you can.", "link": "winter.html"},
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
@@ -332,6 +332,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="ski-korea.html"><span>⛷️</span><b>Skiing</b><small>2026–27 opening dates, resorts near Seoul and ski buses</small></a>
 <a class="hub-card" href="tours.html"><span>🚌</span><b>Day tours</b><small>Nami Island, DMZ, ski days, and when a private tour is worth it</small></a>
 <a class="hub-card" href="activities.html"><span>⛷️</span><b>Activities</b><small>Ice fishing, cooking and K-pop classes, temple stays</small></a>
+<a class="hub-card" href="kpop-concert-tickets.html"><span>🎤</span><b>K-pop concert tickets</b><small>Which site, presales, passport pickup</small></a>
 <a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, K-Tour, Korail &amp; Climate Card compared</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
@@ -916,7 +917,7 @@ ACTIVITIES = head("Hands-On Korea Experiences", "Ski days, ice fishing, cooking 
 <h2>Year-round experiences</h2>
 <ul>
 <li><b>Cooking classes.</b> Learn bibimbap, kimchi or Korean BBQ, often with a market visit.</li>
-<li><b>K-pop dance classes.</b> Learn one choreography in about an hour. Some studios film a video for you to take home.</li>
+<li><b>K-pop dance classes.</b> Learn one choreography in about an hour. Some studios film a video for you to take home. Going to a concert? See <a href="kpop-concert-tickets.html">how to get K-pop tickets</a>.</li>
 <li><b>Hanbok and photo shoots.</b> Rent hanbok near the palaces, or book a studio shoot.</li>
 <li><b>Temple stay.</b> A night at a Buddhist temple with meditation and a temple meal. Book well ahead.</li>
 <li><b>Jjimjilbang.</b> A Korean spa and sauna, and the cheapest "activity" in Seoul. See <a href="massage-spa.html">Massage &amp; spa</a>.</li>
@@ -2497,3 +2498,63 @@ PAGES.insert([p["slug"] for p in PAGES].index("incheon-airport-to-seoul")+1, {"s
   "title": "Incheon Layover Guide 2026: Free Transit Tour, Can You Leave the Airport, Seoul in 8 Hours | K-Travel Kit",
   "desc": "What to do on a layover at Incheon Airport: whether you need a K-ETA, the free Transit Tour for layovers up to 24 hours, how long a trip to Seoul takes, and airside options.",
   "body": LAYOVER, "faq": LAYOVER_FAQ, "sources": LAYOVER_SRC})
+
+# ── K-pop concert tickets (added 2026-12-15) ──
+KPOP_TIX = head("How to get K-pop concert tickets in Korea as a foreigner", "Which site sells which show, how fan-club presales work, what you need on the day, and why buying from resellers is now riskier than ever.") + facts(
+    ("Main sites", "NOL World, YES24, Melon, Ticketlink", "all have foreign-visitor versions"),
+    ("Typical price", "₩120,000–160,000", "for most arena shows"),
+    ("On the day", "Passport", "name must match the booking"),
+    ("Resale", "Illegal above face value", "tickets can be cancelled")) + _toc([("which","Which site"),("steps","Step by step"),("day","On the day"),("resale","Resale and scams"),("other","No ticket?")]) + """
+<section class="body">
+<h2 id="which">Which site sells your show?</h2>
+<p>Every concert announcement names its official ticket seller, and only that seller has tickets. Check the artist's or agency's notice first, then go to that site. These are the ones with foreign-visitor versions:</p>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Typical shows</th><th>Notes</th></tr></thead><tbody>
+<tr><td><b>NOL World</b> (formerly Interpark Global)</td><td>Big concerts, musicals, festivals</td><td>The most common English route. Sign up with email; a Korean phone number is not needed.</td></tr>
+<tr><td><b>YES24 Ticket</b> (global page)</td><td>Concerts and fan meetings; many fan-club presales</td><td>The English page sometimes lists shows later than the Korean one.</td></tr>
+<tr><td><b>Melon Ticket Global</b></td><td>Small and mid-sized concerts, festivals</td><td>Run by Kakao Entertainment. Foreign sales depend on the show.</td></tr>
+<tr><td><b>Ticketlink</b> (global)</td><td>Some fan meetings and showcases; mostly sports</td><td>Search may need the show's Korean name.</td></tr>
+<tr><td><b>Weverse / exclusive sellers</b></td><td>Fan-club presales for some agencies; one-off exclusives</td><td>Some tours sell only through one platform, for example a streaming app. The announcement will say so.</td></tr>
+</tbody></table></div>
+
+<h2 id="steps">Step by step</h2>
+<ol>
+<li><b>Find the sale times.</b> Note the date and time in Korea time (KST), which sale it is (fan-club presale or general) and the seller.</li>
+<li><b>Make your account days before.</b> Use the name exactly as it is on your passport, and check that your card works on the site.</li>
+<li><b>Fan-club presale:</b> for big groups, most seats go in a presale for paid fan-club members, so join the official fan club well before the sale if you are serious.</li>
+<li><b>Sale time:</b> log in 10 minutes early and open the show page (bookmark it). You will usually join a waiting queue; don't refresh. Popular shows can sell out in under a minute.</li>
+<li><b>Pay and save the confirmation.</b> Foreign Visa or Mastercard usually works on the global sites; payment options vary by show.</li>
+</ol>
+
+<h2 id="day">On the day</h2>
+<ul>
+<li>Most foreign-visitor tickets are collected at the venue box office with your <b>passport</b> and booking number. Some shows check ID again at the gate.</li>
+<li>Arrive early: merchandise queues at big venues can take hours, and some venues have no bag storage.</li>
+<li>Seoul's main arenas are KSPO Dome and Olympic Hall at Olympic Park (Line 5 or 9, Olympic Park Station), and Gocheok Sky Dome (Line 1, Guil Station).</li>
+</ul>
+
+<h2 id="resale">Resale and scams</h2>
+<p>Korea has tightened its law on ticket touting. Since March 2024, reselling tickets bought with macro bots has been a crime, and amendments in force from August 28, 2026 widened the ban beyond bots, with penalties of up to 50 times the profit and rewards for people who report sellers. Agencies also cancel tickets they find being resold. In practice: tickets bought from strangers on social media are often cancelled or fake, and you may be refused at the door because the name does not match your ID. Only buy through the official seller or its official resale or transfer system, if the show has one.</p>
+
+<h2 id="other">No ticket? Other ways to see K-pop</h2>
+<ul>
+<li>Weekly music shows (recorded TV broadcasts) sometimes let foreign fans in through fan-club or tour-agency programmes.</li>
+<li>Free and cheap showcases and street events, such as the Sinchon K-pop show for rising groups.</li>
+<li>K-pop dance classes, where you learn one routine in an afternoon. <a href="activities.html">Activities</a></li>
+<li>Agency buildings, cafés and pop-up stores in Seongsu and Hongdae. <a href="seoul-neighborhoods.html">Seoul neighbourhoods</a></li>
+</ul>
+<p>See also: <a href="whats-on.html">What's on</a> · <a href="interests.html">Interests</a> · <a href="money-in-korea.html">Money in Korea</a></p>
+</section>
+"""
+KPOP_TIX_FAQ = [
+  ("Can foreigners buy K-pop concert tickets in Korea?", "Yes. NOL World, YES24 Ticket, Melon Ticket Global and Ticketlink all sell to foreign visitors in English, with sign-up by email and payment by foreign card. Check which of them sells your show."),
+  ("How much are K-pop concert tickets in Korea?", "Most arena concerts cost around ₩120,000–160,000, and the price is often the same for most seat areas."),
+  ("Do I need a Korean phone number?", "Not for NOL World's global site, which uses email sign-up. Some other sites or shows may ask for one; the global versions are built to avoid it."),
+  ("Is it safe to buy resale tickets?", "No. Reselling above face value is illegal in Korea, the penalties were widened in August 2026, and agencies cancel tickets they find being resold. You may also be refused entry if the name doesn't match your passport."),
+]
+KPOP_TIX_SRC = [("Korea JoongAng Daily: How to buy K-pop concert tickets for Korea", "https://www.koreajoongangdaily.com/entertainment/how-to-buy-k-pop-concert-tickets-for-korea/12436741"),
+  ("Ministry of Culture, Sports and Tourism: amended Performance Act on ticket touting (Korean)", "https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=20924"),
+  ("Law Times: 2026 amendments to the Performance Act (Korean)", "https://www.lawtimes.co.kr/news/articleView.html?idxno=226977")]
+PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "kpop-concert-tickets",
+  "title": "How to Get K-pop Concert Tickets in Korea (2026–27): Sites, Presales, Pickup | K-Travel Kit",
+  "desc": "Buy K-pop concert tickets in Korea as a foreigner: NOL World, YES24, Melon and Ticketlink compared, fan-club presales, passport pickup, and Korea's 2026 anti-scalping law.",
+  "body": KPOP_TIX, "faq": KPOP_TIX_FAQ, "sources": KPOP_TIX_SRC})
