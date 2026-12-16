@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 15, 2026"
+CHECKED = "Last checked: December 16, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -147,14 +147,15 @@ EVENTS = [
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines. The welcome centre is on the ground floor of Noon Square in Myeongdong (11:00–20:00 daily), with event info, lucky draws and receipt rewards.", "link": "save-money.html"},
   {"start": "2026-12-11", "end": "2027-02-09", "name": "Seoul City Hall Sky Observatory, open every evening", "where": "Seoul City Hall, 8F–9F (City Hall Stn, Lines 1 & 2)", "type": "seasonal", "price": "Free, no booking", "note": "The free viewing floors at the top of City Hall look over Deoksugung Palace, Seoul Plaza's ice rink and Sejong-daero. For the winter they stay open late every day: Mon–Thu until 21:00, Fri–Sat until 22:00, and Sundays 10:00–21:00. On December 24 and 31 they stay open until midnight.", "link": "seoul.html"},
-  {"start": "2026-12-18", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Can close for bad weather or fine-dust alerts. Other Seoul sledding hills open later in December, including Yangjae Stream (from Dec 12) and Seoul Leisure Park Children's Hall (from Dec 19).", "link": "winter.html"},
+  {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Warm weather has delayed the snow: the Ttukseom and Yeouido hills were due on Dec 18 but are now reported to open around Dec 24, and the Children's Hall hill has moved from Dec 19 to about Dec 24 too (Korean press, Dec 15). Check the Hangang Parks notice before you go. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Lotte World Tower New Year countdown and fireworks", "where": "Lotte World Tower and Seokchon Lake, Jamsil", "type": "festival", "price": "Free to watch outside", "note": "Fireworks over Seokchon Lake's east side start a few minutes before midnight, then the tower counts down to 2027 with fireworks and lasers until about 00:10. The tower, mall and parts of the lake path are closed to the public during the show, so watch from the lake's west side or the Olympic-ro area and leave plenty of time to get home: Jamsil Station gets extremely crowded. In Myeongdong, Lotte Department Store also plans a countdown on its new media facade.", "link": "winter.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "New Year's Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Sunrise spots on the east coast fill up the night before.", "link": "winter.html"},
   {"start": "2027-01-09", "end": "2027-01-31", "name": "Hwacheon Sancheoneo Ice Festival", "where": "Hwacheon, Gangwon-do", "type": "festival", "price": "Paid programs", "note": "Fish through holes in a frozen river, then grill your catch. Day tours run from Seoul.", "link": "tours.html"},
-  {"start": "2027-01-16", "end": "2027-02-14", "name": "Cheorwon Hantan River ice trekking", "where": "Cheorwon, Gangwon-do", "type": "festival", "price": "Free", "note": "Walk on the frozen river between basalt cliffs. Conditions depend on the ice.", "link": "winter.html"},
+  {"start": "2027-01-01", "end": "2027-01-31", "name": "Pyeongchang Trout Festival", "where": "Jinbu, Pyeongchang, Gangwon-do (Odaecheon stream)", "type": "festival", "price": "Paid; last year ice fishing was ₩25,000", "note": "Ice fishing, heated tent fishing and catching trout by hand, plus sledding. Tent fishing is booked online (bookings opened Dec 15); the rest is sold at the gate, 09:00–17:00. <a href=\"ice-fishing-festivals.html\">How to go</a>", "link": "ice-fishing-festivals.html"},
+  {"start": "2027-01-16", "end": "2027-02-14", "name": "Cheorwon Hantan River ice trekking", "where": "Cheorwon, Gangwon-do", "type": "festival", "price": "About ₩10,000 (last year; half returned as a local voucher)", "note": "Walk on the frozen river between basalt cliffs. Dates are as listed by Visit Korea; the organiser may shorten them if the ice is thin. <a href=\"ice-fishing-festivals.html\">Winter festivals guide</a>", "link": "winter.html"},
   {"start": "2027-02-06", "end": "2027-02-09", "name": "Seollal (Lunar New Year)", "where": "Nationwide", "type": "holiday", "price": "", "note": "The biggest holiday of the year (main day Feb 7). Some shops and restaurants close, and trains sell out.", "link": "winter.html"},
 ]
 TYPE_LABEL = {"exhibition": "Exhibition", "festival": "Festival", "holiday": "Holiday", "sale": "Sale", "seasonal": "Seasonal"}
@@ -490,7 +491,7 @@ WINTER = head("Korea in Winter", "December to February is cold, bright and cheap
 
 <h2>Best winter experiences</h2>
 <h3>Ice festivals</h3>
-<p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go.</p>
+<p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go. <a href="ice-fishing-festivals.html">Compare the ice festivals</a></p>
 <h3>Skiing and snowboarding</h3>
 <p><a href="ski-korea.html">Full ski guide: 2026–27 opening dates, resorts near Seoul and shuttles →</a></p>
 <p>Resorts in Gangwon and Gyeonggi run from roughly December to early March, depending on snow. Day trips with shuttle, lift pass and rental bundled together are popular with first-timers. See <a href="tours.html">Tours</a>.</p>
@@ -910,7 +911,7 @@ ACTIVITIES = head("Hands-On Korea Experiences", "Ski days, ice fishing, cooking 
 <h2>Winter favorites</h2>
 <ul>
 <li><b>Skiing and snowboarding.</b> Resorts in Gangwon-do and Gyeonggi-do are an easy day trip. <a href="ski-korea.html">Ski guide →</a> Packages bundle a shuttle, lift pass and rental, and you don't need your own gear. See <a href="winter.html">Winter 2026–27</a>.</li>
-<li><b>Ice fishing.</b> At the Hwacheon Sancheoneo Ice Festival (Jan 9–31, 2027) you fish through holes in a frozen river. Day tours from Seoul handle the transport.</li>
+<li><b>Ice fishing.</b> At the Hwacheon Sancheoneo Ice Festival (Jan 9–31, 2027) you fish through holes in a frozen river. Day tours from Seoul handle the transport. Compare Hwacheon, Pyeongchang and Cheorwon in our <a href="ice-fishing-festivals.html">winter festivals guide</a>.</li>
 <li><b>Ice skating.</b> The outdoor rink at Seoul Plaza opens in winter and is cheap.</li>
 </ul>
 
@@ -2558,3 +2559,62 @@ PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "kpop-co
   "title": "How to Get K-pop Concert Tickets in Korea (2026–27): Sites, Presales, Pickup | K-Travel Kit",
   "desc": "Buy K-pop concert tickets in Korea as a foreigner: NOL World, YES24, Melon and Ticketlink compared, fan-club presales, passport pickup, and Korea's 2026 anti-scalping law.",
   "body": KPOP_TIX, "faq": KPOP_TIX_FAQ, "sources": KPOP_TIX_SRC})
+
+# ── Ice fishing festivals (added 2026-12-16) ──
+ICEFEST = head("Korea's winter ice festivals 2027: Hwacheon, Pyeongchang and Cheorwon", "Fish for trout through the ice, grill your catch, then walk a frozen river gorge. How the three big Gangwon festivals compare and how to get there from Seoul.") + facts(
+    ("Pyeongchang Trout", "Jan 1 – 31, 2027", "opens first"),
+    ("Hwacheon Sancheoneo", "Jan 9 – 31, 2027", "biggest; zone for foreigners"),
+    ("Cheorwon ice trekking", "mid-Jan – mid-Feb", "a walk, not fishing"),
+    ("Hours", "About 09:00–17:00", "tickets stop an hour earlier")) + _toc([("compare","Which one"),("hwacheon","Hwacheon"),("pyeongchang","Pyeongchang"),("cheorwon","Cheorwon"),("go","Getting there"),("tips","What to bring")]) + """
+<section class="body">
+<h2 id="compare">Which festival?</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Hwacheon Sancheoneo</th><th>Pyeongchang Trout</th><th>Cheorwon Hantan River</th></tr></thead><tbody>
+<tr><td>2027 dates</td><td>Jan 9 – 31</td><td>Jan 1 – 31</td><td>Mid-January to mid-February (check)</td></tr>
+<tr><td>What you do</td><td>Ice fishing, catching fish by hand, sledding, a huge indoor ice-sculpture hall</td><td>Ice fishing, heated tent fishing, catching fish by hand, sledding</td><td>Walk on the frozen river between basalt cliffs and waterfalls</td></tr>
+<tr><td>For foreign visitors</td><td>A separate fishing area and rest area for foreigners; a Muslim prayer room on site in 2026</td><td>Tent fishing can be booked online in advance</td><td>Easy to do on your own; no gear needed</td></tr>
+<tr><td>Price guide</td><td>2027 fees not yet final; the county plans to raise the adult fishing fee from ₩15,000 to around ₩25,000</td><td>Last year ice fishing was ₩25,000 (children ₩20,000); children under school age free</td><td>About ₩10,000 last year, half returned as a local voucher</td></tr>
+<tr><td>From Seoul</td><td>About 2 hours</td><td>About 2.5 hours (Jinbu, near KTX Jinbu Station)</td><td>About 1.5–2 hours</td></tr>
+</tbody></table></div>
+<p>Pick <b>Hwacheon</b> for the full festival experience, <b>Pyeongchang</b> if you are there over New Year or want a heated tent, and <b>Cheorwon</b> if you'd rather walk than fish.</p>
+
+<h2 id="hwacheon">Hwacheon Sancheoneo Ice Festival</h2>
+<p>Korea's largest winter festival, held on the frozen Hwacheon stream in Gangwon-do. You drop a line through a hole in the ice for mountain trout (<i>sancheoneo</i>), then take your catch to the grilling stalls nearby. Children and adults can also wade in to catch fish by hand, and there is a long sledding run across the stream. Fishing runs from about 09:00 to 18:00, with night fishing until 21:00 on some days. Part of the fishing fee comes back as local vouchers you can spend in town. Foreign visitors get their own fishing area, which is usually less crowded than the main field.</p>
+
+<h2 id="pyeongchang">Pyeongchang Trout Festival</h2>
+<p>Held on the Odaecheon stream in Jinbu, in the same county as the 2018 Winter Olympics. It has open-ice fishing, heated tent fishing, catching trout by hand, and snow and ice play areas. Tent fishing sells out, so book it online; bookings for 2027 opened on December 15. Everything else is sold at the ticket office on the day (09:00–17:00, last tickets 16:00). Jinbu is a KTX stop on the Seoul–Gangneung line, so you can combine it with a ski day or Gangneung. See <a href="ski-korea.html">ski resorts</a>.</p>
+
+<h2 id="cheorwon">Cheorwon Hantan River Ice Trekking</h2>
+<p>Not a fishing festival: you walk a marked route on the frozen Hantan River, past basalt columns and the Jiktang waterfall, in a UNESCO Global Geopark near the border. The route is split into two sections of about 4 km and 3.5 km. Visit Korea lists 2027 dates of January 16 – February 14, but in 2026 the festival ran for only nine days, so check the organiser (Cheorwon Culture Foundation) before you go.</p>
+
+<h2 id="go">Getting there from Seoul</h2>
+<ul>
+<li><b>Day tours</b> are the easiest option: hotel or subway pickup, transport, and often the fishing ticket and gear included. <a href="tours.html">Compare tours</a></li>
+<li><b>Hwacheon by bus:</b> intercity buses run from Dong Seoul Bus Terminal to Hwacheon; the festival site is a short walk from the terminal.</li>
+<li><b>Pyeongchang by KTX:</b> Seoul or Cheongnyangni to Jinbu (Odaesan) Station, then a short taxi ride.</li>
+<li><b>Cheorwon by bus:</b> buses run from Dong Seoul to Cheorwon (Dongsong); festival shuttles connect to the trail.</li>
+</ul>
+
+<h2 id="tips">What to bring</h2>
+<ul>
+<li>Waterproof boots or shoe covers, thick socks and gloves. You sit or stand on ice for hours, so the cold comes up from below. Hand warmers help. See <a href="what-to-wear.html">what to wear in winter</a>.</li>
+<li>Cash or a T-money card for food stalls, and your passport for any foreigner discount.</li>
+<li>Fishing gear is sold or rented on site; you don't need your own.</li>
+<li>Festivals can close sections or change dates if the ice is too thin. Check the official notice 1–3 days before you go.</li>
+</ul>
+<p>See also: <a href="whats-on.html">What's on</a> · <a href="winter.html">Korea in winter</a> · <a href="activities.html">Activities</a></p>
+</section>
+"""
+ICEFEST_FAQ = [
+  ("When is the Hwacheon ice festival in 2027?", "January 9 to 31, 2027, in Hwacheon, Gangwon-do. 2027 prices and programmes are still being finalised."),
+  ("When is the Pyeongchang Trout Festival 2027?", "January 1 to 31, 2027, on the Odaecheon stream in Jinbu, Pyeongchang."),
+  ("Can foreigners do ice fishing in Korea?", "Yes. The Hwacheon festival has a separate fishing area for foreign visitors, gear is sold or rented on site, and many day tours from Seoul include transport and tickets."),
+  ("Is ice fishing in Korea safe?", "The festivals check the ice thickness every day and close areas if it is too thin. Stay inside the marked zones and follow staff instructions."),
+]
+ICEFEST_SRC = [("Visit Korea: Hwacheon Sancheoneo Ice Festival", "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_2_1.jsp?cid=507599"),
+  ("Segye Ilbo: Pyeongchang Trout Festival 2027 dates (Korean)", "https://www.segye.com/newsView/20261128503335"),
+  ("MTN: Hwacheon festival fee change and foreign-visitor facilities (Korean)", "https://news.mtn.co.kr/article/2026120115002941138"),
+  ("Visit Korea: Cheorwon Hantan River Ice Trekking (Korean)", "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1882134")]
+PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "ice-fishing-festivals",
+  "title": "Korea Ice Fishing Festivals 2027: Hwacheon, Pyeongchang Trout & Cheorwon | K-Travel Kit",
+  "desc": "Hwacheon Sancheoneo (Jan 9–31, 2027), Pyeongchang Trout (Jan 1–31) and Cheorwon ice trekking compared: what you do, prices, foreigner zones and how to get there from Seoul.",
+  "body": ICEFEST, "faq": ICEFEST_FAQ, "sources": ICEFEST_SRC})
