@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 16, 2026"
+CHECKED = "Last checked: December 17, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -138,6 +138,7 @@ apply();}})();</script>
 # start/end ISO dates (Korea time). type: festival | holiday | sale | seasonal
 SEASON_LABEL = "December 2026 – February 2027"
 EVENTS = [
+  {"start": "2026-12-09", "end": "2026-12-31", "name": "Year-end late-night transport in Seoul", "where": "Myeongdong, Hongdae, Gangnam and other nightlife areas", "type": "seasonal", "price": "Normal fares", "note": "For the December party season the city adds about 1,000 extra taxis at night and keeps some bus routes through busy areas running until about 1 a.m. Staffed temporary taxi ranks run at Seoul, Yongsan, Gangnam and Suseo stations on Dec 11, 17, 18 and 24. Night taxi fares are 20–40% higher. <a href=\"getting-around-korea.html\">Getting around</a>", "link": "getting-around-korea.html"},
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates. The Gwanghwamun Square light show and Santa-village Christmas market close earlier, on January 10.", "link": "winter.html"},
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "₩1,000 per session", "note": "Skates and helmet included. Open Sun–Thu 10:00–21:30 and Fri–Sat until 00:30; on December 24 and 31 it stays open until 01:00. Half the tickets are sold online (Naver booking, Korean only), half at the rink, and they go fast at weekends. Bring a ₩500 coin for the lockers and gloves (sold on site for cash).", "link": "activities.html"},
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route. Opening weekend was packed, especially around the Pokémon tree; go on a weekday evening or after 21:00 if you can.", "link": "winter.html"},
@@ -336,6 +337,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="kpop-concert-tickets.html"><span>🎤</span><b>K-pop concert tickets</b><small>Which site, presales, passport pickup</small></a>
 <a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, K-Tour, Korail &amp; Climate Card compared</small></a>
+<a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -2319,6 +2321,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="incheon-layover.html"><span>⏱️</span><b>Layover in Incheon</b><small>Free Transit Tour, Seoul in 8 hours</small></a>
 <a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
+<a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
@@ -2618,3 +2621,79 @@ PAGES.insert([p["slug"] for p in PAGES].index("activities")+1, {"slug": "ice-fis
   "title": "Korea Ice Fishing Festivals 2027: Hwacheon, Pyeongchang Trout & Cheorwon | K-Travel Kit",
   "desc": "Hwacheon Sancheoneo (Jan 9–31, 2027), Pyeongchang Trout (Jan 1–31) and Cheorwon ice trekking compared: what you do, prices, foreigner zones and how to get there from Seoul.",
   "body": ICEFEST, "faq": ICEFEST_FAQ, "sources": ICEFEST_SRC})
+
+# ── Getting around Korea (added 2026-12-17) ──
+TRANSPORT = head("Getting around Korea: subway, buses, taxis and trains", "How to pay, what a ride costs, which apps to use and how to travel between cities, all on one page.") + facts(
+    ("Subway ride", "₩1,550", "basic fare on a transit card"),
+    ("Seoul city bus", "₩1,500", "free transfers to the subway"),
+    ("Taxi base fare", "₩4,800", "daytime, standard taxi in Seoul"),
+    ("Unlimited pass", "₩5,000 a day", "Climate Card, Seoul only")) + _toc([("pay","How to pay"),("city","Subway and buses"),("taxi","Taxis"),("intercity","Between cities"),("apps","Apps"),("rules","Rules to know")]) + """
+<section class="body">
+<h2 id="pay">How to pay</h2>
+<div class="scroll"><table><thead><tr><th>Option</th><th>What it is</th><th>Best for</th></tr></thead><tbody>
+<tr><td><b>T-money card</b> (or WOWPASS, which has T-money built in)</td><td>A stored-value card sold at convenience stores and station machines. Tap in and out; transfers between bus and subway are discounted automatically.</td><td>Everyone. It works on subways and buses across Korea, and in most taxis.</td></tr>
+<tr><td><b>Climate Card short-term pass</b></td><td>Unlimited Seoul subway and Seoul city buses for 1, 2, 3, 5 or 7 days (₩5,000 to ₩20,000). Since October 2026 you can also ride it into Incheon Airport.</td><td>Busy sightseeing days in Seoul (about 4 or more rides a day).</td></tr>
+<tr><td><b>Single-journey ticket</b></td><td>A paper-free card from station machines, with a ₩500 deposit you get back at the end.</td><td>One or two rides only.</td></tr>
+</tbody></table></div>
+<p>Since March 2026, the newer ticket machines at Seoul subway Lines 1–8 accept foreign Visa and Mastercard for Climate Cards and single tickets. Topping up T-money is still mostly cash. Paying for city buses and the subway directly with a foreign contactless card is planned but not here yet. Compare all passes on our <a href="korea-passes.html">passes page</a>.</p>
+
+<h2 id="city">Subway and buses</h2>
+<ul>
+<li><b>Subway:</b> lines are numbered and colour-coded, with station announcements and signs in English. Trains run from about 05:30 to around midnight.</li>
+<li><b>Fares</b> go by distance: ₩1,550 for the first 10 km on a card, then a little more for longer trips.</li>
+<li><b>Buses:</b> blue buses run long trunk routes, green ones are local, red ones go to the suburbs. Board at the front, and tap your card again when you get off; without that second tap you lose the transfer discount.</li>
+<li><b>Night buses</b> (route numbers starting with N) run after the subway stops.</li>
+<li><b>Busan, Daegu, Gwangju and Daejeon</b> have their own subways; the same T-money card works there.</li>
+</ul>
+
+<h2 id="taxi">Taxis</h2>
+<ul>
+<li>Seoul's standard (orange, silver or white) taxis start at <b>₩4,800</b> for the first 1.6 km in the daytime.</li>
+<li><b>Night surcharge:</b> +20% from 22:00 to 23:00 and from 02:00 to 04:00, +40% from 23:00 to 02:00.</li>
+<li>Black "deluxe" taxis cost more. App taxis (Kakao T Black, Uber Black) use their own pricing, which can rise at busy times.</li>
+<li>Pay by card or T-money in the car. Most drivers don't speak much English, so show the destination in Korean on your map app.</li>
+<li>In December, finding a taxi late on Thursday and Friday nights is hard. The city adds extra taxis and temporary taxi ranks; see <a href="whats-on.html">What's on</a>.</li>
+</ul>
+
+<h2 id="intercity">Between cities</h2>
+<div class="scroll"><table><thead><tr><th>Route</th><th>Fastest</th><th>Cheapest</th></tr></thead><tbody>
+<tr><td>Seoul ↔ Busan</td><td>KTX, about 2.5 hours</td><td>Express bus, about 4–4.5 hours</td></tr>
+<tr><td>Seoul ↔ Gangneung (east coast, ski resorts)</td><td>KTX, about 2 hours</td><td>Express bus</td></tr>
+<tr><td>Seoul ↔ Jeju</td><td>Domestic flight, about 1 hour</td><td>Early-morning or weekday flights</td></tr>
+<tr><td>Seoul ↔ Gyeongju</td><td>KTX to Singyeongju, about 2 hours</td><td>Express bus</td></tr>
+</tbody></table></div>
+<p>Book KTX in the Korail+ app or on the Korail English website (from two months ahead). Express buses leave from Seoul Express Bus Terminal and Dong Seoul; book in the app or buy at the terminal. See <a href="before-you-go.html">before you go</a> for train booking, and <a href="busan.html">Busan</a>, <a href="jeju.html">Jeju</a> for getting there.</p>
+
+<h2 id="apps">Apps to install</h2>
+<ul>
+<li><b>Naver Map</b> or <b>Kakao Map</b> for directions. Both have English and show subway exits, bus numbers and walking routes. Google Maps doesn't give full walking or driving directions in Korea.</li>
+<li><b>Kakao T</b> for taxis. Uber also works in Seoul through its local partner.</li>
+<li><b>Korail+</b> for KTX and other trains.</li>
+<li><b>Subway Korea</b> or a similar subway map app for offline route planning.</li>
+</ul>
+
+<h2 id="rules">Rules to know</h2>
+<ul>
+<li><b>Tap out on the subway.</b> Since March 2026, if you leave the subway without tapping your card, you pay an extra base fare on your next ride.</li>
+<li>Pink seats on the subway are for pregnant passengers, and seats at the ends of each carriage are for older and disabled passengers. Leave them free.</li>
+<li>Don't eat or talk loudly on phone calls on the subway.</li>
+<li>Large suitcases are fine on the subway outside rush hour (about 08:00–09:00 and 18:00–19:00).</li>
+<li>From Incheon Airport, see our <a href="incheon-airport-to-seoul.html">airport to Seoul guide</a>.</li>
+</ul>
+</section>
+"""
+TRANSPORT_FAQ = [
+  ("How much is the subway in Seoul?", "₩1,550 for the first 10 km when you pay with a transit card such as T-money, with small extra charges for longer trips. Transfers to Seoul buses are discounted."),
+  ("Is the Climate Card worth it for tourists?", "If you take about four or more subway or bus rides a day in Seoul, yes. It costs ₩5,000 for one day up to ₩20,000 for seven days. It doesn't cover the Shinbundang Line, GTX, airport buses or trips outside Seoul."),
+  ("Can I pay for the Seoul subway with a foreign credit card?", "Since March 2026 you can buy Climate Cards and single tickets with foreign Visa or Mastercard at the newer machines on Lines 1–8. Tapping a foreign card directly at the gate is not available yet."),
+  ("How much is a taxi in Seoul?", "A standard taxi starts at ₩4,800 for the first 1.6 km in the daytime. At night the fare is 20% higher (22:00–23:00 and 02:00–04:00) or 40% higher (23:00–02:00)."),
+]
+TRANSPORT_SRC = [("Seoul Metropolitan Government: Climate Card short-term pass (Korean)", "https://news.seoul.go.kr/traffic/archives/510651"),
+  ("Seoul Metropolitan Government: foreign cards at ticket machines (Korean)", "https://news.seoul.go.kr/traffic/?p=516544"),
+  ("Seoul Metropolitan Government: taxi fares (Korean)", "https://news.seoul.go.kr/traffic/archives/1659"),
+  ("Seoul Metropolitan Government: subway and bus fares (Korean)", "https://news.seoul.go.kr/traffic/traffic_price"),
+  ("Seoul Metro: tap-out penalty from March 7, 2026 (Korean)", "https://mediahub.seoul.go.kr/archives/2017343")]
+PAGES.insert([p["slug"] for p in PAGES].index("plan-a-trip")+1, {"slug": "getting-around-korea",
+  "title": "Getting Around Korea 2026–27: Subway, Bus, Taxi Fares, KTX & Apps | K-Travel Kit",
+  "desc": "How to get around Korea: T-money vs the Climate Card, subway and bus fares, Seoul taxi prices and night surcharges, KTX and express buses, and the apps to install.",
+  "body": TRANSPORT, "faq": TRANSPORT_FAQ, "sources": TRANSPORT_SRC})
