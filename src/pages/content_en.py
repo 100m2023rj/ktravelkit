@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 17, 2026"
+CHECKED = "Last checked: December 18, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -149,7 +149,9 @@ EVENTS = [
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines. The welcome centre is on the ground floor of Noon Square in Myeongdong (11:00–20:00 daily), with event info, lucky draws and receipt rewards.", "link": "save-money.html"},
   {"start": "2026-12-11", "end": "2027-02-09", "name": "Seoul City Hall Sky Observatory, open every evening", "where": "Seoul City Hall, 8F–9F (City Hall Stn, Lines 1 & 2)", "type": "seasonal", "price": "Free, no booking", "note": "The free viewing floors at the top of City Hall look over Deoksugung Palace, Seoul Plaza's ice rink and Sejong-daero. For the winter they stay open late every day: Mon–Thu until 21:00, Fri–Sat until 22:00, and Sundays 10:00–21:00. On December 24 and 31 they stay open until midnight.", "link": "seoul.html"},
   {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Warm weather has delayed the snow: the Ttukseom and Yeouido hills were due on Dec 18 but are now reported to open around Dec 24, and the Children's Hall hill has moved from Dec 19 to about Dec 24 too (Korean press, Dec 15). Check the Hangang Parks notice before you go. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
-  {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
+  {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
+  {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
+  {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is around 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Lotte World Tower New Year countdown and fireworks", "where": "Lotte World Tower and Seokchon Lake, Jamsil", "type": "festival", "price": "Free to watch outside", "note": "Fireworks over Seokchon Lake's east side start a few minutes before midnight, then the tower counts down to 2027 with fireworks and lasers until about 00:10. The tower, mall and parts of the lake path are closed to the public during the show, so watch from the lake's west side or the Olympic-ro area and leave plenty of time to get home: Jamsil Station gets extremely crowded. In Myeongdong, Lotte Department Store also plans a countdown on its new media facade.", "link": "winter.html"},
@@ -338,6 +340,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="attraction-tickets.html"><span>🎟️</span><b>Tickets</b><small>Palaces, towers and theme parks for less</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, K-Tour, Korail &amp; Climate Card compared</small></a>
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
+<a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -705,6 +708,7 @@ TIPS = head("Local Tips for Korea", "Small things that make a big difference: ta
 <p>They're everywhere and often open 24 hours: snacks, hot meals, hand warmers, umbrellas, phone chargers and T-money top-ups.</p>
 
 <h2>Etiquette that matters</h2>
+<p>More in our <a href="korean-etiquette.html">Korean etiquette guide</a>.</p>
 <ul>
 <li>Leave the priority seats on the subway free for seniors, pregnant women and people with disabilities.</li>
 <li>Sort your trash: general waste, recyclables and food waste usually go in separate bins.</li>
@@ -2322,6 +2326,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="before-you-go.html#transfers"><span>🚇</span><b>Transit and transfers</b><small>T-money, Climate Card, free transfers</small></a>
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
+<a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
@@ -2697,3 +2702,81 @@ PAGES.insert([p["slug"] for p in PAGES].index("plan-a-trip")+1, {"slug": "gettin
   "title": "Getting Around Korea 2026–27: Subway, Bus, Taxi Fares, KTX & Apps | K-Travel Kit",
   "desc": "How to get around Korea: T-money vs the Climate Card, subway and bus fares, Seoul taxi prices and night surcharges, KTX and express buses, and the apps to install.",
   "body": TRANSPORT, "faq": TRANSPORT_FAQ, "sources": TRANSPORT_SRC})
+
+# ── Korean etiquette (added 2026-12-18) ──
+ETIQ = head("Korean etiquette for visitors: what matters and what doesn't", "Nobody expects you to know every custom. These are the few habits that make the biggest difference: at the table, on the subway, at temples and when you pay.") + facts(
+    ("Tipping", "Not expected", "the price shown is what you pay"),
+    ("Shoes", "Off on raised floors", "homes, temples, some restaurants"),
+    ("Hands", "Use two", "when giving or taking something"),
+    ("Subway", "Keep it quiet", "and leave priority seats free")) + _toc([("table","At the table"),("drinks","Drinking"),("public","In public"),("temples","Temples and palaces"),("pay","Paying and tipping"),("words","Useful words")]) + """
+<section class="body">
+<h2 id="table">At the table</h2>
+<ul>
+<li><b>Wait for the oldest person</b> to start eating when you're with Korean hosts.</li>
+<li><b>Don't stand your chopsticks upright in rice.</b> It looks like the incense at a memorial rite. Rest them on the table or the holder.</li>
+<li>Side dishes (<i>banchan</i>) are shared and refills are usually free. Ask before taking the last of something.</li>
+<li>Don't lift your rice bowl to your mouth the way you might in Japan; use a spoon for rice and soup.</li>
+<li>At barbecue restaurants the staff often cut and cook the meat for you. Let them.</li>
+<li>Many restaurants with low tables ask you to take your shoes off. Look for a shoe rack or a step up.</li>
+</ul>
+
+<h2 id="drinks">Drinking</h2>
+<ul>
+<li>Don't pour your own glass. Pour for others, and someone will fill yours.</li>
+<li>When an older person pours for you, hold your glass with two hands. When you pour for them, hold the bottle with your right hand and touch your right forearm or chest with your left.</li>
+<li>Younger people often turn their head slightly away from an older person when they drink. You aren't expected to, but it is noticed kindly.</li>
+<li>Saying no is fine. Leave your glass full and nobody will keep topping it up.</li>
+</ul>
+
+<h2 id="public">In public</h2>
+<ul>
+<li><b>Two hands</b> (or your right hand with the left touching your wrist) when you hand over cash, a card or a gift, and when you receive something.</li>
+<li>A small nod or bow when you say hello or thank you goes a long way.</li>
+<li>On the subway and buses, keep your voice down, don't take phone calls loudly, and leave the priority seats (and pink seats for pregnant women) empty even when the train is full.</li>
+<li>Stand on the right on escalators in most places, but many stations now ask everyone to stand still on both sides.</li>
+<li>Bukchon Hanok Village and other lived-in neighbourhoods have visiting hours in some lanes. Keep quiet and don't photograph people's doors and windows.</li>
+<li>Smoking on the street is restricted in many areas; use the marked smoking booths.</li>
+<li>Bins are rare. Carry your rubbish and sort it where you find bins: general waste, recycling and food waste go separately.</li>
+<li>Writing someone's name in red ink is traditionally associated with the dead. Use black or blue.</li>
+</ul>
+
+<h2 id="temples">Temples and palaces</h2>
+<ul>
+<li>Take your shoes off before entering a temple hall, and step over the raised threshold rather than on it.</li>
+<li>Don't walk through the main central door of a hall; use the side doors.</li>
+<li>Ask before photographing monks or people praying, and don't photograph inside halls where signs say no.</li>
+<li>Dress modestly: shoulders and knees covered is safest at temples. Palaces have no dress code, and for now you get in free if you wear hanbok. See <a href="seoul-palaces.html">Seoul palaces</a>.</li>
+</ul>
+
+<h2 id="pay">Paying and tipping</h2>
+<ul>
+<li><b>No tipping</b>, anywhere: restaurants, taxis, hotels, hair salons or spas. If you leave cash on the table, staff may run after you to return it.</li>
+<li>In most restaurants you pay at the counter on the way out, not at the table.</li>
+<li>If Korean friends or hosts treat you, don't fight over the bill. Thank them and offer to pay next time, or buy the coffee afterwards.</li>
+<li>Splitting the bill is normal among friends; many places will split it by card if you ask.</li>
+</ul>
+
+<h2 id="words">Useful words</h2>
+<div class="scroll"><table><thead><tr><th>English</th><th>Korean</th><th>Say it</th></tr></thead><tbody>
+<tr><td>Hello</td><td>안녕하세요</td><td>an-nyeong-ha-se-yo</td></tr>
+<tr><td>Thank you</td><td>감사합니다</td><td>gam-sa-ham-ni-da</td></tr>
+<tr><td>Excuse me / sorry</td><td>죄송합니다</td><td>joe-song-ham-ni-da</td></tr>
+<tr><td>Excuse me (to call staff)</td><td>저기요</td><td>jeo-gi-yo</td></tr>
+<tr><td>It's delicious</td><td>맛있어요</td><td>ma-si-sseo-yo</td></tr>
+<tr><td>The bill, please</td><td>계산해 주세요</td><td>gye-san-hae ju-se-yo</td></tr>
+</tbody></table></div>
+<p>See also: <a href="tips.html">local tips</a> · <a href="kfood.html">Korean food guide</a> · <a href="getting-around-korea.html">getting around</a></p>
+</section>
+"""
+ETIQ_FAQ = [
+  ("Do you tip in Korea?", "No. Tipping is not part of Korean culture, in restaurants, taxis, hotels or salons. The price on the menu or meter is what you pay."),
+  ("Do I need to take my shoes off in Korea?", "In homes, temple halls, many guesthouses and restaurants with floor seating, yes. Look for a shoe rack or a raised floor at the entrance."),
+  ("What is rude in Korea?", "Standing chopsticks upright in rice, pouring your own drink when others are around, taking phone calls loudly on the subway and sitting in priority seats are the things visitors most often get wrong."),
+  ("Should I bow in Korea?", "A small nod or slight bow when greeting or thanking someone is polite and appreciated. A handshake is also fine, often with your left hand touching your right forearm."),
+]
+ETIQ_SRC = [("Embassy of Korea: Korean etiquette and manners", "https://overseas.mofa.go.kr/no-en/brd/m_21237/view.do?seq=111"),
+  ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("getting-around-korea")+1, {"slug": "korean-etiquette",
+  "title": "Korean Etiquette for Tourists: Table Manners, Tipping, Shoes & Temples | K-Travel Kit",
+  "desc": "Korean etiquette for visitors: chopsticks, drinking with Koreans, two hands, subway manners, temple rules, why there is no tipping, and six useful Korean words.",
+  "body": ETIQ, "faq": ETIQ_FAQ, "sources": ETIQ_SRC})
