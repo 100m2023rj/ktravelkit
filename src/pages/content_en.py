@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 18, 2026"
+CHECKED = "Last checked: December 19, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -145,10 +145,11 @@ EVENTS = [
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
   {"start": "2026-12-17", "end": "2026-12-31", "name": "Seoul Light DDP (winter)", "where": "Dongdaemun Design Plaza (DDP)", "type": "festival", "price": "Free", "note": "Media art projected on DDP's 222 m curved facade every evening, with a New Year countdown on Dec 31. Station: Dongdaemun History & Culture Park.", "link": "winter.html"},
   {"start": "2026-12-04", "end": "2027-03-07", "name": "Michel Delacroix retrospective", "where": "Lotte Museum of Art, Lotte World Tower 7F, Jamsil", "type": "exhibition", "price": "₩20,000 (cheaper early-bird tickets online)", "note": "About 250 paintings of Paris street life by the French painter, including some 70 new works shown for the first time, marking 140 years of Korea–France ties. Open 10:30–19:00 (last entry 18:30), closed one day a month. Easy to pair with Seoul Sky in the same tower.", "link": "attraction-tickets.html"},
+  {"start": "2026-12-17", "end": "2027-05-09", "name": "Strangers in Paris: Korean artists in France", "where": "MMCA Deoksugung (inside Deoksugung Palace, City Hall Station)", "type": "exhibition", "price": "Small fee, plus palace entry", "note": "About 170 works by 83 artists, including Kim Whanki, Lee Ungno and Lee Ufan, who moved to Paris in the 1950s–70s. Marks 140 years of Korea–France relations. Open 10:00–18:00, until 21:00 on Wednesdays and Saturdays; closed Mondays and Jan 1.", "link": "seoul-palaces.html"},
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines. The welcome centre is on the ground floor of Noon Square in Myeongdong (11:00–20:00 daily), with event info, lucky draws and receipt rewards.", "link": "save-money.html"},
   {"start": "2026-12-11", "end": "2027-02-09", "name": "Seoul City Hall Sky Observatory, open every evening", "where": "Seoul City Hall, 8F–9F (City Hall Stn, Lines 1 & 2)", "type": "seasonal", "price": "Free, no booking", "note": "The free viewing floors at the top of City Hall look over Deoksugung Palace, Seoul Plaza's ice rink and Sejong-daero. For the winter they stay open late every day: Mon–Thu until 21:00, Fri–Sat until 22:00, and Sundays 10:00–21:00. On December 24 and 31 they stay open until midnight.", "link": "seoul.html"},
-  {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Warm weather has delayed the snow: the Ttukseom and Yeouido hills were due on Dec 18 but are now reported to open around Dec 24, and the Children's Hall hill has moved from Dec 19 to about Dec 24 too (Korean press, Dec 15). Check the Hangang Parks notice before you go. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
+  {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Warm weather has delayed the snow: the Ttukseom and Yeouido hills were due on Dec 18 but are now reported to open on Dec 24, with Ttukseom staying open until 20:00 on Dec 24–27 and Jan 1–3, and the Children's Hall hill has moved from Dec 19 to about Dec 24 too (Korean press, Dec 15). Check the Hangang Parks notice before you go. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is around 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
@@ -341,6 +342,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, K-Tour, Korail &amp; Climate Card compared</small></a>
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
+<a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -2327,6 +2329,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="korea-passes.html"><span>💳</span><b>Passes</b><small>Discover Seoul, Busan, Korail</small></a>
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
+<a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
@@ -2780,3 +2783,65 @@ PAGES.insert([p["slug"] for p in PAGES].index("getting-around-korea")+1, {"slug"
   "title": "Korean Etiquette for Tourists: Table Manners, Tipping, Shoes & Temples | K-Travel Kit",
   "desc": "Korean etiquette for visitors: chopsticks, drinking with Koreans, two hands, subway manners, temple rules, why there is no tipping, and six useful Korean words.",
   "body": ETIQ, "faq": ETIQ_FAQ, "sources": ETIQ_SRC})
+
+# ── Where to stay in Korea (added 2026-12-19) ──
+STAY = head("Where to stay in Korea: hotels, hanok, guesthouses and rentals", "Which kind of stay suits your trip, what the rules on Airbnb-style rentals mean for you, and the best areas to base yourself in Seoul, Busan and Jeju.") + facts(
+    ("Most choice", "Hotels", "from budget business hotels to five-star"),
+    ("Most Korean", "Hanok stay", "sleep on the floor in a traditional house"),
+    ("Cheapest", "Guesthouse or hostel", "dorms and small private rooms"),
+    ("Rentals", "Registered only", "Airbnb lists registered homes only")) + _toc([("types","Types of stay"),("rentals","Airbnb and rentals"),("areas","Where to base yourself"),("tips","Booking tips")]) + """
+<section class="body">
+<h2 id="types">Types of stay</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>What it's like</th><th>Good for</th></tr></thead><tbody>
+<tr><td><b>Hotel</b></td><td>International chains, Korean brands and many small "business hotels". Rooms in Seoul can be small but are usually spotless.</td><td>First trips, families, late arrivals</td></tr>
+<tr><td><b>Hanok stay</b></td><td>A traditional wooden house around a courtyard. You sleep on a thick mattress (<i>yo</i>) on a heated floor; some have private bathrooms, some shared. Breakfast is often included.</td><td>One or two nights of something different; couples</td></tr>
+<tr><td><b>Guesthouse or hostel</b></td><td>Dorm beds and small private rooms, a shared kitchen, staff who speak English. Mostly in Hongdae, Myeongdong and Jongno in Seoul.</td><td>Solo travellers, tight budgets</td></tr>
+<tr><td><b>Temple stay</b></td><td>One or two nights at a Buddhist temple with meditation, early morning chanting and temple meals.</td><td>A quiet break; see <a href="activities.html">activities</a></td></tr>
+<tr><td><b>Jjimjilbang</b></td><td>A 24-hour bathhouse with a heated sleeping hall. You sleep on mats with everyone else.</td><td>An emergency night or an early flight, not a whole trip; see <a href="massage-spa.html">spas</a></td></tr>
+<tr><td><b>Pension or resort</b></td><td>Self-catering cottages in the countryside, at the beach or near ski resorts.</td><td>Groups and families outside the cities</td></tr>
+</tbody></table></div>
+
+<h2 id="rentals">Airbnb and other rentals</h2>
+<ul>
+<li>Since October 2025, Airbnb only lists homes in Korea that have a registered lodging licence. Unregistered places, including most studio flats in office buildings (<i>officetels</i>), were removed.</li>
+<li>Many city homestays are registered as "urban homestays for foreign tourists". This licence is for foreign guests, so as a visitor you are exactly who they're for.</li>
+<li>Check the listing shows a registration number, and book through the platform. If a host asks you to pay outside the app, don't.</li>
+<li>Expect to take your shoes off indoors, sort your rubbish into separate bags, and keep noise down after 22:00 in apartment buildings.</li>
+</ul>
+
+<h2 id="areas">Where to base yourself</h2>
+<div class="scroll"><table><thead><tr><th>City</th><th>Area</th><th>Why</th></tr></thead><tbody>
+<tr><td rowspan="4"><b>Seoul</b></td><td>Myeongdong / City Hall</td><td>Central, airport buses, shopping and street food. The easiest first-time base.</td></tr>
+<tr><td>Jongno / Insadong / Bukchon</td><td>Walk to the palaces; most hanok stays are here.</td></tr>
+<tr><td>Hongdae</td><td>Nightlife, young crowd, direct AREX train to Incheon Airport. Good-value guesthouses.</td></tr>
+<tr><td>Gangnam / Jamsil</td><td>Business hotels, clinics, Lotte World. Further from the palaces.</td></tr>
+<tr><td rowspan="3"><b>Busan</b></td><td>Haeundae</td><td>Beachfront hotels and the coastal walks east of the city.</td></tr>
+<tr><td>Seomyeon</td><td>Central transport hub, cheaper hotels, lots of food.</td></tr>
+<tr><td>Nampo / Busan Station</td><td>Markets, Gamcheon Village, and the KTX on your doorstep.</td></tr>
+<tr><td rowspan="2"><b>Jeju</b></td><td>Jeju City</td><td>Close to the airport, buses across the island, plenty of restaurants.</td></tr>
+<tr><td>Seogwipo / Jungmun</td><td>The warmer south coast, waterfalls and resorts. Best with a rental car.</td></tr>
+</tbody></table></div>
+<p>More detail: <a href="seoul-neighborhoods.html">where to stay in Seoul, area by area</a> · <a href="busan.html">Busan</a> · <a href="jeju.html">Jeju</a></p>
+
+<h2 id="tips">Booking tips</h2>
+<ul>
+<li>Book early for Christmas, New Year, Lunar New Year (Seollal, February 6–9, 2027) and Chuseok, when Koreans travel too.</li>
+<li>Check-in is usually 15:00 and check-out 11:00. Most hotels hold luggage; see <a href="tips.html">luggage storage</a>.</li>
+<li>Pick a place within about 5 minutes of a subway station; Seoul's hills make longer walks with luggage hard work.</li>
+<li>Hanok and older guesthouses can have steep steps and shared bathrooms. Read the room details before you book.</li>
+<li>You need the address of your first night's stay for the <a href="e-arrival-card.html">e-Arrival Card</a> and <a href="k-eta-2027.html">K-ETA</a>.</li>
+</ul>
+</section>
+"""
+STAY_FAQ = [
+  ("Is Airbnb legal in Korea?", "Yes, for registered homes. Since October 2025 Airbnb only lists places in Korea with a lodging licence, and unregistered listings, including most officetel studios, were removed."),
+  ("Where should I stay in Seoul for the first time?", "Myeongdong or the City Hall area: central, connected to the airport by bus, and close to shopping and the palaces. Hongdae suits nightlife and budget travellers."),
+  ("What is a hanok stay?", "A night in a traditional Korean wooden house. You usually sleep on a thick mattress on a heated floor. Most are in Bukchon and Jongno in Seoul, Jeonju Hanok Village and Gyeongju."),
+  ("Can I sleep in a jjimjilbang?", "Many 24-hour jjimjilbang let you sleep in a shared heated hall for the price of entry. It works for one night or an early flight, but it's noisy and offers no privacy."),
+]
+STAY_SRC = [("Airbnb Korea: registration required for all listings from Oct 16, 2025 (Korean)", "https://news.airbnb.com/ko/enforcement"),
+  ("Visit Korea (Korea Tourism Organization)", "https://english.visitkorea.or.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("korean-etiquette")+1, {"slug": "where-to-stay-korea",
+  "title": "Where to Stay in Korea: Hotels, Hanok Stays, Guesthouses & Airbnb Rules (2026–27) | K-Travel Kit",
+  "desc": "Hotels, hanok stays, guesthouses, temple stays and jjimjilbang compared; what Korea's Airbnb registration rule means for visitors; and the best areas to stay in Seoul, Busan and Jeju.",
+  "body": STAY, "faq": STAY_FAQ, "sources": STAY_SRC})
