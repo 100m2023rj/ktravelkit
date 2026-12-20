@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 19, 2026"
+CHECKED = "Last checked: December 20, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -141,9 +141,9 @@ EVENTS = [
   {"start": "2026-12-09", "end": "2026-12-31", "name": "Year-end late-night transport in Seoul", "where": "Myeongdong, Hongdae, Gangnam and other nightlife areas", "type": "seasonal", "price": "Normal fares", "note": "For the December party season the city adds about 1,000 extra taxis at night and keeps some bus routes through busy areas running until about 1 a.m. Staffed temporary taxi ranks run at Seoul, Yongsan, Gangnam and Suseo stations on Dec 11, 17, 18 and 24. Night taxi fares are 20–40% higher. <a href=\"getting-around-korea.html\">Getting around</a>", "link": "getting-around-korea.html"},
   {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Winter Festival", "where": "Gwanghwamun, Cheonggyecheon, Seoul Plaza, DDP, Han River", "type": "festival", "price": "Mostly free", "note": "Light shows, Christmas markets and media art across central Seoul. Each program has its own dates. The Gwanghwamun Square light show and Santa-village Christmas market close earlier, on January 10.", "link": "winter.html"},
   {"start": "2026-12-18", "end": "2027-02-09", "name": "Seoul Plaza ice rink", "where": "Seoul Plaza, City Hall", "type": "seasonal", "price": "₩1,000 per session", "note": "Skates and helmet included. Open Sun–Thu 10:00–21:30 and Fri–Sat until 00:30; on December 24 and 31 it stays open until 01:00. Half the tickets are sold online (Naver booking, Korean only), half at the rink, and they go fast at weekends. Bring a ₩500 coin for the lockers and gloves (sold on site for cash).", "link": "activities.html"},
-  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. Allow 30 to 40 minutes to walk the whole route. Opening weekend was packed, especially around the Pokémon tree; go on a weekday evening or after 21:00 if you can.", "link": "winter.html"},
+  {"start": "2026-12-11", "end": "2027-01-31", "name": "Seoul Lantern Festival", "where": "Cheonggyecheon Stream (Cheonggye Plaza to Samilgyo Bridge)", "type": "festival", "price": "Free", "note": "Hundreds of lit sculptures along the stream, 6pm to 11pm every night. The 2026 theme is a 'symphony of light'. Pokémon Korea plans a giant tree village near Jangtonggyo Bridge for the series' 30th anniversary. It stays open until 01:00 on Dec 24 and Dec 31. Allow 30 to 40 minutes to walk the whole route. Opening weekend was packed, especially around the Pokémon tree; go on a weekday evening or after 21:00 if you can.", "link": "winter.html"},
   {"start": "2026-12-17", "end": "2026-12-18", "name": "Beethoven 9 'Ode to Joy' by the Seoul Philharmonic", "where": "Seoul Arts Center Concert Hall", "type": "festival", "price": "₩10,000–₩150,000", "note": "A year-end classic in Seoul. 7:30pm both nights, about 100 minutes. Cheapest seats go first.", "link": "whats-on.html"},
-  {"start": "2026-12-17", "end": "2026-12-31", "name": "Seoul Light DDP (winter)", "where": "Dongdaemun Design Plaza (DDP)", "type": "festival", "price": "Free", "note": "Media art projected on DDP's 222 m curved facade every evening, with a New Year countdown on Dec 31. Station: Dongdaemun History & Culture Park.", "link": "winter.html"},
+  {"start": "2026-12-17", "end": "2026-12-31", "name": "Seoul Light DDP (winter)", "where": "Dongdaemun Design Plaza (DDP)", "type": "festival", "price": "Free", "note": "Media art projected on DDP's 222 m curved facade every evening, with a New Year countdown on Dec 31. A shorter light show continues every evening from Jan 1 to Jan 31 (18:00–22:00). Station: Dongdaemun History & Culture Park.", "link": "winter.html"},
   {"start": "2026-12-04", "end": "2027-03-07", "name": "Michel Delacroix retrospective", "where": "Lotte Museum of Art, Lotte World Tower 7F, Jamsil", "type": "exhibition", "price": "₩20,000 (cheaper early-bird tickets online)", "note": "About 250 paintings of Paris street life by the French painter, including some 70 new works shown for the first time, marking 140 years of Korea–France ties. Open 10:30–19:00 (last entry 18:30), closed one day a month. Easy to pair with Seoul Sky in the same tower.", "link": "attraction-tickets.html"},
   {"start": "2026-12-17", "end": "2027-05-09", "name": "Strangers in Paris: Korean artists in France", "where": "MMCA Deoksugung (inside Deoksugung Palace, City Hall Station)", "type": "exhibition", "price": "Small fee, plus palace entry", "note": "About 170 works by 83 artists, including Kim Whanki, Lee Ungno and Lee Ufan, who moved to Paris in the 1950s–70s. Marks 140 years of Korea–France relations. Open 10:00–18:00, until 21:00 on Wednesdays and Saturdays; closed Mondays and Jan 1.", "link": "seoul-palaces.html"},
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
@@ -153,8 +153,9 @@ EVENTS = [
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is around 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
+  {"start": "2027-01-03", "end": "2027-01-03", "name": "Hanbok Runway at Gwanghwamun", "where": "Gwanghwamun Square (lawn)", "type": "festival", "price": "Free to watch", "note": "Part of the Seoul Winter Festival: members of the public walk a runway in hanbok, 14:00. Sign-up to take part closed on Dec 23; anyone can watch.", "link": "whats-on.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
-  {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown. Huge crowds and road closures, so arrive early.", "link": "winter.html"},
+  {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown, 23:15 to 00:25: the bell is struck 33 times at midnight, with a media-facade show on the pavilion. Huge crowds and road closures around Jonggak from early evening, so arrive early and use Jonggak or Jongno 3-ga Station.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Lotte World Tower New Year countdown and fireworks", "where": "Lotte World Tower and Seokchon Lake, Jamsil", "type": "festival", "price": "Free to watch outside", "note": "Fireworks over Seokchon Lake's east side start a few minutes before midnight, then the tower counts down to 2027 with fireworks and lasers until about 00:10. The tower, mall and parts of the lake path are closed to the public during the show, so watch from the lake's west side or the Olympic-ro area and leave plenty of time to get home: Jamsil Station gets extremely crowded. In Myeongdong, Lotte Department Store also plans a countdown on its new media facade.", "link": "winter.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "New Year's Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Sunrise spots on the east coast fill up the night before.", "link": "winter.html"},
   {"start": "2027-01-09", "end": "2027-01-31", "name": "Hwacheon Sancheoneo Ice Festival", "where": "Hwacheon, Gangwon-do", "type": "festival", "price": "Paid programs", "note": "Fish through holes in a frozen river, then grill your catch. Day tours run from Seoul.", "link": "tours.html"},
@@ -244,7 +245,7 @@ WHATS_ON = head("What's On in Korea", "Festivals, holidays and seasonal events a
 <p class="ev-key"><span class="ev-tag t-festival">Festival</span> <span class="ev-tag t-holiday">Holiday</span> <span class="ev-tag t-sale">Sale</span> <span class="ev-tag t-seasonal">Seasonal</span> · Events happening today are marked <b class="now-mark">Now on</b>.</p>
 """ + _ev_months() + """
 <div class="note">Dates come from organizers and official announcements and can change, especially for ice festivals that depend on the weather. Check the official site before you travel. See something missing? <a href="mailto:info@ktravelkit.com?subject=Event%20suggestion">Tell us</a>.</div>
-<p>Planning around the cold? See <a href="what-to-wear.html">what to wear</a> and <a href="winter.html">the full winter guide</a>.</p>
+<p>Planning around the cold? See <a href="what-to-wear.html">what to wear</a>, <a href="korea-in-january.html">Korea in January</a> and <a href="winter.html">the full winter guide</a>.</p>
 </section>
 """ + EVENT_JS
 WHATS_ON_FAQ = [
@@ -498,7 +499,7 @@ WINTER = head("Korea in Winter", "December to February is cold, bright and cheap
 
 <h2>Best winter experiences</h2>
 <h3>Ice festivals</h3>
-<p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go. <a href="ice-fishing-festivals.html">Compare the ice festivals</a></p>
+<p>Gangwon's frozen rivers host ice fishing, sledding and snow sculptures in January. Festivals depend on ice thickness, so check the organiser's notices a few days before you go. <a href="ice-fishing-festivals.html">Compare the ice festivals</a> · <a href="korea-in-january.html">Korea in January</a></p>
 <h3>Skiing and snowboarding</h3>
 <p><a href="ski-korea.html">Full ski guide: 2026–27 opening dates, resorts near Seoul and shuttles →</a></p>
 <p>Resorts in Gangwon and Gyeonggi run from roughly December to early March, depending on snow. Day trips with shuttle, lift pass and rental bundled together are popular with first-timers. See <a href="tours.html">Tours</a>.</p>
@@ -2845,3 +2846,74 @@ PAGES.insert([p["slug"] for p in PAGES].index("korean-etiquette")+1, {"slug": "w
   "title": "Where to Stay in Korea: Hotels, Hanok Stays, Guesthouses & Airbnb Rules (2026–27) | K-Travel Kit",
   "desc": "Hotels, hanok stays, guesthouses, temple stays and jjimjilbang compared; what Korea's Airbnb registration rule means for visitors; and the best areas to stay in Seoul, Busan and Jeju.",
   "body": STAY, "faq": STAY_FAQ, "sources": STAY_SRC})
+
+# ── Korea in January (added 2026-12-20) ──
+JAN = head("Korea in January 2027: weather, what to wear and what's on", "The coldest month, and one of the best for snow, ice festivals and skiing. Here's what to expect and how to plan around Seollal, which falls in early February in 2027.") + facts(
+    ("Seoul", "About −10 to 1°C", "dry, sunny, very cold nights"),
+    ("Jeju / Busan", "Milder", "rarely below freezing by day"),
+    ("Big events", "Ice festivals", "Hwacheon, Pyeongchang"),
+    ("Watch out", "Seollal Feb 6–9", "book trains early")) + _toc([("weather","Weather"),("wear","What to wear"),("events","What's on"),("doing","Best things to do"),("plan","Planning tips")]) + """
+<section class="body">
+<h2 id="weather">Weather in January</h2>
+<ul>
+<li><b>Seoul and the north:</b> the coldest stretch of the year. Days hover around freezing and nights often drop to −10°C or below during cold snaps, with a biting wind along the Han River. Skies are usually clear and dry.</li>
+<li><b>Gangwon-do</b> (ski resorts, ice festivals): colder still, with the most reliable snow in the country.</li>
+<li><b>Busan:</b> cold but sunny; daytime temperatures usually stay above freezing.</li>
+<li><b>Jeju:</b> the mildest, but windy and often grey. Hallasan's upper trails are snowy and may need crampons.</li>
+<li>Snow in Seoul comes in short spells and rarely lasts long in the streets. Expect fine-dust (air pollution) days now and then; check the air quality before long outdoor plans.</li>
+</ul>
+
+<h2 id="wear">What to wear</h2>
+<ul>
+<li>A long padded coat (what most Koreans wear), thermal base layers, a hat, gloves and a scarf.</li>
+<li>Waterproof shoes with good grip; pavements and temple steps can be icy.</li>
+<li>Layers you can take off: shops, cafés and the subway are well heated.</li>
+<li>Hand warmers from any convenience store. More in our <a href="what-to-wear.html">what to wear guide</a>.</li>
+</ul>
+
+<h2 id="events">What's on in January 2027</h2>
+<div class="scroll"><table><thead><tr><th>Dates</th><th>Event</th><th>Where</th></tr></thead><tbody>
+<tr><td class="num">Jan 1</td><td>New Year sunrise festivals and a public holiday</td><td>Achasan (Seoul), Jeongdongjin (Gangneung), Haeundae (Busan), Seongsan Ilchulbong (Jeju)</td></tr>
+<tr><td class="num">Jan 1 – 31</td><td>Pyeongchang Trout Festival</td><td>Jinbu, Pyeongchang</td></tr>
+<tr><td class="num">Jan 3</td><td>Hanbok Runway</td><td>Gwanghwamun Square</td></tr>
+<tr><td class="num">Jan 9 – 31</td><td>Hwacheon Sancheoneo Ice Festival</td><td>Hwacheon, Gangwon-do</td></tr>
+<tr><td class="num">until Jan 10</td><td>Gwanghwamun Christmas market and Seoul Light Gwanghwamun</td><td>Gwanghwamun Square</td></tr>
+<tr><td class="num">until Jan 31</td><td>Seoul Lantern Festival and Seoul Light DDP</td><td>Cheonggyecheon, DDP</td></tr>
+<tr><td class="num">until Feb 9</td><td>Seoul Plaza ice rink (₩1,000)</td><td>City Hall</td></tr>
+<tr><td class="num">until Feb 13</td><td>Korea Grand Sale</td><td>Nationwide</td></tr>
+</tbody></table></div>
+<p>Full listings with prices and tips: <a href="whats-on.html">What's on</a> · <a href="ice-fishing-festivals.html">ice festivals compared</a></p>
+
+<h2 id="doing">Best things to do in January</h2>
+<ul>
+<li><b>Ice fishing</b> at Hwacheon or Pyeongchang, as a day trip from Seoul. <a href="ice-fishing-festivals.html">How to go</a></li>
+<li><b>Skiing and snowboarding</b> in Pyeongchang or on day trips from Seoul. <a href="ski-korea.html">Ski resorts</a></li>
+<li><b>Palaces in the snow</b>: Gyeongbokgung and Changdeokgung look their best after a snowfall, and crowds are thin. <a href="seoul-palaces.html">Palace guide</a></li>
+<li><b>Jjimjilbang and spas</b> to warm up after a cold day. <a href="massage-spa.html">How spas work</a></li>
+<li><b>Winter food</b>: street-stall hotteok and fish cake soup, stews, and strawberry season in cafés and bakeries. <a href="kfood.html">Korean food</a></li>
+</ul>
+
+<h2 id="plan">Planning tips</h2>
+<ul>
+<li><b>Seollal (Lunar New Year) falls on February 6–9, 2027.</b> If your trip runs into early February, book KTX and express bus seats as soon as they go on sale; trains out of Seoul sell out. Many small restaurants and some markets close on Seollal Day itself, while palaces, museums and big shops mostly stay open.</li>
+<li><b>Korean school holidays</b> run through January, so ski resorts and theme parks are busiest at weekends. Go midweek if you can.</li>
+<li><b>Short days:</b> sunrise in Seoul is around 07:45 and sunset around 17:30 in early January, so start sightseeing early.</li>
+<li><b>Hotels</b> are usually cheaper in mid-to-late January than at Christmas or New Year. <a href="where-to-stay-korea.html">Where to stay</a></li>
+<li>Ice festivals depend on the ice. Check the organiser's notice 1–3 days before you go.</li>
+</ul>
+<p>See also: <a href="winter.html">Korea in winter</a> · <a href="getting-around-korea.html">getting around</a></p>
+</section>
+"""
+JAN_FAQ = [
+  ("Is January a good time to visit Korea?", "Yes, if you like winter. It is the coldest month, but it's the best time for ice festivals, skiing and snowy palaces, and hotels are often cheaper after New Year."),
+  ("How cold is Seoul in January?", "Days are usually around freezing and nights often fall to −10°C or below during cold spells. Busan and Jeju are milder."),
+  ("When is Seollal in 2027?", "Seollal (Lunar New Year) falls on February 6–9, 2027. Book trains and buses early if you'll be travelling then."),
+  ("Does it snow in Seoul in January?", "Sometimes, in short spells. For reliable snow, head to Gangwon-do: the ski resorts around Pyeongchang and the mountains of Seoraksan."),
+]
+JAN_SRC = [("Seoul Metropolitan Government: 2026 Seoul Winter Festival programme (Korean)", "https://news.seoul.go.kr/culture/?p=535603"),
+  ("Visit Korea: 11 Winter Festivals to Enjoy in Korea 2026–2027", "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595020"),
+  ("Korea Meteorological Administration: climate normals 1991–2020 (Korean)", "https://data.kma.go.kr/normals/info1.do")]
+PAGES.insert([p["slug"] for p in PAGES].index("winter")+1, {"slug": "korea-in-january",
+  "title": "Korea in January 2027: Weather, What to Wear & What's On | K-Travel Kit",
+  "desc": "Korea in January 2027: Seoul, Busan and Jeju weather, what to wear, ice festivals (Hwacheon Jan 9–31, Pyeongchang Jan 1–31), skiing, and planning around Seollal on Feb 6–9.",
+  "body": JAN, "faq": JAN_FAQ, "sources": JAN_SRC})
