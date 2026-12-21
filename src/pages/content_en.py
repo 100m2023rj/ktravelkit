@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 20, 2026"
+CHECKED = "Last checked: December 21, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -149,7 +149,7 @@ EVENTS = [
   {"start": "2027-01-01", "end": "2027-03-31", "name": "N Seoul Tower closed for renovation", "where": "Namsan, Seoul", "type": "seasonal", "price": "", "note": "The tower and observatory close for about three months. The restaurants and cafes at the base stay open. The love-lock fences are being removed.", "link": "attraction-tickets.html"},
   {"start": "2026-12-23", "end": "2027-02-13", "name": "Korea Grand Sale", "where": "Nationwide", "type": "sale", "price": "Discounts", "note": "Coupons and gifts for foreign visitors at participating shops, attractions and airlines. The welcome centre is on the ground floor of Noon Square in Myeongdong (11:00–20:00 daily), with event info, lucky draws and receipt rewards.", "link": "save-money.html"},
   {"start": "2026-12-11", "end": "2027-02-09", "name": "Seoul City Hall Sky Observatory, open every evening", "where": "Seoul City Hall, 8F–9F (City Hall Stn, Lines 1 & 2)", "type": "seasonal", "price": "Free, no booking", "note": "The free viewing floors at the top of City Hall look over Deoksugung Palace, Seoul Plaza's ice rink and Sejong-daero. For the winter they stay open late every day: Mon–Thu until 21:00, Fri–Sat until 22:00, and Sundays 10:00–21:00. On December 24 and 31 they stay open until midnight.", "link": "seoul.html"},
-  {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "About ₩6,000 (last season's price)", "note": "Snow slopes built in the riverside outdoor pools, open 09:00–17:00 with a slope break 12:00–12:45. No booking; buy at the gate. Warm weather has delayed the snow: the Ttukseom and Yeouido hills were due on Dec 18 but are now reported to open on Dec 24, with Ttukseom staying open until 20:00 on Dec 24–27 and Jan 1–3, and the Children's Hall hill has moved from Dec 19 to about Dec 24 too (Korean press, Dec 15). Check the Hangang Parks notice before you go. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
+  {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "₩6,000 (free under 36 months; half price on the day you ride the Hangang Bus)", "note": "Snow slopes built in the riverside outdoor pools, open daily 09:00–17:00. Warm weather pushed the opening back from Dec 18; the city confirmed Dec 24 for both parks, with Ttukseom open until 20:00 on Dec 24–27 and Jan 1–3. Buy tickets at the gate. Ride the Hangang Bus the same day and show the stamp from the pier for 50% off. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is around 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
@@ -344,6 +344,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
+<a class="hub-card" href="seoul-itinerary.html"><span>🗺️</span><b>Seoul itinerary</b><small>3-day and 5-day plans</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -2331,6 +2332,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="getting-around-korea.html"><span>🚇</span><b>Getting around</b><small>Subway, buses, taxis, KTX and apps</small></a>
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
+<a class="hub-card" href="seoul-itinerary.html"><span>🗺️</span><b>Seoul itinerary</b><small>3-day and 5-day plans</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
@@ -2917,3 +2919,78 @@ PAGES.insert([p["slug"] for p in PAGES].index("winter")+1, {"slug": "korea-in-ja
   "title": "Korea in January 2027: Weather, What to Wear & What's On | K-Travel Kit",
   "desc": "Korea in January 2027: Seoul, Busan and Jeju weather, what to wear, ice festivals (Hwacheon Jan 9–31, Pyeongchang Jan 1–31), skiing, and planning around Seollal on Feb 6–9.",
   "body": JAN, "faq": JAN_FAQ, "sources": JAN_SRC})
+
+# ── Seoul itineraries (added 2026-12-21) ──
+ITIN = head("Seoul itinerary: 3 days and 5 days", "Two ready-made plans that group sights by neighbourhood, so you spend your time seeing Seoul rather than riding the subway. Both work in winter, with indoor backups for the coldest days.") + facts(
+    ("3 days", "Palaces, markets, Han River", "the essentials"),
+    ("5 days", "+ a day trip and a free day", "DMZ, Nami Island or skiing"),
+    ("Base", "Myeongdong or Jongno", "central for both plans"),
+    ("Pass", "Climate Card", "₩10,000 for 3 days")) + _toc([("three","3 days"),("five","5 days"),("winter","Winter swaps"),("tips","Tips")]) + """
+<section class="body">
+<h2 id="three">Seoul in 3 days</h2>
+<h3>Day 1: Palaces and old Seoul</h3>
+<ul>
+<li><b>Morning:</b> Gyeongbokgung Palace. Rent a hanbok nearby and, for now, you get in free. Catch the changing of the guard at the main gate. <a href="seoul-palaces.html">Palace guide</a></li>
+<li><b>Lunch:</b> Tongin Market or the small restaurants of Seochon, west of the palace.</li>
+<li><b>Afternoon:</b> walk through Bukchon Hanok Village (quietly; residents live there) to Insadong for tea shops and crafts.</li>
+<li><b>Evening:</b> Gwangjang Market for bindaetteok and mayak gimbap, then the lights along Cheonggyecheon Stream.</li>
+</ul>
+<h3>Day 2: Markets, the tower and the river</h3>
+<ul>
+<li><b>Morning:</b> Changdeokgung Palace and its Secret Garden (guided tour only; book ahead).</li>
+<li><b>Afternoon:</b> Myeongdong for skincare shopping and street food, then up Namsan by cable car or on foot to N Seoul Tower.</li>
+<li><b>Evening:</b> a Korean barbecue dinner, then the Han River: Yeouido or Banpo Bridge, where the fountain show runs in the warmer months.</li>
+</ul>
+<h3>Day 3: Seoul today</h3>
+<ul>
+<li><b>Morning:</b> Seongsu-dong for cafés, pop-up stores and Seoul Forest.</li>
+<li><b>Afternoon:</b> Hongdae and Yeonnam-dong: street performers, vintage shops, the Gyeongui Line Forest Park.</li>
+<li><b>Evening:</b> Hongdae's bars and clubs, or a jjimjilbang to finish the trip warm. <a href="massage-spa.html">Spas</a></li>
+</ul>
+
+<h2 id="five">Seoul in 5 days</h2>
+<p>Do the 3-day plan above, then add:</p>
+<h3>Day 4: A day trip</h3>
+<ul>
+<li><b>DMZ:</b> only on an organised tour; bring your passport. <a href="tours.html">Tours</a></li>
+<li><b>Nami Island and Gapyeong:</b> about 1.5 hours away; easy to combine with the Garden of Morning Calm's winter lights.</li>
+<li><b>Winter:</b> a ski resort or an ice festival instead. <a href="ski-korea.html">Skiing</a> · <a href="ice-fishing-festivals.html">Ice festivals</a></li>
+</ul>
+<h3>Day 5: Gangnam and Jamsil, or your own pick</h3>
+<ul>
+<li><b>Morning:</b> Bongeunsa Temple and the Starfield Library at COEX.</li>
+<li><b>Afternoon:</b> Lotte World Tower's Seoul Sky observatory, or Lotte World if you're with kids.</li>
+<li><b>Or:</b> a hair or skin appointment, a cooking class, or a second palace (Deoksugung is small and lovely). <a href="activities.html">Activities</a></li>
+</ul>
+
+<h2 id="winter">Winter swaps</h2>
+<div class="scroll"><table><thead><tr><th>Too cold for…</th><th>Do this instead</th></tr></thead><tbody>
+<tr><td>Bukchon and Seochon walks</td><td>The National Museum of Korea (free) or the National Folk Museum inside Gyeongbokgung</td></tr>
+<tr><td>Namsan on foot</td><td>The cable car, or Lotte World Tower's observatory</td></tr>
+<tr><td>Han River at night</td><td>The Seoul Lantern Festival on Cheonggyecheon (until Jan 31) or a Han River cruise</td></tr>
+<tr><td>Street-food crawls</td><td>Covered markets: Gwangjang, Mangwon, Namdaemun</td></tr>
+</tbody></table></div>
+<p>Seasonal events for your dates: <a href="whats-on.html">What's on</a> · <a href="korea-in-january.html">Korea in January</a></p>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li><b>Closing days:</b> Gyeongbokgung closes on Tuesdays; Changdeokgung, Changgyeonggung and Deoksugung close on Mondays. Swap days around if needed.</li>
+<li>Get a <b>Climate Card</b> or T-money card on day 1. <a href="getting-around-korea.html">Getting around</a></li>
+<li>Stay central so every day starts close by. <a href="where-to-stay-korea.html">Where to stay</a></li>
+<li>Book the Secret Garden tour, popular restaurants and any day tour a few days ahead.</li>
+<li>Going on to Busan? Take the KTX (about 2.5 hours) on day 4 or 5. <a href="busan.html">Busan guide</a></li>
+</ul>
+</section>
+"""
+ITIN_FAQ = [
+  ("Is 3 days enough for Seoul?", "Enough for the highlights: two or three palaces, the main markets, N Seoul Tower, the Han River and a couple of neighbourhoods. Five days lets you add a day trip and slow down."),
+  ("What should I not miss in Seoul?", "Gyeongbokgung Palace, Bukchon Hanok Village, Gwangjang Market, N Seoul Tower and an evening by the Han River are the classics most first-time visitors are glad they saw."),
+  ("Which palace is closed on which day?", "Gyeongbokgung closes on Tuesdays. Changdeokgung, Changgyeonggung and Deoksugung close on Mondays."),
+  ("Can I visit the DMZ on my own?", "No. The Joint Security Area and most DMZ sites can only be visited on an organised tour, and you need your passport."),
+]
+ITIN_SRC = [("Visit Korea: suggested itineraries", "https://english.visitkorea.or.kr/"),
+  ("Cultural Heritage Administration: Royal Palaces and Tombs (opening days)", "https://royal.khs.go.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("seoul")+1, {"slug": "seoul-itinerary",
+  "title": "Seoul Itinerary: 3 Days and 5 Days (with Winter Swaps) | K-Travel Kit",
+  "desc": "A 3-day and a 5-day Seoul itinerary grouped by neighbourhood: palaces, Bukchon, markets, N Seoul Tower, Seongsu, Hongdae, a DMZ or ski day trip, and indoor swaps for cold days.",
+  "body": ITIN, "faq": ITIN_FAQ, "sources": ITIN_SRC})
