@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 21, 2026"
+CHECKED = "Last checked: December 22, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -345,6 +345,7 @@ DO_HUB = head("Tours, Tickets &amp; Activities", "The best-value ways to see Kor
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
 <a class="hub-card" href="seoul-itinerary.html"><span>🗺️</span><b>Seoul itinerary</b><small>3-day and 5-day plans</small></a>
+<a class="hub-card" href="muslim-friendly-korea.html"><span>🕌</span><b>Muslim-friendly travel</b><small>Halal food, mosques, prayer rooms</small></a>
 <a class="hub-card hot" href="last-minute-deals.html"><span>⏰</span><b>Last-minute deals</b><small>Unsold spots, discounted</small></a>
 </div>
 <h2>How to get the best value</h2>
@@ -2333,6 +2334,7 @@ PLAN = head("Plan Your Korea Trip", "Everything to sort out before and during yo
 <a class="hub-card" href="korean-etiquette.html"><span>🙇</span><b>Etiquette</b><small>Table manners, tipping, temples</small></a>
 <a class="hub-card" href="where-to-stay-korea.html"><span>🏨</span><b>Where to stay</b><small>Hotels, hanok, guesthouses, areas</small></a>
 <a class="hub-card" href="seoul-itinerary.html"><span>🗺️</span><b>Seoul itinerary</b><small>3-day and 5-day plans</small></a>
+<a class="hub-card" href="muslim-friendly-korea.html"><span>🕌</span><b>Muslim-friendly travel</b><small>Halal food, mosques, prayer rooms</small></a>
 <a class="hub-card" href="p-seoul-private-car-charter"><span>🚐</span><b>Private car</b><small>Driver for up to 8 people</small></a>
 </div>
 <h2>Money and practical help</h2>
@@ -2994,3 +2996,66 @@ PAGES.insert([p["slug"] for p in PAGES].index("seoul")+1, {"slug": "seoul-itiner
   "title": "Seoul Itinerary: 3 Days and 5 Days (with Winter Swaps) | K-Travel Kit",
   "desc": "A 3-day and a 5-day Seoul itinerary grouped by neighbourhood: palaces, Bukchon, markets, N Seoul Tower, Seongsu, Hongdae, a DMZ or ski day trip, and indoor swaps for cold days.",
   "body": ITIN, "faq": ITIN_FAQ, "sources": ITIN_SRC})
+
+# ── Muslim-friendly Korea (added 2026-12-22) ──
+MUSLIM = head("Muslim-friendly travel in Korea: halal food, mosques and prayer rooms", "Korea is not a Muslim country, but halal food and places to pray are easier to find than many visitors expect, if you know what the restaurant labels mean and where to look.") + facts(
+    ("Main mosque", "Seoul Central Mosque", "Itaewon, since 1976"),
+    ("Halal certifier", "Korea Muslim Federation", "the KMF logo is the one to trust"),
+    ("Restaurant labels", "4 levels", "from certified to pork-free"),
+    ("Prayer rooms", "Airport, malls, sights", "look for the sign")) + _toc([("labels","Restaurant labels"),("where","Where to eat"),("pray","Mosques and prayer rooms"),("tips","Food tips"),("ramadan","Ramadan 2027")]) + """
+<section class="body">
+<h2 id="labels">What the restaurant labels mean</h2>
+<p>The Korea Tourism Organization (KTO) sorts Muslim-friendly restaurants into four levels. They are not the same, so check which one a place has before you sit down.</p>
+<div class="scroll"><table><thead><tr><th>Level</th><th>What it means</th></tr></thead><tbody>
+<tr><td><b>Halal certified</b></td><td>Certified by an accredited body, usually the Korea Muslim Federation (KMF). The safest choice.</td></tr>
+<tr><td><b>Self-certified</b></td><td>All food is halal, vouched for by the Muslim owner rather than an agency. Many long-running places in Itaewon are in this group.</td></tr>
+<tr><td><b>Muslim-friendly</b></td><td>Some halal dishes on the menu, but not all, and alcohol may be served.</td></tr>
+<tr><td><b>Pork-free</b></td><td>No pork, but the other meat is not necessarily halal.</td></tr>
+</tbody></table></div>
+<p>Lists of these restaurants are not always kept up to date, so if certification matters to you, look for the KMF certificate on the wall or ask.</p>
+
+<h2 id="where">Where to eat</h2>
+<ul>
+<li><b>Itaewon</b> (Seoul): the street leading up to the Seoul Central Mosque has the biggest cluster of halal restaurants, butchers and grocery shops in the country, including halal Korean food such as bulgogi and fried chicken.</li>
+<li><b>Myeongdong, Dongdaemun and Gangnam</b>: a growing number of halal and Muslim-friendly restaurants aimed at visitors.</li>
+<li><b>Busan and Jeju</b>: fewer options, mostly near the Busan mosque (Geumjeong-gu) and in tourist areas. Plan meals ahead.</li>
+<li><b>Temple food and vegan restaurants</b>: no meat or alcohol at all, and a good way to eat Korean food safely anywhere.</li>
+<li>Seafood restaurants are another fallback, but check what the broth is made from.</li>
+</ul>
+
+<h2 id="pray">Mosques and prayer rooms</h2>
+<ul>
+<li><b>Seoul Central Mosque</b>, Itaewon (39 Usadan-ro 10-gil, Yongsan-gu): Korea's main mosque, opened in 1976. Friday prayers draw a large crowd. Itaewon Station (Line 6), Exit 3, then about 10 minutes uphill. Visitors are welcome outside prayer times; dress modestly.</li>
+<li>Other cities, including <b>Busan, Incheon, Daegu and Gwangju</b>, have smaller mosques.</li>
+<li><b>Incheon Airport</b> has prayer rooms in both terminals, open 24 hours. Follow the "Prayer Room" signs or ask an information desk.</li>
+<li><b>Prayer rooms at tourist sites:</b> KTO encourages local governments and attractions to provide space for prayer, and has given prayer mats and qibla compasses to hotels with prayer rooms. You'll find them at places such as COEX, Nami Island and some ski resorts and festivals; the Hwacheon ice festival had one in 2026. <a href="ice-fishing-festivals.html">Ice festivals</a></li>
+<li>Hotels near Itaewon often have prayer mats and a qibla direction on request. <a href="where-to-stay-korea.html">Where to stay</a></li>
+</ul>
+
+<h2 id="tips">Food tips</h2>
+<ul>
+<li>Many Korean soups and stews are made with pork or beef bone broth, even when the main ingredient is vegetables or tofu. Ask: <b>"Dwaeji-gogi deureo-gayo?"</b> (Does it have pork?)</li>
+<li>Kimchi itself has no meat, but kimchi stew (<i>kimchi-jjigae</i>) usually contains pork.</li>
+<li>Convenience-store snacks: check labels for pork (돼지고기), lard (돈지) and gelatin (젤라틴).</li>
+<li>Cooking wine and alcohol are common in marinades and sauces.</li>
+<li>Many halal restaurants in Itaewon close for Friday prayers or keep short hours; check before you go.</li>
+</ul>
+
+<h2 id="ramadan">Ramadan 2027</h2>
+<p>Ramadan is expected to begin around February 8, 2027 and end around March 9, depending on the moon sighting. It overlaps with Seollal (Lunar New Year, February 6–9), when some restaurants close. Restaurants in Itaewon usually open for iftar; ask the Seoul Central Mosque about community iftar meals.</p>
+<p>See also: <a href="kfood.html">Korean food guide</a> · <a href="korean-etiquette.html">etiquette</a> · <a href="seoul-itinerary.html">Seoul itinerary</a></p>
+</section>
+"""
+MUSLIM_FAQ = [
+  ("Is Korea Muslim-friendly?", "Increasingly so. Seoul has a central mosque in Itaewon, halal restaurants in several tourist areas, and prayer rooms at Incheon Airport and some malls and attractions. Outside Seoul, options are fewer, so plan meals ahead."),
+  ("How do I find halal food in Seoul?", "Itaewon, around the Seoul Central Mosque, has the most halal restaurants. Look for the Korea Muslim Federation (KMF) certificate for full certification; 'Muslim-friendly' and 'pork-free' places are not fully halal."),
+  ("Are there prayer rooms at Incheon Airport?", "Yes. Both terminals have prayer rooms open 24 hours; follow the 'Prayer Room' signs or ask an information desk."),
+  ("Is Korean food halal?", "Not by default. Many dishes use pork or pork broth, and alcohol is common in sauces. Temple food, vegan restaurants and certified halal Korean restaurants are safe options."),
+]
+MUSLIM_SRC = [("Visit Korea: Muslim-friendly travel (restaurant categories and prayer rooms)", "https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do"),
+  ("Incheon tourism: mosques and Muslim-friendly services", "https://eng-itour.incheon.go.kr/cmn/board/BBSMSTR_000000000080/3034bbsDetail.do"),
+  ("Korea Muslim Federation", "http://www.koreaislam.org/")]
+PAGES.insert([p["slug"] for p in PAGES].index("korean-etiquette")+1, {"slug": "muslim-friendly-korea",
+  "title": "Muslim-Friendly Korea: Halal Food, Seoul Central Mosque & Prayer Rooms (2026–27) | K-Travel Kit",
+  "desc": "Halal travel in Korea: KTO's four restaurant labels explained, where to eat halal in Seoul, Busan and Jeju, Seoul Central Mosque, airport prayer rooms, food tips and Ramadan 2027.",
+  "body": MUSLIM, "faq": MUSLIM_FAQ, "sources": MUSLIM_SRC})
