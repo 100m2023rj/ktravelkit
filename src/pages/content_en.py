@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 22, 2026"
+CHECKED = "Last checked: December 23, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -152,7 +152,9 @@ EVENTS = [
   {"start": "2026-12-24", "end": "2027-02-14", "name": "Han River snow sledding hills", "where": "Yeouido and Ttukseom Hangang Parks", "type": "seasonal", "price": "₩6,000 (free under 36 months; half price on the day you ride the Hangang Bus)", "note": "Snow slopes built in the riverside outdoor pools, open daily 09:00–17:00. Warm weather pushed the opening back from Dec 18; the city confirmed Dec 24 for both parks, with Ttukseom open until 20:00 on Dec 24–27 and Jan 1–3. Buy tickets at the gate. Ride the Hangang Bus the same day and show the stamp from the pier for 50% off. Can close for bad weather or fine-dust alerts.", "link": "winter.html"},
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
-  {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is around 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
+  {"start": "2026-11-28", "end": "2027-01-10", "name": "Haeundae Light Festival", "where": "Haeundae Beach and Gunam-ro, Busan", "type": "festival", "price": "Free", "note": "Busan's winter light festival, 18:00–23:00 nightly. This year's theme takes you on a 'deep dive' into the sea, with a 30 m tunnel of light and a giant ship sculpture; artificial snow on Christmas. Haeundae Station (Line 2).", "link": "busan.html"},
+  {"start": "2026-12-31", "end": "2027-01-01", "name": "East-coast New Year sunrise festivals", "where": "Gangneung (Gyeongpo, Jeongdongjin, Jumunjin), Pohang Homigot, Ulsan Ganjeolgot", "type": "festival", "price": "Free", "note": "Concerts, countdowns and fireworks on New Year's Eve, then the first sunrise of 2027 (about 07:31–07:40). Roads and trains are packed; book KTX to Gangneung or Jeongdongjin early. <a href=\"new-year-sunrise-korea.html\">Where to watch</a>", "link": "new-year-sunrise-korea.html"},
+  {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is at 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
   {"start": "2027-01-03", "end": "2027-01-03", "name": "Hanbok Runway at Gwanghwamun", "where": "Gwanghwamun Square (lawn)", "type": "festival", "price": "Free to watch", "note": "Part of the Seoul Winter Festival: members of the public walk a runway in hanbok, 14:00. Sign-up to take part closed on Dec 23; anyone can watch.", "link": "whats-on.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown, 23:15 to 00:25: the bell is struck 33 times at midnight, with a media-facade show on the pavilion. Huge crowds and road closures around Jonggak from early evening, so arrive early and use Jonggak or Jongno 3-ga Station.", "link": "winter.html"},
@@ -245,7 +247,7 @@ WHATS_ON = head("What's On in Korea", "Festivals, holidays and seasonal events a
 <p class="ev-key"><span class="ev-tag t-festival">Festival</span> <span class="ev-tag t-holiday">Holiday</span> <span class="ev-tag t-sale">Sale</span> <span class="ev-tag t-seasonal">Seasonal</span> · Events happening today are marked <b class="now-mark">Now on</b>.</p>
 """ + _ev_months() + """
 <div class="note">Dates come from organizers and official announcements and can change, especially for ice festivals that depend on the weather. Check the official site before you travel. See something missing? <a href="mailto:info@ktravelkit.com?subject=Event%20suggestion">Tell us</a>.</div>
-<p>Planning around the cold? See <a href="what-to-wear.html">what to wear</a>, <a href="korea-in-january.html">Korea in January</a> and <a href="winter.html">the full winter guide</a>.</p>
+<p>Planning around the cold? See <a href="what-to-wear.html">what to wear</a>, <a href="korea-in-january.html">Korea in January</a>, <a href="new-year-sunrise-korea.html">New Year sunrise spots</a> and <a href="winter.html">the full winter guide</a>.</p>
 </section>
 """ + EVENT_JS
 WHATS_ON_FAQ = [
@@ -2877,7 +2879,7 @@ JAN = head("Korea in January 2027: weather, what to wear and what's on", "The co
 
 <h2 id="events">What's on in January 2027</h2>
 <div class="scroll"><table><thead><tr><th>Dates</th><th>Event</th><th>Where</th></tr></thead><tbody>
-<tr><td class="num">Jan 1</td><td>New Year sunrise festivals and a public holiday</td><td>Achasan (Seoul), Jeongdongjin (Gangneung), Haeundae (Busan), Seongsan Ilchulbong (Jeju)</td></tr>
+<tr><td class="num">Jan 1</td><td>New Year sunrise festivals and a public holiday (<a href="new-year-sunrise-korea.html">best spots</a>)</td><td>Achasan (Seoul), Jeongdongjin (Gangneung), Haeundae (Busan), Seongsan Ilchulbong (Jeju)</td></tr>
 <tr><td class="num">Jan 1 – 31</td><td>Pyeongchang Trout Festival</td><td>Jinbu, Pyeongchang</td></tr>
 <tr><td class="num">Jan 3</td><td>Hanbok Runway</td><td>Gwanghwamun Square</td></tr>
 <tr><td class="num">Jan 9 – 31</td><td>Hwacheon Sancheoneo Ice Festival</td><td>Hwacheon, Gangwon-do</td></tr>
@@ -3059,3 +3061,76 @@ PAGES.insert([p["slug"] for p in PAGES].index("korean-etiquette")+1, {"slug": "m
   "title": "Muslim-Friendly Korea: Halal Food, Seoul Central Mosque & Prayer Rooms (2026–27) | K-Travel Kit",
   "desc": "Halal travel in Korea: KTO's four restaurant labels explained, where to eat halal in Seoul, Busan and Jeju, Seoul Central Mosque, airport prayer rooms, food tips and Ramadan 2027.",
   "body": MUSLIM, "faq": MUSLIM_FAQ, "sources": MUSLIM_SRC})
+
+# ── New Year sunrise (added 2026-12-23) ──
+SUNRISE = head("Where to watch the first sunrise of 2027 in Korea", "Watching the first sunrise of the year (haedoji) is a Korean New Year tradition. Here are the best spots in Seoul and on the coast, the sunrise times for January 1, 2027, and how to get there.") + facts(
+    ("Seoul", "07:47", "sunrise on Jan 1, 2027"),
+    ("Busan / Ulsan", "07:31–07:32", "earliest on the mainland"),
+    ("Gangneung / Jeju", "07:38–07:40", "east coast and island"),
+    ("Arrive", "30–40 min early", "best spots fill up")) + _toc([("times","Sunrise times"),("seoul","In Seoul"),("coast","On the coast"),("go","Getting there"),("tips","Tips")]) + """
+<section class="body">
+<h2 id="times">Sunrise times on January 1, 2027</h2>
+<div class="scroll"><table><thead><tr><th>Place</th><th>Sunrise</th></tr></thead><tbody>
+<tr><td>Dokdo (first in Korea)</td><td class="num">07:26</td></tr>
+<tr><td>Ganjeolgot, Ulsan</td><td class="num">07:31</td></tr>
+<tr><td>Busan (Haeundae)</td><td class="num">07:32</td></tr>
+<tr><td>Jeju</td><td class="num">07:38</td></tr>
+<tr><td>Jeongdongjin, Gangneung</td><td class="num">07:39</td></tr>
+<tr><td>Gangneung</td><td class="num">07:40</td></tr>
+<tr><td>Seoul</td><td class="num">07:47</td></tr>
+</tbody></table></div>
+<p>Times are for sea level, from the Korea Astronomy and Space Science Institute. From a hilltop you see the sun about 2 minutes earlier for every 100 m of height.</p>
+
+<h2 id="seoul">In Seoul</h2>
+<ul>
+<li><b>Achasan</b> (Gwangjin-gu): the most popular spot, with a free festival 06:00–10:00 on January 1: a light tunnel, laser show, wishing tree and free hot snacks. Achasan or Gwangnaru Station (Line 5), then a 20–30 minute climb.</li>
+<li><b>Namsan</b>: views over the city from the area around N Seoul Tower; walk up from Myeongdong.</li>
+<li><b>Inwangsan</b>: a short, steep climb with a view over Gyeongbokgung and the old city wall.</li>
+<li><b>Eungbongsan</b>: a small hill over the Han River and Seoul Forest; an easy 15-minute walk from Eungbong Station.</li>
+<li>The Seoul city government lists 16 hills and parks for New Year sunrise viewing; most have no event, just a crowd.</li>
+</ul>
+
+<h2 id="coast">On the coast</h2>
+<div class="scroll"><table><thead><tr><th>Place</th><th>What's special</th><th>New Year events</th></tr></thead><tbody>
+<tr><td><b>Jeongdongjin and Gyeongpo, Gangneung</b></td><td>Jeongdongjin station sits right on the beach; the classic Korean sunrise trip</td><td>Concerts, countdown and fireworks on Dec 31; new this year, a fireworks show at Jumunjin</td></tr>
+<tr><td><b>Homigot, Pohang</b></td><td>The famous "Hand of Harmony" sculpture rising from the sea</td><td>The 29th Homigot New Year festival, Dec 31–Jan 1</td></tr>
+<tr><td><b>Ganjeolgot, Ulsan</b></td><td>One of the first places on the mainland to see the sun</td><td>Year-end concert, then a drone show and fireworks from 05:00 on Jan 1</td></tr>
+<tr><td><b>Haeundae and Gwangalli, Busan</b></td><td>Easy to reach by subway; combine with the Haeundae Light Festival</td><td>Light festival until Jan 10</td></tr>
+<tr><td><b>Seongsan Ilchulbong, Jeju</b></td><td>"Sunrise Peak", a volcanic crater above the sea</td><td>Usually a sunrise festival around New Year; the summit climb on Jan 1 is limited to people who registered in advance</td></tr>
+</tbody></table></div>
+
+<h2 id="go">Getting there</h2>
+<ul>
+<li><b>Gangneung / Jeongdongjin:</b> KTX from Seoul Station or Cheongnyangni, about 2 hours. Extra New Year trains sell out fast; book now in the Korail app.</li>
+<li><b>Busan:</b> KTX to Busan, then subway Line 2 to Haeundae.</li>
+<li><b>Pohang / Ulsan:</b> KTX to Pohang or Ulsan, then local buses or a taxi. Roads to Homigot and Ganjeolgot are jammed before dawn; leave very early.</li>
+<li><b>Day tours</b> from Seoul run overnight sunrise trips to the east coast. <a href="tours.html">Tours</a></li>
+<li>In Seoul, trains start around 05:30; check whether your line runs extra early on January 1. <a href="getting-around-korea.html">Getting around</a></li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li>It's very cold before dawn, especially on the windy coast: thermals, a padded coat, gloves, a hat and hand warmers.</li>
+<li>Bring a torch for dark paths and icy hill trails.</li>
+<li>Book accommodation for December 31 now; the coast is fully booked. <a href="where-to-stay-korea.html">Where to stay</a></li>
+<li>Have tteokguk (rice-cake soup) afterwards: eating it on New Year's Day is said to make you a year older.</li>
+<li>If the sky is cloudy, many people still go; the festivals go ahead either way.</li>
+</ul>
+<p>See also: <a href="whats-on.html">What's on</a> · <a href="korea-in-january.html">Korea in January</a></p>
+</section>
+"""
+SUNRISE_FAQ = [
+  ("What time is sunrise in Seoul on January 1, 2027?", "About 07:47 at sea level. From a hilltop such as Achasan or Namsan you see it a couple of minutes earlier."),
+  ("Where is the first sunrise in Korea?", "Dokdo, at about 07:26. On the mainland, Ganjeolgot in Ulsan and Haeundae in Busan see it first, around 07:31–07:32."),
+  ("What is the best New Year sunrise spot near Seoul?", "Achasan, which has a free festival from 06:00 to 10:00 on January 1. For a sea sunrise, take the KTX to Jeongdongjin in Gangneung."),
+  ("Do I need to book anything?", "Book trains and accommodation early. The Seongsan Ilchulbong summit climb on January 1 is usually limited to people who registered in advance."),
+]
+SUNRISE_SRC = [("Korea Astronomy and Space Science Institute: sunrise and sunset times (Korean)", "https://astro.kasi.re.kr/life/pageView/9"),
+  ("Visit Korea: 2027 Achasan New Year festival", "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_2_1.jsp?cid=674004"),
+  ("Visit Korea: 2027 Ganjeolgot sunrise festival", "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_2_1.jsp?cid=141375"),
+  ("Busan Metropolitan City: 13th Haeundae Light Festival", "https://www.busan.go.kr/zht/bsnews01/1765143"),
+  ("Seoul Metropolitan Government: New Year sunrise spots in Seoul (Korean)", "https://www.seoul.go.kr/story/sunrise/mobile.html")]
+PAGES.insert([p["slug"] for p in PAGES].index("korea-in-january")+1, {"slug": "new-year-sunrise-korea",
+  "title": "New Year Sunrise in Korea 2027: Best Spots & Sunrise Times (Seoul, Gangneung, Busan, Jeju) | K-Travel Kit",
+  "desc": "Where to watch the first sunrise of 2027 in Korea: sunrise times for Jan 1 (Seoul 07:47, Busan 07:32), Achasan, Jeongdongjin, Homigot, Ganjeolgot, Haeundae and Seongsan Ilchulbong, with events and transport.",
+  "body": SUNRISE, "faq": SUNRISE_FAQ, "sources": SUNRISE_SRC})
