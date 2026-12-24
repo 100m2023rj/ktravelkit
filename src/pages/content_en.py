@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 23, 2026"
+CHECKED = "Last checked: December 24, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -153,6 +153,7 @@ EVENTS = [
   {"start": "2026-12-24", "end": "2026-12-27", "name": "Han River Christmas market", "where": "Ttukseom Hangang Park", "type": "festival", "price": "Free entry", "note": "A riverside Christmas market with stalls, food trucks and carol performances, 13:00–21:00, at the Jabeolle building and under Cheongdam Bridge. A Finnish-style night sauna runs at the same park Dec 24–31 (sign-up required).", "link": "winter.html"},
   {"start": "2026-12-19", "end": "2026-12-27", "name": "Hangang River Festival (winter)", "where": "Yeouido and Banpo Hangang Parks", "type": "festival", "price": "Free; yacht and cruise trips paid", "note": "Free heated dome lounges decorated with traditional dancheong patterns at the Yeouido event plaza (13:00–20:00), a kite-flying festival for New Year wishes next to the Yeouido Han River Bus pier on Dec 26–27 (13:00–18:00), and winter yacht and cruise trips at 20–30% off.", "link": "whats-on.html"},
   {"start": "2026-11-28", "end": "2027-01-10", "name": "Haeundae Light Festival", "where": "Haeundae Beach and Gunam-ro, Busan", "type": "festival", "price": "Free", "note": "Busan's winter light festival, 18:00–23:00 nightly. This year's theme takes you on a 'deep dive' into the sea, with a 30 m tunnel of light and a giant ship sculpture; artificial snow on Christmas. Haeundae Station (Line 2).", "link": "busan.html"},
+  {"start": "2026-12-31", "end": "2026-12-31", "name": "Gwangalli drone show: 2027 countdown", "where": "Gwangalli Beach, Busan (Gwangan Station, Line 2)", "type": "festival", "price": "Free", "note": "A special New Year's Eve show with about 3,000 drones and lasers over Gwangan Bridge at 23:50. The regular drone show runs every Saturday at 19:00 and 21:00 (about 12 minutes); it can be cancelled for wind or rain. <a href=\"busan-at-night.html\">Busan at night</a>", "link": "busan-at-night.html"},
   {"start": "2026-12-31", "end": "2027-01-01", "name": "East-coast New Year sunrise festivals", "where": "Gangneung (Gyeongpo, Jeongdongjin, Jumunjin), Pohang Homigot, Ulsan Ganjeolgot", "type": "festival", "price": "Free", "note": "Concerts, countdowns and fireworks on New Year's Eve, then the first sunrise of 2027 (about 07:31–07:40). Roads and trains are packed; book KTX to Gangneung or Jeongdongjin early. <a href=\"new-year-sunrise-korea.html\">Where to watch</a>", "link": "new-year-sunrise-korea.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "Achasan New Year sunrise festival", "where": "Achasan Eoullim Square, Gwangjin-gu (Line 5, Achasan or Gwangnaru Station)", "type": "festival", "price": "Free", "note": "One of Seoul's most popular spots to watch the first sunrise of the year, 06:00–10:00, with a light tunnel, a laser show, a wishing tree and free hot snacks while they last. Sunrise in Seoul is at 07:47; the path is dark and icy, so bring a torch and warm layers.", "link": "whats-on.html"},
   {"start": "2027-01-03", "end": "2027-01-03", "name": "Hanbok Runway at Gwanghwamun", "where": "Gwanghwamun Square (lawn)", "type": "festival", "price": "Free to watch", "note": "Part of the Seoul Winter Festival: members of the public walk a runway in hanbok, 14:00. Sign-up to take part closed on Dec 23; anyone can watch.", "link": "whats-on.html"},
@@ -2176,7 +2177,7 @@ BUSAN_SIGHTS = [
     ("haeundae", "Haeundae Beach", "Haeundae · Haeundae Station (Line 2)",
      "Korea's best-known city beach, lined with hotels and seafood restaurants. In winter it hosts light displays and the polar-bear swim in January. Haeundae Blueline Park's beach train and sky capsules run along the old coastal railway towards Songjeong."),
     ("gwangalli", "Gwangalli Beach and Gwangan Bridge", "Suyeong · Gwangan or Geumnyeonsan Station (Line 2)",
-     "A smaller beach facing the Gwangan suspension bridge, which is lit up every night. Bars and cafes line the waterfront; regular drone shows are held over the beach."),
+     "A smaller beach facing the Gwangan suspension bridge, which is lit up every night. Bars and cafes line the waterfront, and a free drone show runs over the beach every Saturday night. <a href='busan-at-night.html'>Busan at night</a>"),
     ("gamcheon", "Gamcheon Culture Village", "Saha · bus from Toseong Station (Line 1)",
      "Brightly painted houses stacked up a hillside, with murals, small galleries and viewpoints. It's a residential area, so keep noise down. Take a minibus up and walk down."),
     ("jagalchi", "Jagalchi Fish Market and Nampo-dong", "Jung-gu · Jagalchi Station (Line 1)",
@@ -3134,3 +3135,72 @@ PAGES.insert([p["slug"] for p in PAGES].index("korea-in-january")+1, {"slug": "n
   "title": "New Year Sunrise in Korea 2027: Best Spots & Sunrise Times (Seoul, Gangneung, Busan, Jeju) | K-Travel Kit",
   "desc": "Where to watch the first sunrise of 2027 in Korea: sunrise times for Jan 1 (Seoul 07:47, Busan 07:32), Achasan, Jeongdongjin, Homigot, Ganjeolgot, Haeundae and Seongsan Ilchulbong, with events and transport.",
   "body": SUNRISE, "faq": SUNRISE_FAQ, "sources": SUNRISE_SRC})
+
+# ── Busan at night (added 2026-12-24) ──
+BUSANNIGHT = head("Busan at night: drone shows, light festivals, night views and night markets", "Busan is at its best after dark: a lit-up suspension bridge, drone shows over the beach every Saturday, a winter light festival and Korea's first permanent night market.") + facts(
+    ("Drone show", "Every Saturday", "19:00 and 21:00 in winter"),
+    ("Light festival", "Until Jan 10, 2027", "Haeundae, 18:00–23:00"),
+    ("Night market", "Bupyeong Kkangtong", "Korea's first permanent one"),
+    ("Cost", "Mostly free", "")) + _toc([("drone","Gwangalli drone show"),("lights","Haeundae Light Festival"),("views","Night views"),("markets","Night markets"),("plan","A night plan")]) + """
+<section class="body">
+<h2 id="drone">Gwangalli drone show</h2>
+<p>Every Saturday, about 1,000 drones draw pictures in the sky above Gwangalli Beach, with the lit-up Gwangan Bridge behind them. Each show lasts about 12 minutes and you can watch from anywhere on the beach; it's free.</p>
+<ul>
+<li><b>Times:</b> 19:00 and 21:00 from October to February; 20:00 and 22:00 from March to September.</li>
+<li><b>Special shows</b> with up to 3,000 drones mark New Year's Eve, Seollal and Chuseok. On <b>December 31, 2026</b> the 2027 countdown show starts at 23:50.</li>
+<li>Shows can be cancelled or delayed for rain or wind, sometimes on the day. Check the official site before you go.</li>
+<li>Gwangan Station or Geumnyeonsan Station (Line 2), then a 5–10 minute walk.</li>
+</ul>
+
+<h2 id="lights">Haeundae Light Festival</h2>
+<p>Busan's winter light festival fills Haeundae Beach and Gunam-ro, the street leading from Haeundae Station to the sand. This year's theme is a "deep dive" into the sea, with a 30-metre tunnel of light and a giant ship sculpture.</p>
+<ul>
+<li><b>Dates:</b> November 28, 2026 to January 10, 2027.</li>
+<li><b>Lights on:</b> 18:00–23:00, free.</li>
+<li>Haeundae Station (Line 2), exit 3 or 5, then walk down Gunam-ro.</li>
+</ul>
+
+<h2 id="views">Night views</h2>
+<ul>
+<li><b>Gwangan Bridge</b> is lit every night. The best views are from Gwangalli Beach and from Millak Waterside Park at its eastern end.</li>
+<li><b>Hwangnyeongsan</b>: a hilltop viewpoint over the whole city and harbour. Go by taxi; it's cold and windy in winter.</li>
+<li><b>Busan X the Sky</b>, the observatory at the top of the LCT tower in Haeundae, open into the evening.</li>
+<li><b>The Marine City skyline</b> in Haeundae, seen from Dongbaekseom island's coastal path or from the Gwangan Bridge side.</li>
+<li><b>Busan Tower</b> in Yongdusan Park above Nampo-dong, for a view of the old port.</li>
+<li>Evening harbour and river cruises run from Haeundae and the Suyeong River; the city also promotes night walks and dinner cruises under its "Starry Night Busan" programme.</li>
+</ul>
+
+<h2 id="markets">Night markets and late food</h2>
+<ul>
+<li><b>Bupyeong Kkangtong Market</b> (Nampo-dong): Korea's first permanent night market, opened in 2013. In the evenings, stalls in the covered market sell skewers, fried snacks, eomuk (fish cake) and dishes from around the world. Jagalchi Station (Line 1).</li>
+<li><b>BIFF Square</b> next door: famous for <i>ssiat hotteok</i> (seed-filled pancakes) and street snacks into the evening.</li>
+<li><b>Gukje Market</b>: busy by day; some food alleys stay open into the evening.</li>
+<li><b>Seomyeon</b>: the late-night district for barbecue, dwaeji gukbap (pork soup) and bars.</li>
+<li><b>Gwangalli</b> waterfront: raw-fish restaurants and bars facing the bridge.</li>
+</ul>
+
+<h2 id="plan">A Saturday night plan</h2>
+<ol>
+<li><b>17:30</b> Sunset and early dinner in Haeundae.</li>
+<li><b>18:00</b> Walk the Haeundae Light Festival along Gunam-ro and the beach (until January 10).</li>
+<li><b>19:30</b> Subway or taxi to Gwangalli (about 15 minutes).</li>
+<li><b>21:00</b> Drone show over Gwangan Bridge, then a drink on the waterfront.</li>
+</ol>
+<p>On other nights, swap the drone show for Bupyeong Kkangtong Market and Busan Tower in the old town.</p>
+<p>See also: <a href="busan.html">Busan guide</a> · <a href="where-to-stay-korea.html">where to stay in Busan</a> · <a href="whats-on.html">What's on</a> · <a href="new-year-sunrise-korea.html">New Year sunrise</a></p>
+</section>
+"""
+BUSANNIGHT_FAQ = [
+  ("When is the Gwangalli drone show?", "Every Saturday at Gwangalli Beach: 19:00 and 21:00 from October to February, and 20:00 and 22:00 from March to September. Each show lasts about 12 minutes and is free."),
+  ("Is there a drone show on New Year's Eve in Busan?", "Yes. On December 31, 2026 a special show with about 3,000 drones and lasers starts at 23:50 at Gwangalli Beach."),
+  ("When is the Haeundae Light Festival?", "November 28, 2026 to January 10, 2027, with the lights on from 18:00 to 23:00. Entry is free."),
+  ("What is the best night market in Busan?", "Bupyeong Kkangtong Market in Nampo-dong, Korea's first permanent night market, is the best known. BIFF Square next door is good for street snacks."),
+]
+BUSANNIGHT_SRC = [("Busan Metropolitan City: Gwangalli M Drone Light Show, December schedule", "https://www.busan.go.kr/eng/bsnews01/1766064"),
+  ("Busan Metropolitan City: 13th Haeundae Light Festival", "https://www.busan.go.kr/zht/bsnews01/1765143"),
+  ("Gwangalli M Drone Light Show (official)", "https://www.gwangallimdrone.co.kr/en/home"),
+  ("Visit Busan", "https://www.visitbusan.net/")]
+PAGES.insert([p["slug"] for p in PAGES].index("busan")+1, {"slug": "busan-at-night",
+  "title": "Busan at Night: Gwangalli Drone Show, Haeundae Light Festival, Night Views & Markets | K-Travel Kit",
+  "desc": "Busan after dark: the Gwangalli drone show every Saturday (19:00 and 21:00 in winter, 23:50 countdown on Dec 31), Haeundae Light Festival until Jan 10, Gwangan Bridge views and Bupyeong Kkangtong night market.",
+  "body": BUSANNIGHT, "faq": BUSANNIGHT_FAQ, "sources": BUSANNIGHT_SRC})
