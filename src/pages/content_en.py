@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 24, 2026"
+CHECKED = "Last checked: December 25, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -2234,7 +2234,7 @@ BUSAN_SRC = [("Visit Busan (official tourism site)", "https://www.visitbusan.net
 # ── Jeju ──
 JEJU_SIGHTS = [
     ("hallasan", "Hallasan", "Central Jeju · trails from Seongpanak, Gwaneumsa, Eorimok and Yeongsil",
-     "South Korea's highest mountain (1,947 m), a dormant volcano with a crater lake. The two summit trails, Seongpanak and Gwaneumsa, need a free online reservation and close early in the day; Eorimok and Yeongsil are shorter, need no booking and stop below the summit. In winter, bring crampons."),
+     "South Korea's highest mountain (1,947 m), a dormant volcano with a crater lake. The two summit trails, Seongpanak and Gwaneumsa, need a free online reservation and close early in the day; Eorimok and Yeongsil are shorter, need no booking and stop below the summit. In winter, bring crampons. <a href='hallasan-winter-hike.html'>Hallasan in winter</a>"),
     ("seongsan", "Seongsan Ilchulbong (Sunrise Peak)", "East coast · Seongsan",
      "A crater rising straight out of the sea, part of Jeju's UNESCO World Natural Heritage site. A 20–30 minute stair climb leads to the crater rim; go at sunrise if you can. Haenyeo (women divers) often perform nearby."),
     ("udo", "Udo Island", "East coast · ferry from Seongsan Port, about 15 min",
@@ -2866,7 +2866,7 @@ JAN = head("Korea in January 2027: weather, what to wear and what's on", "The co
 <li><b>Seoul and the north:</b> the coldest stretch of the year. Days hover around freezing and nights often drop to −10°C or below during cold snaps, with a biting wind along the Han River. Skies are usually clear and dry.</li>
 <li><b>Gangwon-do</b> (ski resorts, ice festivals): colder still, with the most reliable snow in the country.</li>
 <li><b>Busan:</b> cold but sunny; daytime temperatures usually stay above freezing.</li>
-<li><b>Jeju:</b> the mildest, but windy and often grey. Hallasan's upper trails are snowy and may need crampons.</li>
+<li><b>Jeju:</b> the mildest, but windy and often grey. Hallasan's upper trails are snowy and need crampons. <a href="hallasan-winter-hike.html">Hallasan in winter</a></li>
 <li>Snow in Seoul comes in short spells and rarely lasts long in the streets. Expect fine-dust (air pollution) days now and then; check the air quality before long outdoor plans.</li>
 </ul>
 
@@ -3204,3 +3204,73 @@ PAGES.insert([p["slug"] for p in PAGES].index("busan")+1, {"slug": "busan-at-nig
   "title": "Busan at Night: Gwangalli Drone Show, Haeundae Light Festival, Night Views & Markets | K-Travel Kit",
   "desc": "Busan after dark: the Gwangalli drone show every Saturday (19:00 and 21:00 in winter, 23:50 countdown on Dec 31), Haeundae Light Festival until Jan 10, Gwangan Bridge views and Bupyeong Kkangtong night market.",
   "body": BUSANNIGHT, "faq": BUSANNIGHT_FAQ, "sources": BUSANNIGHT_SRC})
+
+# ── Hallasan in winter (added 2026-12-25) ──
+HALLA = head("Hiking Hallasan in winter: reservations, cut-off times and trails", "South Korea's highest peak (1,947 m) is at its most beautiful under snow. To reach the summit you need a free reservation, an early start and crampons. Here's how it works this winter.") + facts(
+    ("Summit trails", "Seongpanak, Gwaneumsa", "reservation required"),
+    ("Cost", "Free", "parking is extra"),
+    ("Winter cut-off", "11:30", "summit trails, Oct 1 – Mar 31"),
+    ("Must bring", "Crampons", "")) + _toc([("trails","Which trail"),("book","How to book"),("times","Winter cut-off times"),("go","Getting there"),("pack","What to bring"),("closures","Weather closures")]) + """
+<section class="body">
+<h2 id="trails">Which trail?</h2>
+<div class="scroll"><table><thead><tr><th>Trail</th><th>Reaches</th><th>One way</th><th>Booking</th></tr></thead><tbody>
+<tr><td><b>Seongpanak</b></td><td>Summit (Baengnokdam crater)</td><td>9.6 km, about 4.5 hours</td><td>Required beyond Jindallaebat shelter</td></tr>
+<tr><td><b>Gwaneumsa</b></td><td>Summit; steeper, better views</td><td>8.7 km, about 5 hours</td><td>Required beyond Samgakbong shelter</td></tr>
+<tr><td><b>Yeongsil</b></td><td>Witse-oreum (1,700 m), not the summit</td><td>3.7 km, about 1.5 hours</td><td>None</td></tr>
+<tr><td><b>Eorimok</b></td><td>Witse-oreum</td><td>4.7 km, about 2 hours</td><td>None</td></tr>
+</tbody></table></div>
+<p>Most people go <b>up Seongpanak and down Gwaneumsa</b> (or the reverse) for the full traverse, about 8–9 hours. For snowy views without the summit, Yeongsil is the easiest choice and the best short winter hike on the island.</p>
+
+<h2 id="book">How to book the summit</h2>
+<ul>
+<li>Book on the official <b>Hallasan trail reservation website</b> (visithalla.jeju.go.kr, in English). It's free.</li>
+<li><b>Daily limits:</b> 1,000 people on Seongpanak and 500 on Gwaneumsa, split into two entry windows (05:00–08:00 and 08:01–11:30). Most places are in the early window.</li>
+<li>Booking for the next month opens at <b>09:00 KST on the first working day of each month</b>. Weekends and snowy January dates go fast; there may be a queue on opening morning.</li>
+<li>One person can book for up to 4 people. You get a QR code, which is checked with ID at the shelter before the summit section.</li>
+<li>Cancel if you can't go. A no-show bars you from booking for 3 months; a second one, for a year.</li>
+<li>Without a booking you can still walk Seongpanak as far as Jindallaebat shelter, or Gwaneumsa as far as Samgakbong.</li>
+<li>Need help? The Jeju Tourist Information Center helps with bookings by phone, daily 09:00–18:00.</li>
+</ul>
+
+<h2 id="times">Winter cut-off times (October 1, 2026 – March 31, 2027)</h2>
+<div class="scroll"><table><thead><tr><th>Trail</th><th>Entry opens</th><th>Last entry</th></tr></thead><tbody>
+<tr><td>Seongpanak, Gwaneumsa</td><td class="num">05:00</td><td class="num">11:30</td></tr>
+<tr><td>Yeongsil, Eorimok</td><td class="num">05:00</td><td class="num">12:00</td></tr>
+<tr><td>Donnaeko</td><td class="num">05:00</td><td class="num">10:00</td></tr>
+</tbody></table></div>
+<p>There are further checkpoints along the way: on the summit trails you must leave the shelters on the way down by about 15:30, and at Witse-oreum the path towards the south wall closes at 13:00. Rangers turn people back after these times, so start early; an 06:00–07:00 start is typical for the summit.</p>
+
+<h2 id="go">Getting there</h2>
+<ul>
+<li><b>Seongpanak:</b> bus 281 from Jeju Bus Terminal or Seogwipo, about 40–50 minutes.</li>
+<li><b>Yeongsil:</b> bus 240 to Yeongsil ranger station, then a 2.5 km walk up the road to the trailhead.</li>
+<li><b>Hallasan snow bus</b> (routes 1100 and 1100-1, from Jeju Bus Terminal and Seogwipo): runs weekends and holidays from December 19 to January 7, then daily from January 8 to March 1, and stops at Yeongsil.</li>
+<li><b>By car:</b> parking at the trailheads now costs about ₩1,000 for the first hour, up to ₩13,000 a day. Car parks fill before dawn on snowy weekends, and roadside parking on the road up to Yeongsil is banned. Snow chains or winter tyres may be required on mountain roads. <a href="jeju.html">Jeju guide</a></li>
+</ul>
+
+<h2 id="pack">What to bring</h2>
+<ul>
+<li><b>Crampons</b> (strap-on microspikes) and gaiters. Rangers may refuse entry without them when the trail is icy. Shops near the trailheads sell them.</li>
+<li>Waterproof boots, warm layers, a windproof jacket, hat and gloves; it can be −10°C with strong wind near the top.</li>
+<li>Water, snacks and lunch. The shelters on the trails have toilets but no food stalls.</li>
+<li>A head torch for an early start, and a charged phone with your QR code saved offline.</li>
+</ul>
+
+<h2 id="closures">Weather closures</h2>
+<p>Heavy snow, strong wind or heavy rain warnings close the upper trails, partly or fully, sometimes on the morning itself. Check the Hallasan National Park website or call the trail office before you set out. If the summit is closed, Yeongsil or Eorimok to Witse-oreum often stays open, or try a low oreum such as Eoseungsaengak.</p>
+<p>See also: <a href="jeju.html">Jeju guide</a> · <a href="korea-in-january.html">Korea in January</a> · <a href="what-to-wear.html">what to wear in winter</a></p>
+</section>
+"""
+HALLA_FAQ = [
+  ("Do I need a reservation to hike Hallasan?", "Yes, to reach the summit on the Seongpanak or Gwaneumsa trail. Booking is free on the Hallasan trail reservation website and opens at 09:00 on the first working day of the month before. The Yeongsil and Eorimok trails need no booking but stop at Witse-oreum."),
+  ("What time do Hallasan trails close in winter?", "From October 1, 2026 to March 31, 2027, entry to the Seongpanak and Gwaneumsa summit trails closes at 11:30, Yeongsil and Eorimok at 12:00, and Donnaeko at 10:00. All trails open at 05:00."),
+  ("Do I need crampons for Hallasan in winter?", "Yes. The trails are icy and snowy from about December to March, and rangers may stop you without them. Strap-on crampons are sold near the trailheads."),
+  ("What is the easiest Hallasan trail in winter?", "Yeongsil: about 1.5 hours one way to Witse-oreum at 1,700 m, with snowy views and no reservation needed."),
+]
+HALLA_SRC = [("Hallasan National Park trail reservation", "https://visithalla.jeju.go.kr/main/main.do?language=en_US"),
+  ("Visit Jeju: Hallasan National Park", "https://www.visitjeju.net/u/kU"),
+  ("Financial News: Hallasan winter entry times from October 2026 (Korean)", "https://www.fnnews.com/news/202609281104039884")]
+PAGES.insert([p["slug"] for p in PAGES].index("jeju")+1, {"slug": "hallasan-winter-hike",
+  "title": "Hiking Hallasan in Winter 2026–27: Reservations, Cut-off Times, Trails & Crampons | K-Travel Kit",
+  "desc": "How to hike Hallasan in winter: free summit reservations (Seongpanak 1,000, Gwaneumsa 500 a day), cut-off times from Oct 1 to Mar 31 (11:30 summit trails), Yeongsil, buses, crampons and closures.",
+  "body": HALLA, "faq": HALLA_FAQ, "sources": HALLA_SRC})
