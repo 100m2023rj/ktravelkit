@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 25, 2026"
+CHECKED = "Last checked: December 26, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -159,6 +159,7 @@ EVENTS = [
   {"start": "2027-01-03", "end": "2027-01-03", "name": "Hanbok Runway at Gwanghwamun", "where": "Gwanghwamun Square (lawn)", "type": "festival", "price": "Free to watch", "note": "Part of the Seoul Winter Festival: members of the public walk a runway in hanbok, 14:00. Sign-up to take part closed on Dec 23; anyone can watch.", "link": "whats-on.html"},
   {"start": "2026-12-25", "end": "2026-12-25", "name": "Christmas Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Shops are open, but restaurants and popular spots get very busy.", "link": "winter.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Bosingak bell-ringing", "where": "Jonggak, central Seoul", "type": "festival", "price": "Free", "note": "Seoul's New Year countdown, 23:15 to 00:25: the bell is struck 33 times at midnight, with a media-facade show on the pavilion. Huge crowds and road closures around Jonggak from early evening, so arrive early and use Jonggak or Jongno 3-ga Station.", "link": "winter.html"},
+  {"start": "2026-12-26", "end": "2026-12-31", "name": "Myeongdong Square countdown week and New Year countdown", "where": "Myeongdong: Lotte Department Store main store, Noon Square, Myeongdong Theater", "type": "festival", "price": "Free", "note": "A food square of Korean winter snacks next to Euljiro 1-ga Station exit 7, a wishing wall and photo spots from Dec 26. On Dec 31: a K-culture parade down Myeongdong-gil at 21:30, stage shows from 23:00, then a countdown on the giant Lotte Town Light screen and about 3 minutes of fireworks, lasers and lights at midnight.", "link": "whats-on.html"},
   {"start": "2026-12-31", "end": "2026-12-31", "name": "Lotte World Tower New Year countdown and fireworks", "where": "Lotte World Tower and Seokchon Lake, Jamsil", "type": "festival", "price": "Free to watch outside", "note": "Fireworks over Seokchon Lake's east side start a few minutes before midnight, then the tower counts down to 2027 with fireworks and lasers until about 00:10. The tower, mall and parts of the lake path are closed to the public during the show, so watch from the lake's west side or the Olympic-ro area and leave plenty of time to get home: Jamsil Station gets extremely crowded. In Myeongdong, Lotte Department Store also plans a countdown on its new media facade.", "link": "winter.html"},
   {"start": "2027-01-01", "end": "2027-01-01", "name": "New Year's Day", "where": "Nationwide", "type": "holiday", "price": "", "note": "Public holiday. Sunrise spots on the east coast fill up the night before.", "link": "winter.html"},
   {"start": "2027-01-09", "end": "2027-01-31", "name": "Hwacheon Sancheoneo Ice Festival", "where": "Hwacheon, Gangwon-do", "type": "festival", "price": "Paid programs", "note": "Fish through holes in a frozen river, then grill your catch. Day tours run from Seoul.", "link": "tours.html"},
@@ -2943,7 +2944,7 @@ ITIN = head("Seoul itinerary: 3 days and 5 days", "Two ready-made plans that gro
 <h3>Day 2: Markets, the tower and the river</h3>
 <ul>
 <li><b>Morning:</b> Changdeokgung Palace and its Secret Garden (guided tour only; book ahead).</li>
-<li><b>Afternoon:</b> Myeongdong for skincare shopping and street food, then up Namsan by cable car or on foot to N Seoul Tower.</li>
+<li><b>Afternoon:</b> Myeongdong for skincare shopping and street food, then up Namsan by cable car or on foot. The N Seoul Tower observatory is closed for renovation from January to March 2027; the park and city views around it stay open, or swap in Seoul Sky in Jamsil.</li>
 <li><b>Evening:</b> a Korean barbecue dinner, then the Han River: Yeouido or Banpo Bridge, where the fountain show runs in the warmer months.</li>
 </ul>
 <h3>Day 3: Seoul today</h3>
@@ -2971,11 +2972,11 @@ ITIN = head("Seoul itinerary: 3 days and 5 days", "Two ready-made plans that gro
 <h2 id="winter">Winter swaps</h2>
 <div class="scroll"><table><thead><tr><th>Too cold for…</th><th>Do this instead</th></tr></thead><tbody>
 <tr><td>Bukchon and Seochon walks</td><td>The National Museum of Korea (free) or the National Folk Museum inside Gyeongbokgung</td></tr>
-<tr><td>Namsan on foot</td><td>The cable car, or Lotte World Tower's observatory</td></tr>
+<tr><td>Namsan on foot</td><td>The cable car, or Lotte World Tower's observatory (N Seoul Tower's observatory is closed January–March 2027)</td></tr>
 <tr><td>Han River at night</td><td>The Seoul Lantern Festival on Cheonggyecheon (until Jan 31) or a Han River cruise</td></tr>
 <tr><td>Street-food crawls</td><td>Covered markets: Gwangjang, Mangwon, Namdaemun</td></tr>
 </tbody></table></div>
-<p>Seasonal events for your dates: <a href="whats-on.html">What's on</a> · <a href="korea-in-january.html">Korea in January</a></p>
+<p>More indoor ideas: <a href="seoul-indoor-winter.html">Seoul on a cold day</a>. Seasonal events: <a href="whats-on.html">What's on</a> · <a href="korea-in-january.html">Korea in January</a></p>
 
 <h2 id="tips">Tips</h2>
 <ul>
@@ -3085,7 +3086,7 @@ SUNRISE = head("Where to watch the first sunrise of 2027 in Korea", "Watching th
 <h2 id="seoul">In Seoul</h2>
 <ul>
 <li><b>Achasan</b> (Gwangjin-gu): the most popular spot, with a free festival 06:00–10:00 on January 1: a light tunnel, laser show, wishing tree and free hot snacks. Achasan or Gwangnaru Station (Line 5), then a 20–30 minute climb.</li>
-<li><b>Namsan</b>: views over the city from the area around N Seoul Tower; walk up from Myeongdong.</li>
+<li><b>Namsan</b>: views over the city from the park around N Seoul Tower (the tower itself closes for renovation from January 2027); walk up from Myeongdong.</li>
 <li><b>Inwangsan</b>: a short, steep climb with a view over Gyeongbokgung and the old city wall.</li>
 <li><b>Eungbongsan</b>: a small hill over the Han River and Seoul Forest; an easy 15-minute walk from Eungbong Station.</li>
 <li>The Seoul city government lists 16 hills and parks for New Year sunrise viewing; most have no event, just a crowd.</li>
@@ -3274,3 +3275,73 @@ PAGES.insert([p["slug"] for p in PAGES].index("jeju")+1, {"slug": "hallasan-wint
   "title": "Hiking Hallasan in Winter 2026–27: Reservations, Cut-off Times, Trails & Crampons | K-Travel Kit",
   "desc": "How to hike Hallasan in winter: free summit reservations (Seongpanak 1,000, Gwaneumsa 500 a day), cut-off times from Oct 1 to Mar 31 (11:30 summit trails), Yeongsil, buses, crampons and closures.",
   "body": HALLA, "faq": HALLA_FAQ, "sources": HALLA_SRC})
+
+# ── Seoul indoors (added 2026-12-26) ──
+INDOOR = head("Seoul on a cold day: the best indoor places", "When it's −10°C and windy, Seoul still has plenty to do without going outside for long: huge free museums, covered markets, a library inside a mall, aquariums, observatories and the jjimjilbang.") + facts(
+    ("Best free", "National Museum of Korea", "open late Wed and Sat"),
+    ("Most photographed", "Starfield Library", "free, 10:30–22:00"),
+    ("Warmest", "Jjimjilbang", "open 24 hours"),
+    ("Tip", "Use underground walkways", "COEX, Myeongdong, Jamsil")) + _toc([("museums","Museums"),("malls","Malls and libraries"),("markets","Covered markets"),("views","Indoor views"),("warm","Warm up"),("tips","Tips")]) + """
+<section class="body">
+<h2 id="museums">Museums (mostly free)</h2>
+<ul>
+<li><b>National Museum of Korea</b> (Ichon Station, Line 4): one of Asia's largest museums, free for the permanent galleries, with a good food court. Open until 21:00 on Wednesdays and Saturdays. Closed January 1 and on Seollal and Chuseok days (Seollal Day is February 7 in 2027). Arrive at opening; it now draws over 6 million visitors a year.</li>
+<li><b>National Folk Museum</b> and <b>National Palace Museum</b>, both at Gyeongbokgung: free, and a warm break from the palace grounds.</li>
+<li><b>MMCA Seoul</b> next to Gyeongbokgung and <b>MMCA Deoksugung</b>: modern art; Deoksugung is showing "Strangers in Paris" until May 9, 2027. <a href="whats-on.html">What's on</a></li>
+<li><b>War Memorial of Korea</b> (Samgakji): free, large and very good on the Korean War.</li>
+</ul>
+
+<h2 id="malls">Malls and libraries</h2>
+<ul>
+<li><b>Starfield Library</b> in COEX Mall (Bongeunsa or Samseong Station): 13-metre bookshelves, free, open every day 10:30–22:00. Decorated for Christmas until the end of January.</li>
+<li><b>COEX Aquarium</b> in the same mall: 10:00–20:00, last entry 19:00.</li>
+<li><b>The Hyundai Seoul</b> (Yeouido): a department store with an indoor garden and pop-up stores.</li>
+<li><b>Lotte World</b> (Jamsil): a big indoor theme park plus an indoor ice rink, connected underground to Lotte World Mall and the aquarium.</li>
+<li>Most of these connect directly to the subway, so you barely step outside.</li>
+</ul>
+
+<h2 id="markets">Covered markets</h2>
+<ul>
+<li><b>Gwangjang Market</b>: covered food alleys of bindaetteok, mayak gimbap and noodles.</li>
+<li><b>Mangwon Market</b> and <b>Tongin Market</b>: smaller, local and covered.</li>
+<li><b>Namdaemun Market</b>: partly covered; good for winter clothes and street food.</li>
+<li><b>Underground shopping streets</b> under Gangnam Station, Myeongdong and Jongno: cheap fashion and cosmetics, out of the wind.</li>
+</ul>
+
+<h2 id="views">Views from indoors</h2>
+<ul>
+<li><b>Seoul Sky</b>, Lotte World Tower: the highest observation deck in Korea.</li>
+<li><b>Seoul City Hall Sky Observatory</b>: free, open longer this winter (until February 9, 2027).</li>
+<li><b>63 Square</b> in Yeouido, with an aquarium and art gallery.</li>
+<li>Note: <b>N Seoul Tower</b>'s observatory is closed for renovation from January to March 2027.</li>
+</ul>
+
+<h2 id="warm">Warm up</h2>
+<ul>
+<li><b>Jjimjilbang</b>: Korean bathhouses with hot pools, saunas and heated floors. Many are open 24 hours. <a href="massage-spa.html">How they work</a></li>
+<li><b>Cafés</b>: Seoul has thousands; Seongsu, Yeonnam-dong and Ikseon-dong are the best areas to café-hop.</li>
+<li><b>Hot food</b>: hotteok and fish-cake soup from street stalls, then a stew (jjigae) or gukbap for dinner. <a href="kfood.html">Korean food</a></li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Dress in layers: subways, shops and museums are well heated, so a big coat over a thin top works better than many thick layers.</li>
+<li>Many museums are busiest at weekends and during school holidays (January). Go on a weekday or a late-opening evening.</li>
+<li>Combine nearby places in one day: National Museum + Yongsan; Gyeongbokgung + Folk Museum + MMCA; COEX + Bongeunsa; Lotte World Tower + Lotte World.</li>
+</ul>
+<p>See also: <a href="seoul-itinerary.html">Seoul itinerary</a> · <a href="korea-in-january.html">Korea in January</a> · <a href="what-to-wear.html">what to wear</a></p>
+</section>
+"""
+INDOOR_FAQ = [
+  ("What can I do in Seoul when it's very cold?", "Go indoors: the National Museum of Korea (free), Starfield Library at COEX (free), Lotte World and its aquarium, covered markets such as Gwangjang, observation decks, and a jjimjilbang to warm up."),
+  ("Is the National Museum of Korea free?", "Yes, the permanent galleries are free. Only some special exhibitions charge a fee. It's open until 21:00 on Wednesdays and Saturdays."),
+  ("What are Starfield Library's opening hours?", "10:30 to 22:00 every day, and entry is free. It's inside COEX Mall, connected to Bongeunsa (Line 9) and Samseong (Line 2) stations."),
+  ("Is N Seoul Tower open in winter 2027?", "The observatory closes for renovation from January to March 2027. Namsan Park around it stays open; for an indoor view, try Seoul Sky at Lotte World Tower."),
+]
+INDOOR_SRC = [("National Museum of Korea: opening hours and closures", "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do?menuId=tour-guidance"),
+  ("Seoul Metropolitan Government (Seoul Media Hub): National Museum of Korea visitor info (Korean)", "https://mediahub.seoul.go.kr/archives/2016541"),
+  ("Visit Korea: Starfield Library and COEX Aquarium", "https://english.visitkorea.or.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("seoul-itinerary")+1, {"slug": "seoul-indoor-winter",
+  "title": "Seoul on a Cold Day: Best Indoor Things to Do in Winter (Free Museums, Starfield Library, Markets) | K-Travel Kit",
+  "desc": "Indoor things to do in Seoul in winter: the free National Museum of Korea (open late Wed and Sat), Starfield Library (10:30–22:00), aquariums, covered markets, observation decks and jjimjilbang.",
+  "body": INDOOR, "faq": INDOOR_FAQ, "sources": INDOOR_SRC})
