@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 26, 2026"
+CHECKED = "Last checked: December 27, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -2276,7 +2276,7 @@ JEJU = head("Jeju Travel Guide", "Korea's volcanic island: Hallasan, Sunrise Pea
 </ul>
 <h2 id="getting-around">Getting around</h2>
 <ul>
-<li><b>Rental car:</b> the easiest way to see the island. You need your licence and a valid International Driving Permit; book ahead in peak seasons. Rental counters are in a shuttle-linked area near the airport.</li>
+<li><b>Rental car:</b> the easiest way to see the island. You need your licence and a valid International Driving Permit; book ahead in peak seasons. Rental counters are in a shuttle-linked area near the airport. <a href='jeju-rental-car.html'>Renting a car in Jeju</a></li>
 <li><b>Buses:</b> express buses link the airport and Jeju City with Seogwipo and Jungmun in about an hour; local buses reach most sights but can be slow. T-money cards work.</li>
 <li><b>Taxi or private driver:</b> good for a day if you don't drive. Ask the price for a full-day taxi tour before you start.</li>
 </ul>
@@ -3345,3 +3345,72 @@ PAGES.insert([p["slug"] for p in PAGES].index("seoul-itinerary")+1, {"slug": "se
   "title": "Seoul on a Cold Day: Best Indoor Things to Do in Winter (Free Museums, Starfield Library, Markets) | K-Travel Kit",
   "desc": "Indoor things to do in Seoul in winter: the free National Museum of Korea (open late Wed and Sat), Starfield Library (10:30–22:00), aquariums, covered markets, observation decks and jjimjilbang.",
   "body": INDOOR, "faq": INDOOR_FAQ, "sources": INDOOR_SRC})
+
+# ── Jeju rental car (added 2026-12-27) ──
+JEJUCAR = head("Renting a car in Jeju: documents, pick-up and winter roads", "Jeju is the one place in Korea where most visitors drive. Here is what you need to bring, how pick-up at the airport works, and what to know about Hallasan's mountain roads in winter.") + facts(
+    ("Must bring", "IDP + home licence + passport", "IDP from a Geneva or Vienna Convention country"),
+    ("Usual minimum", "Age 21, 1 year licensed", "rules vary by company"),
+    ("Pick-up", "Off-airport depots", "free shuttle from Gate 5"),
+    ("Winter", "1100 & 5·16 roads may close", "check before you set off")) + _toc([("docs","What you need"),("pickup","Pick-up at Jeju Airport"),("insurance","Insurance"),("winter","Winter roads"),("driving","Driving tips"),("nocar","Without a car")]) + """
+<section class="body">
+<h2 id="docs">What you need</h2>
+<ul>
+<li><b>An International Driving Permit (IDP)</b> issued by a country that belongs to the 1949 Geneva or 1968 Vienna Convention. Get it at home before you travel; it can't be issued in Korea. It must be valid for your whole rental.</li>
+<li><b>Your own driving licence</b> from the same country, and <b>your passport</b>. A translated licence does not replace the IDP.</li>
+<li><b>A credit card</b> in the driver's name.</li>
+<li>Most companies ask for a minimum age of 21 and at least one year of driving experience. Each extra driver needs the same documents and must be at the counter.</li>
+<li>App-based car sharing generally needs a Korean licence, so as a visitor you'll use a regular rental company.</li>
+</ul>
+
+<h2 id="pickup">Pick-up at Jeju Airport</h2>
+<ul>
+<li>You don't collect the car at the terminal. Rental companies are based outside the airport and run free shuttle buses.</li>
+<li>After baggage claim on the domestic arrivals floor (1F), go out of <b>Gate 5</b>, cross the road and walk to the covered rental-car shuttle area. Each company has its own numbered stop; your booking email tells you which one.</li>
+<li>If you booked through a comparison site, find out which company is actually providing the car, because that's the shuttle you need.</li>
+<li>Allow 30–60 minutes from landing to driving away, longer at peak times. Small companies often stop shuttles around 20:00, so check before booking a late flight.</li>
+<li>Returning: fill the tank in town first if your contract is full-to-full, and leave extra time for the shuttle back.</li>
+</ul>
+
+<h2 id="insurance">Insurance</h2>
+<ul>
+<li>Basic insurance comes with the car, but the excess (what you pay after damage) can be high. Take the company's full or "super" damage cover, which many companies require for foreign drivers anyway.</li>
+<li>Read what isn't covered: tyres, wheels, and damage from driving on closed roads are common exclusions.</li>
+<li>Photograph the car all round before you leave the depot.</li>
+</ul>
+
+<h2 id="winter">Winter roads (December–February)</h2>
+<ul>
+<li>The coast is mild, but the roads that climb Hallasan get snow and ice. The <b>1100 Road</b> (west, over the 1,100 m pass) and the <b>5·16 Road</b> (east, past Seongpanak) are often closed or limited to cars with chains after snowfall, sometimes only for a few hours.</li>
+<li>Other mid-mountain roads (Sallok roads, Bijarim-ro, Seoseong-ro) can also be restricted. The lower Pyeonghwa-ro and Beonyeong-ro are the usual detours to cross the island.</li>
+<li><b>Check before you go</b>: the Jeju Provincial Police Agency publishes live road restrictions, and Korean news sites repeat them on snowy mornings. Don't follow a navigation app onto a closed road.</li>
+<li>Ask your rental company whether the car has winter tyres or chains before driving uphill. If snow is forecast, plan a coastal day instead.</li>
+<li>Planning to see the snow at Eorimok or 1100 Highland? Going by bus avoids the problem. <a href="hallasan-winter-hike.html">Hallasan in winter</a></li>
+</ul>
+
+<h2 id="driving">Driving tips</h2>
+<ul>
+<li>Korea drives on the right. Speed cameras are common, and traffic fines can be charged to you after the rental.</li>
+<li>Set navigation by phone number or by the place's Korean name; English addresses often fail. Naver Map and KakaoMap work best.</li>
+<li>Most petrol stations are self-service with card payment; staffed ones are easy to find on the coast roads.</li>
+<li>Popular spots (Seongsan Ilchulbong, Hyeopjae Beach, cafés on the coast) fill their car parks by late morning. Go early.</li>
+<li>Don't drink at all if you're driving: Korea's legal limit is very low and penalties are strict.</li>
+</ul>
+
+<h2 id="nocar">Without a car</h2>
+<p>Not driving? Express buses from the airport reach Seogwipo, Seongsan and Jungmun, and a private driver or a day tour covers the main sights. <a href="jeju.html">Jeju guide</a> · <a href="getting-around-korea.html">getting around Korea</a></p>
+</section>
+"""
+JEJUCAR_FAQ = [
+  ("Can foreigners rent a car in Jeju?", "Yes. Bring an International Driving Permit from a Geneva or Vienna Convention country, your home licence and your passport. Most companies need you to be at least 21 with a year's driving experience."),
+  ("Where do I pick up a rental car at Jeju Airport?", "Rental companies are outside the airport. Go out of Gate 5 on the arrivals floor, cross the road to the rental-car shuttle area and take your company's free shuttle to its depot."),
+  ("Is it safe to drive in Jeju in winter?", "The coast roads are usually fine. The 1100 Road and 5·16 Road over Hallasan often close or require chains after snow, so check the Jeju police road restrictions before setting off."),
+  ("Do I need extra insurance?", "It's strongly recommended. Take the company's full damage cover; many companies require it for foreign drivers."),
+]
+JEJUCAR_SRC = [("Korean Culture and Information Service: renting a car in Korea as a foreigner", "https://www.kocis.go.kr/eng/webzine/201905/sub10.html"),
+  ("Korea.net: can foreigners drive in Korea?", "https://www.korea.net/NewsFocus/Society/view?articleId=170618"),
+  ("Visit Jeju (Jeju Tourism Organization): Jeju transport", "https://www.visitjeju.net/"),
+  ("Jeju Provincial Police Agency: road restrictions (Korean)", "https://www.jjpolice.go.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("jeju")+1, {"slug": "jeju-rental-car",
+  "title": "Renting a Car in Jeju as a Foreigner (2026–27): IDP, Airport Pick-up, Insurance & Winter Road Closures | K-Travel Kit",
+  "desc": "How to rent a car in Jeju as a visitor: International Driving Permit rules, the Gate 5 shuttle to off-airport depots, insurance, and winter closures on the 1100 and 5·16 roads.",
+  "body": JEJUCAR, "faq": JEJUCAR_FAQ, "sources": JEJUCAR_SRC})
