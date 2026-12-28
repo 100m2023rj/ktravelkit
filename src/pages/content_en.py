@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 27, 2026"
+CHECKED = "Last checked: December 28, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -2227,7 +2227,7 @@ BUSAN = head("Busan Travel Guide", "Korea's second city and biggest port: beache
 BUSAN_FAQ = [
   ("How do I get from Seoul to Busan?", "The KTX train from Seoul Station to Busan Station takes about 2.5 hours. Flights from Gimpo to Gimhae take about an hour, plus airport time."),
   ("Where should I stay in Busan?", "Haeundae for the beach and most hotels, Gwangalli for bridge views and bars, Nampo-dong for markets and the old town."),
-  ("How many days do I need in Busan?", "Two to three days: one for the beaches and Blueline Park, one for Nampo-dong, Jagalchi and Gamcheon, and an optional one for Haedong Yonggungsa and Taejongdae."),
+  ("How many days do I need in Busan?", "Two to three days: one for the beaches and Blueline Park, one for Nampo-dong, Jagalchi and Gamcheon, and an optional one for Haedong Yonggungsa and Taejongdae. See our <a href='busan-itinerary.html'>Busan itinerary</a>."),
 ]
 BUSAN_SRC = [("Visit Busan (official tourism site)", "https://www.visitbusan.net/index.do?menuCd=DOM_000000000000000&lang_cd=en"),
              ("Korail (KTX tickets)", "https://www.letskorail.com/")]
@@ -3414,3 +3414,64 @@ PAGES.insert([p["slug"] for p in PAGES].index("jeju")+1, {"slug": "jeju-rental-c
   "title": "Renting a Car in Jeju as a Foreigner (2026–27): IDP, Airport Pick-up, Insurance & Winter Road Closures | K-Travel Kit",
   "desc": "How to rent a car in Jeju as a visitor: International Driving Permit rules, the Gate 5 shuttle to off-airport depots, insurance, and winter closures on the 1100 and 5·16 roads.",
   "body": JEJUCAR, "faq": JEJUCAR_FAQ, "sources": JEJUCAR_SRC})
+
+# ── Busan itinerary (added 2026-12-28) ──
+BUSANIT = head("Busan in 2 or 3 days: a simple itinerary", "Busan is long and spread out, so the trick is to do one half of the city each day: the beaches in the east, the old port in the west. Here is a plan that keeps travel time short.") + facts(
+    ("Day 1", "Haeundae & Blueline Park", "beach, sea views, Gwangalli at night"),
+    ("Day 2", "Nampo, Jagalchi & Gamcheon", "markets, street food, the colourful village"),
+    ("Day 3 (optional)", "Yeongdo & Haedong Yonggungsa", "cliffs and a seaside temple"),
+    ("Getting there", "KTX from Seoul", "about 2.5–3 hours")) + _toc([("base","Where to base yourself"),("day1","Day 1: the beaches"),("day2","Day 2: the old port"),("day3","Day 3: cliffs and a temple"),("winter","In winter"),("tips","Tips")]) + """
+<section class="body">
+<h2 id="base">Where to base yourself</h2>
+<p>For two days, stay near <b>Haeundae</b> (beach, restaurants, easy for Day 1) or <b>Seomyeon</b> (central, where subway Lines 1 and 2 meet). If you arrive by KTX and leave the same way, <b>Busan Station / Nampo</b> saves time on Day 2. Haeundae to Nampo-dong is about 50 minutes by subway. <a href="where-to-stay-korea.html">Where to stay</a></p>
+
+<h2 id="day1">Day 1: the beaches (east)</h2>
+<ul>
+<li><b>Morning:</b> Haeundae Beach. Walk to Dongbaekseom island's coastal path and the APEC House.</li>
+<li><b>Late morning:</b> ride the <b>Haeundae Blueline Park</b> beach train along the old coastal railway towards Cheongsapo and Songjeong. The small sky capsules are popular, so book ahead.</li>
+<li><b>Afternoon:</b> lunch at Cheongsapo (grilled clams), cafés on the Dalmaji hill road, or Busan X the Sky for the view from the top of LCT.</li>
+<li><b>Evening:</b> Gwangalli Beach for the lit-up Gwangan Bridge, then seafood or a café by the water. <a href="busan-at-night.html">Busan at night</a></li>
+</ul>
+
+<h2 id="day2">Day 2: the old port (west)</h2>
+<ul>
+<li><b>Morning:</b> Gamcheon Culture Village, the hillside of painted houses (bus from Toseong Station, Line 1). Go early, before the tour groups.</li>
+<li><b>Lunch:</b> Jagalchi Fish Market. Ask the price per kilogram first, and the separate fee for cooking it upstairs.</li>
+<li><b>Afternoon:</b> Nampo-dong, BIFF Square street food, Gukje Market, and Busan Tower in Yongdusan Park.</li>
+<li><b>Evening:</b> Bupyeong Kkangtong night market, or Songdo Beach and its marine cable car at sunset.</li>
+</ul>
+
+<h2 id="day3">Day 3 (optional): cliffs and a temple</h2>
+<ul>
+<li><b>Yeongdo:</b> Taejongdae's cliffs and lighthouse, then the narrow cliffside lanes of Huinnyeoul Culture Village.</li>
+<li><b>Or the east coast:</b> Haedong Yonggungsa, a temple on the rocks by the sea (bus or taxi from Haeundae), and the cafés and seafood of Gijang.</li>
+<li>Both are far apart, so pick one and head to Busan Station for your train.</li>
+</ul>
+
+<h2 id="winter">In winter</h2>
+<ul>
+<li>Busan is milder than Seoul and rarely snowy, but the sea wind is cold. Bring a windproof layer.</li>
+<li>Haeundae's light festival runs until January 10, 2027, and sunrise spots fill up on January 1. <a href="new-year-sunrise-korea.html">New Year sunrise</a> · <a href="whats-on.html">What's on</a></li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li>The <a href="korea-passes.html#busan">Visit Busan Pass</a> covers many paid sights on this plan, including Busan X the Sky and the Songdo cable car (not the sky capsules).</li>
+<li>Use taxis for Haedong Yonggungsa and Taejongdae; buses are slow there.</li>
+<li>Don't try to fit Gamcheon, Haeundae and Haedong Yonggungsa into one day: they're at opposite ends of the city.</li>
+</ul>
+<p>See also: <a href="busan.html">Busan guide</a> · <a href="seoul-itinerary.html">Seoul itinerary</a> · <a href="getting-around-korea.html">getting around Korea</a></p>
+</section>
+"""
+BUSANIT_FAQ = [
+  ("How many days do I need in Busan?", "Two days covers the beaches and the old port; a third adds Taejongdae or Haedong Yonggungsa."),
+  ("Where should I stay in Busan for 2 days?", "Haeundae for the beach and restaurants, Seomyeon for a central base, or near Busan Station if you're coming and going by KTX."),
+  ("Can I do Gamcheon and Haeundae on the same day?", "You can, but they're at opposite ends of the city (about 50 minutes by subway plus a bus). It's easier to give each its own day."),
+]
+BUSANIT_SRC = [("Visit Busan (Busan Tourism Organization)", "https://www.visitbusan.net/index.do?lang_cd=en"),
+  ("Haeundae Blueline Park", "https://www.bluelinepark.com/eng/"),
+  ("Visit Korea: Busan", "https://english.visitkorea.or.kr/")]
+PAGES.insert([p["slug"] for p in PAGES].index("busan-at-night")+1, {"slug": "busan-itinerary",
+  "title": "Busan Itinerary: 2 or 3 Days (Haeundae, Gamcheon, Jagalchi, Taejongdae) | K-Travel Kit",
+  "desc": "A simple 2–3 day Busan itinerary: Haeundae and Blueline Park on day 1, Gamcheon, Jagalchi and Nampo-dong on day 2, Taejongdae or Haedong Yonggungsa on day 3, with winter tips.",
+  "body": BUSANIT, "faq": BUSANIT_FAQ, "sources": BUSANIT_SRC})
