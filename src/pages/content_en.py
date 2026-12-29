@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 28, 2026"
+CHECKED = "Last checked: December 29, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -2909,7 +2909,7 @@ JAN = head("Korea in January 2027: weather, what to wear and what's on", "The co
 <li><b>Hotels</b> are usually cheaper in mid-to-late January than at Christmas or New Year. <a href="where-to-stay-korea.html">Where to stay</a></li>
 <li>Ice festivals depend on the ice. Check the organiser's notice 1–3 days before you go.</li>
 </ul>
-<p>See also: <a href="winter.html">Korea in winter</a> · <a href="getting-around-korea.html">getting around</a></p>
+<p>See also: <a href="winter-train-trips.html">winter trips by train</a> · <a href="winter.html">Korea in winter</a> · <a href="getting-around-korea.html">getting around</a></p>
 </section>
 """
 JAN_FAQ = [
@@ -3475,3 +3475,58 @@ PAGES.insert([p["slug"] for p in PAGES].index("busan-at-night")+1, {"slug": "bus
   "title": "Busan Itinerary: 2 or 3 Days (Haeundae, Gamcheon, Jagalchi, Taejongdae) | K-Travel Kit",
   "desc": "A simple 2–3 day Busan itinerary: Haeundae and Blueline Park on day 1, Gamcheon, Jagalchi and Nampo-dong on day 2, Taejongdae or Haedong Yonggungsa on day 3, with winter tips.",
   "body": BUSANIT, "faq": BUSANIT_FAQ, "sources": BUSANIT_SRC})
+
+# ── Winter train trips (added 2026-12-29) ──
+TRAINWIN = head("Winter trips by train from Seoul: Chuncheon, Suwon and the Santa Village", "Korail picked three winter destinations that are easy for visitors to reach by train. Here's how to do each one, and which works as a day trip.") + facts(
+    ("Easiest", "Suwon", "Hwaseong Fortress, lit up at night"),
+    ("River views", "Chuncheon", "ITX-Cheongchun, about 1 hour"),
+    ("Most wintry", "Buncheon Santa Village", "festival until Feb 14, 2027"),
+    ("Booking", "Korail+ app or website", "10 languages")) + _toc([("chuncheon","Chuncheon"),("suwon","Suwon"),("buncheon","Buncheon Santa Village"),("booking","Booking trains"),("tips","Tips")]) + """
+<section class="body">
+<h2 id="chuncheon">Chuncheon: a river city an hour away</h2>
+<ul>
+<li><b>Getting there:</b> the double-decker ITX-Cheongchun runs from Yongsan or Cheongnyangni to Chuncheon in just over an hour, along the Bukhan River. Sit upstairs on the right-hand side going out for river views.</li>
+<li><b>See:</b> the Soyanggang Skywalk, a glass-floored walkway over the river; rail bikes on the old Gyeongchun Line track; dakgalbi (spicy stir-fried chicken), the city's signature dish.</li>
+<li><b>Combine with:</b> Nami Island and Gapyeong are on the same line. Our <a href="p-nami-island-shuttle.html">Nami Island shuttle</a> goes there from central Seoul.</li>
+</ul>
+
+<h2 id="suwon">Suwon: a UNESCO fortress you can walk around</h2>
+<ul>
+<li><b>Getting there:</b> trains to Suwon Station from Seoul Station take 30–60 minutes depending on the train; subway Line 1 also goes there for a normal subway fare.</li>
+<li><b>See:</b> the 18th-century Hwaseong Fortress walls, Hwaseong Haenggung palace, and the cafés of Haenggung-dong. Korail recommends an evening walk, when the walls are lit.</li>
+<li>The easiest of the three: no booking needed if you take the subway.</li>
+</ul>
+
+<h2 id="buncheon">Buncheon Santa Village (Bonghwa)</h2>
+<ul>
+<li>A tiny mountain station in North Gyeongsang that turns into a Christmas village every winter. The <b>Midwinter Buncheon Santa Village</b> festival runs until February 14, 2027.</li>
+<li>Expect a snowy valley, sledding and Santa-themed photo spots around the red-roofed station.</li>
+<li><b>Getting there:</b> it's far, several hours each way with at least one change, so it works best as an overnight trip or with a scenic tourist train. Check Korail's site for the winter tourist-train timetable.</li>
+</ul>
+
+<h2 id="booking">Booking trains</h2>
+<ul>
+<li>Korail sells tickets in 10 foreign languages on its website and the <b>Korail+</b> app. Korail's MaaS service (rental cars, tourist taxis, luggage delivery) works in English, Chinese and Japanese.</li>
+<li>Weekend trains to Chuncheon fill up; book a few days ahead. A Korail Pass can make sense if you add long trips. <a href="korea-passes.html">Korea passes</a></li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Chuncheon and the Santa Village are colder than Seoul. Dress for −10°C. <a href="what-to-wear.html">What to wear</a></li>
+<li>Avoid the Seollal holiday (February 6–9, 2027): trains sell out weeks ahead.</li>
+</ul>
+<p>See also: <a href="korea-in-january.html">Korea in January</a> · <a href="getting-around-korea.html">getting around Korea</a></p>
+</section>
+"""
+TRAINWIN_FAQ = [
+  ("What's the best winter day trip from Seoul by train?", "Chuncheon (about an hour on the ITX-Cheongchun) or Suwon (30–60 minutes, or subway Line 1). Buncheon Santa Village is better as an overnight trip."),
+  ("When is the Buncheon Santa Village festival?", "The 2026–27 festival runs until February 14, 2027."),
+  ("Can foreigners book Korean trains online?", "Yes. Korail's website and the Korail+ app sell tickets in 10 foreign languages."),
+]
+TRAINWIN_SRC = [("Korail (official site, English)", "https://www.letskorail.com/"),
+  ("Korea Times: 3 Korean winter escapes you can reach by train (Dec 26, 2026)", "https://www.koreatimes.co.kr/lifestyle/travel-food/20261226/3-korean-winter-escapes-you-can-reach-by-train"),
+  ("Newsis: Korail's winter train trips for foreign visitors (Korean)", "https://www.newsis.com/view/NISX20261224_0003922683")]
+PAGES.insert([p["slug"] for p in PAGES].index("korea-in-january")+1, {"slug": "winter-train-trips",
+  "title": "Winter Train Trips from Seoul (2026–27): Chuncheon, Suwon & Buncheon Santa Village | K-Travel Kit",
+  "desc": "Three winter trips by train recommended by Korail: Chuncheon on the ITX-Cheongchun (about 1 hour), Suwon's lit-up Hwaseong Fortress, and Buncheon Santa Village (festival until Feb 14, 2027).",
+  "body": TRAINWIN, "faq": TRAINWIN_FAQ, "sources": TRAINWIN_SRC})
