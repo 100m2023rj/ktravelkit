@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 30, 2026"
+CHECKED = "Last checked: December 31, 2026"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -2442,7 +2442,7 @@ PALACES = head("Seoul's five palaces compared: tickets, hours and which to visit
 <p>On a Monday, swap the order: Gyeongbokgung is open and the other palaces are closed. On a Tuesday, skip Gyeongbokgung and Jongmyo.</p>
 
 <h2 id="changes">Will prices go up in 2027?</h2>
-<p>Korea's heritage agency (KHS) planned to raise palace and royal-tomb fees from January 1, 2027, the first rise in about 20 years. In October 2026 it told the National Assembly that the timing of the new fees was undecided, and that it was also reviewing the free entry for visitors in hanbok. Until a new rule is announced, the prices on this page apply. We will update this page as soon as anything changes.</p>
+<p>Korea's heritage agency (KHS) planned to raise palace and royal-tomb fees from January 1, 2027, the first rise in about 20 years. In October 2026 it told the National Assembly that the timing of the new fees was undecided, and that it was also reviewing the free entry for visitors in hanbok. In late December 2026 it said the fee rise is postponed while it reviews the impact, so the prices on this page still apply. <b>New from January 1, 2027:</b> palace and royal-tomb tickets can be bought on a dedicated online booking site and used as mobile tickets at the gate, as well as at the ticket office. We will update this page as soon as anything changes.</p>
 <p>See also: <a href="seoul.html">Seoul travel guide</a> · <a href="attraction-tickets.html">Attraction tickets</a> · <a href="save-money.html">Travel for less</a></p>
 </section>
 """
