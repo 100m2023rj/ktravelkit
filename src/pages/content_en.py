@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: December 31, 2026"
+CHECKED = "Last checked: January 1, 2027"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
