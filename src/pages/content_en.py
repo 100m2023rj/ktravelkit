@@ -1,6 +1,6 @@
 import re
 # K-Travel Kit — English pages. Facts last checked 2026-11-29 against the sources listed on each page.
-CHECKED = "Last checked: January 1, 2027"
+CHECKED = "Last checked: January 2, 2027"
 
 # Partner buttons. Replace these URLs with your affiliate links after joining each program
 # (search this file for PARTNER to find them all). rel="sponsored" tells search engines they are paid links.
@@ -599,6 +599,7 @@ SAVE = head("Save Money in Korea", "Small savings add up: unlimited transit pass
 <li>Many stores take the tax off at the till ("immediate refund") for purchases up to <b>₩1,000,000</b> per receipt, up to ₩5,000,000 per trip. Bring your passport.</li>
 <li>For bigger purchases, claim the refund at the airport before you check in.</li>
 <li>Since January 1, 2026, cosmetic and aesthetic procedures no longer qualify.</li>
+<li>What to buy and where: <a href='seoul-souvenirs.html'>Seoul souvenirs</a></li>
 </ul>
 
 <h2>The Korea Grand Sale (Dec 23, 2026 – Feb 13, 2027)</h2>
@@ -3530,3 +3531,58 @@ PAGES.insert([p["slug"] for p in PAGES].index("korea-in-january")+1, {"slug": "w
   "title": "Winter Train Trips from Seoul (2026–27): Chuncheon, Suwon & Buncheon Santa Village | K-Travel Kit",
   "desc": "Three winter trips by train recommended by Korail: Chuncheon on the ITX-Cheongchun (about 1 hour), Suwon's lit-up Hwaseong Fortress, and Buncheon Santa Village (festival until Feb 14, 2027).",
   "body": TRAINWIN, "faq": TRAINWIN_FAQ, "sources": TRAINWIN_SRC})
+
+# ── Seoul souvenirs (added 2027-01-02) ──
+SOUV = head("What to buy in Seoul: souvenirs and where to find them", "The best Korean souvenirs are light, useful and hard to find at home. Here is what's worth packing, where to buy it, and how to get the tax back.") + facts(
+    ("Crafts & tea", "Insadong, Ssamziegil", "also museum shops"),
+    ("Cheap & cheerful", "Namdaemun Market, Daiso", "socks, snacks, kitchenware"),
+    ("Beauty", "Olive Young", "most branches offer tax refund"),
+    ("Tax refund", "From ₩15,000", "instant at the till under ₩1M")) + _toc([("what","What to buy"),("where","Where to buy it"),("tax","Tax refund"),("pack","Packing and customs")]) + """
+<section class="body">
+<h2 id="what">What to buy</h2>
+<ul>
+<li><b>Skincare and sheet masks:</b> the classic. Cheaper than abroad and easy to carry. <a href="kbeauty.html">K-beauty shopping</a></li>
+<li><b>Traditional crafts:</b> najeon (mother-of-pearl) boxes, hanji paper, bojagi wrapping cloths, small celadon pieces.</li>
+<li><b>Tea and food:</b> yuja (citron) tea, omija or barley tea, roasted seaweed, honey butter almonds, instant noodles. Sealed and shop-bought is safest for customs.</li>
+<li><b>Stationery and character goods:</b> Korea's design stationery shops are a favourite with visitors; Hongdae, Seongsu and Insadong have the most.</li>
+<li><b>Everyday things:</b> funny socks, stainless-steel chopsticks and spoons, small kitchen tools.</li>
+</ul>
+
+<h2 id="where">Where to buy it</h2>
+<ul>
+<li><b>Insadong and Ssamziegil</b> (Anguk Station): crafts, tea, calligraphy goods and traditional-style gifts. Prices vary, so compare a few shops.</li>
+<li><b>Museum shops:</b> the National Museum of Korea (free entry) has a large shop of well-made cultural goods you won't find in markets. <a href="seoul-indoor-winter.html">Seoul indoors</a></li>
+<li><b>Namdaemun Market</b> (Hoehyeon Station): the place for cheap socks, kitchenware and bulk snacks; some stalls give discounts for several items.</li>
+<li><b>Myeongdong and Hongdae:</b> beauty shops, character stores and late opening hours.</li>
+<li><b>Seongsu:</b> independent design shops and pop-up stores.</li>
+<li><b>Supermarkets and convenience stores:</b> the cheapest place for snacks, ramyeon and tea.</li>
+</ul>
+
+<h2 id="tax">Tax refund</h2>
+<ul>
+<li>Visitors staying under six months can claim back VAT at shops with a "Tax Free" or "Tax Refund" sign. The purchase must be at least <b>₩15,000</b>.</li>
+<li><b>Instant refund at the till:</b> show your passport and the tax is taken off straight away, for purchases of ₩15,000 up to under ₩1 million per transaction, and up to ₩5 million in total per trip.</li>
+<li>Bigger purchases go through the general refund: get a refund slip in the shop and claim it at a downtown kiosk or at the airport before you leave.</li>
+<li>After agency fees you get back less than the full 10%.</li>
+</ul>
+
+<h2 id="pack">Packing and customs</h2>
+<ul>
+<li>Liquids over 100 ml (skincare, sauces, soju) go in checked luggage.</li>
+<li>Check your home country's rules on meat, fresh food and plant products before buying food gifts. Kimchi and sauces should be vacuum-packed.</li>
+<li>Keep receipts for anything expensive in case customs asks.</li>
+</ul>
+<p>See also: <a href="save-money.html">saving money in Korea</a> · <a href="seoul.html">Seoul guide</a></p>
+</section>
+"""
+SOUV_FAQ = [
+  ("What are good souvenirs to buy in Seoul?", "Skincare and sheet masks, traditional crafts from Insadong, yuja or barley tea, roasted seaweed, design stationery and funny socks."),
+  ("Where is the best place to buy souvenirs in Seoul?", "Insadong and Ssamziegil for crafts, museum shops for quality cultural goods, Namdaemun Market for cheap gifts, and Myeongdong or Hongdae for beauty and character goods."),
+  ("How does the tax refund work for tourists in Korea?", "Spend at least ₩15,000 at a Tax Free store and show your passport. Purchases under ₩1 million per transaction (up to ₩5 million per trip) are refunded instantly at the till."),
+]
+SOUV_SRC = [("Visit Korea: comprehensive tax refund guide", "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248768"),
+  ("Visit Seoul (Seoul Tourism Organization)", "https://english.visitseoul.net/")]
+PAGES.insert([p["slug"] for p in PAGES].index("kbeauty")+1, {"slug": "seoul-souvenirs",
+  "title": "What to Buy in Seoul: Souvenirs, Where to Shop & Tax Refund (2027) | K-Travel Kit",
+  "desc": "The best souvenirs from Seoul and where to buy them: Insadong crafts, museum shops, Namdaemun Market, beauty and snacks, plus how the instant tax refund works (₩15,000 to under ₩1M).",
+  "body": SOUV, "faq": SOUV_FAQ, "sources": SOUV_SRC})
